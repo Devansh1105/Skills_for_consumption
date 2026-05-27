@@ -1,0 +1,827 @@
+3
+Keeping Score
+
+physicians finally learned to doubt themselves, they turned to randomized
+W hen
+controlled trials to scientifically test which treatments work. Bringing the rigor of
+measurement to forecasting might seem easiesr to do: collect forecasts, judge their
+accuracy, add the numbers. That’s it. In no time, we’ll know how good Tom Friedman
+really is.
+But it’s not nearly so simple. Consider a forecast Steve Ballmer made in 2007, when he
+was CEO of Microsoft: “There’s no chance that the iPhone is going to get any significant
+market share. No chance.”
+Ballmer’s forecast is infamous. Google “Ballmer” and “worst tech predictions”—or
+“Bing” it, as Ballmer would prefer—and you will see it enshrined in the forecasting hall of
+shame, along with such classics as the president of Digital Equipment Corporation
+declaring in 1977 that “there is no reason anyone would want a computer in their home.”
+And that seems fitting because Ballmer’s forecast looks spectacularly wrong. As the
+author of “The Ten Worst Tech Predictions of All Time” noted in 2013, “the iPhone
+commands 42% of US smartphone market share and 13.1% worldwide.”1 That’s pretty
+“significant.” As another journalist wrote, when Ballmer announced his departure from
+Microsoft in 2013, “The iPhone alone now generates more revenue than all of
+Microsoft.”2
+But parse Ballmer’s forecast carefully. The key term is “significant market share.” What
+qualifies as “significant”? Ballmer didn’t say. And which market was he talking about?
+North America? The world? And the market for what? Smartphones or mobile phones in
+general? All these unanswered questions add up to a big problem. The first step in
+learning what works in forecasting, and what doesn’t, is to judge forecasts, and to do that
+we can’t make assumptions about what the forecast means. We have to know. There can’t
+be any ambiguity about whether a forecast is accurate or not and Ballmer’s forecast is
+ambiguous. Sure, it looks wrong. It feels wrong. There is a strong case to be made that it
+is wrong. But is it wrong beyond all reasonable doubt?
+I don’t blame the reader for thinking this is too lawyerly, a tad too reminiscent of Bill
+Clinton’s infamous “it depends on what the meaning of the word ‘is’ is.”3 After all,
+Ballmer’s meaning seems plain, even if a literal reading of his words doesn’t support that.
+But consider his full statement, in context, in an April 2007 interview with USA Today:
+“There’s no chance that the iPhone is going to get any significant market share. No
+
+chance. It’s a $500 subsidized item. They may make a lot of money. But if you actually
+look at the 1.3 billion phones that get sold, I’d prefer to have our software in 60% or 70%
+or 80% of them, than I would to have 2% or 3%, which is what Apple might get.” That
+clarifies some things. For one, Ballmer was clearly referring to the global mobile phone
+market, so it’s wrong to measure his forecast against US or global smartphone market
+share. Using data from the Gartner IT consulting group, I calculated that the iPhone’s
+share of global mobile phone sales in the third quarter of 2013 was roughly 6%.4 That’s
+higher than the “2% or 3%” Ballmer predicted, but unlike the truncated version so often
+quoted, it’s not laugh-out-loud wrong. Note also that Ballmer didn’t say the iPhone would
+be a bust for Apple. Indeed, he said, “They may make a lot of money.” But still there is
+ambiguity: how much more than 2% or 3% of the global mobile phone market would the
+iPhone have to capture to be deemed “significant”? Ballmer didn’t say. And how much
+money was he talking about when he said Apple could earn “a lot of money”? Again, he
+didn’t say.
+So how wrong was Steve Ballmer’s forecast? His tone was brash and dismissive. In the
+USA Today interview, he seems to scoff at Apple. But his words were more nuanced than
+his tone, and too ambiguous for us to declare with certainty that his forecast was wrong—
+much less so spectacularly wrong it belongs in the forecasting hall of shame.
+It is far from unusual that a forecast that at first looks as clear as a freshly washed
+window proves too opaque to be conclusively judged right or wrong. Consider the open
+letter sent to Ben Bernanke, then the chairman of the Federal Reserve, in November
+2010. Signed by a long list of economists and commentators, including the Harvard
+economic historian Niall Ferguson and Amity Shlaes of the Council on Foreign Relations,
+the letter calls on the Federal Reserve to stop its policy of large-scale asset purchases
+known as “quantitative easing” because it “risk[s] currency debasement and inflation.”
+The advice was ignored and quantitative easing continued. But in the years that followed,
+the US dollar wasn’t debased and inflation didn’t rise. The investor and commentator
+Barry Ritholtz wrote in 2013 that the signatories had been proved “terribly wrong.”5 Many
+others agreed. But there was an obvious response: “Wait. It hasn’t happened yet. But it
+will.” Ritholtz and the critics might argue that in the context of the 2010 debate, the letter
+writers expected currency debasement and inflation in the next two or three years if
+quantitative easing went ahead. Perhaps—but that is not what they wrote. The letter says
+nothing about the time frame. It wouldn’t matter if Ritholtz waited until 2014 or 2015 or
+2016. No matter how much time passed, someone could always say, “Just wait. It’s
+coming.”6
+It also isn’t clear how much the dollar would have to fall, and inflation rise, to count as
+“currency debasement and inflation.” Worse, the letter says a falling dollar and rising
+inflation is a “risk.” That suggests it’s not certain to follow. So if we read the forecast
+literally, it is saying debasement and inflation may follow, or they may not, which means
+that if they do not follow, the forecast is not necessarily wrong. That’s surely not what the
+authors intended to communicate, and it’s not how people read the statement at the time.
+But that is what it says.
+
+So here are two forecasts of the sort we routinely encounter. They are serious attempts
+by smart people to grapple with big issues. Their meaning seems clear. When time passes,
+their accuracy seems obvious. But it’s not. For various reasons, it’s impossible to say
+these forecasts are right or wrong beyond all dispute. The truth is, the truth is elusive.
+Judging forecasts is much harder than often supposed, a lesson I learned the hard way
+—from extensive and exasperating experience.
+“A HOLOCAUST…WILL OCCUR”
+In the early 1980s, many thoughtful people saw mushroom clouds in humanity’s future.
+“If we are honest with ourselves we have to admit that unless we rid ourselves of our
+nuclear arsenals a holocaust not only might occur but will occur,” wrote Jonathan Schell
+in his influential book The Fate of the Earth, “if not today, then tomorrow; if not this
+year, then the next.”7 Opposition to the arms race brought millions to the streets of cities
+across the Western world. In June 1982 an estimated seven hundred thousand people
+marched in New York City in one of the biggest demonstrations in American history.
+In 1984, with grants from the Carnegie and MacArthur foundations, the National
+Research Council—the research arm of the United States National Academy of Sciences—
+convened a distinguished panel charged with nothing less than “preventing nuclear war.”
+The panelists included three Nobel laureates—the physicist Charles Townes, the
+economist Kenneth Arrow, and the unclassifiable Herbert Simon—and an array of other
+luminaries, including the mathematical psychologist Amos Tversky. I was by far the least
+impressive member of the panel, a thirty-year-old political psychologist just promoted to
+associate professor at the University of California, Berkeley. I owed my seat at the table
+not to a glorious career of achievement but rather to a quirky research program, which
+happened to be germane to the panel’s mission.
+The panel did its due diligence. It invited a range of experts—intelligence analysts,
+military officers, government officials, arms control experts, and Sovietologists—to
+discuss the issues. They too were an impressive bunch. Deeply informed, intelligent,
+articulate. And pretty confident that they knew what was happening and where we were
+heading.
+On the basic facts, at least, there was agreement. The long-serving Soviet leader Leonid
+Brezhnev had died in 1982 and been replaced by a frail old man who soon died and was
+replaced by another, Konstantin Chernenko, who was also expected to die soon. There
+was both agreement and disagreement about what would come next. Liberals and
+conservatives alike largely expected the next Soviet leader to be another stern Communist
+Party man. But they disagreed on why things would work out that way. Liberal experts
+were sure that President Ronald Reagan’s hard line was strengthening Kremlin hardliners, which would bring a neo-Stalinist retrenchment and worsening relations between
+the superpowers. Experts of a conservative bent thought that the Soviet system had pretty
+much perfected the art of totalitarian self-reproduction, hence the new boss would be the
+same as the old boss and the Soviet Union would continue to threaten world peace by
+
+supporting insurgencies and invading its neighbors. They were equally confident in their
+views.
+The experts were right about Chernenko. He died in March 1985. But then the train of
+history hit a curve, and as Karl Marx once quipped, when that happens, the intellectuals
+fall off.
+Within hours of Chernenko’s death, the Politburo anointed Mikhail Gorbachev, an
+energetic and charismatic fifty-four-year-old, the next general secretary of the
+Communist Party of the Soviet Union. Gorbachev changed direction swiftly and sharply.
+His policies of glasnost (openness) and perestroika (restructuring) liberalized the Soviet
+Union. Gorbachev also sought to normalize relations with the United States and reverse
+the arms race. Ronald Reagan responded cautiously, then enthusiastically, and in just a
+few years the world went from the prospect of nuclear war to a new era in which many
+people—including the Soviet and American leaders—saw a glimmering chance of
+eliminating nuclear weapons altogether.
+Few experts saw this coming. And yet it wasn’t long before most of those who didn’t see
+it coming grew convinced they knew exactly why it had happened, and what was coming
+next. For liberals, it all made perfect sense. The Soviet economy was crumbling and a new
+cohort of Soviet leaders was weary of the wasteful struggle with the United States. “We
+can’t go on living this way,” Gorbachev said to his wife Raisa the day before his ascension
+to power.8 It was bound to happen. So it wasn’t all that surprising, when you look at it in
+the right retrospective light. And no, Reagan didn’t deserve credit. If anything, his “evil
+empire” rhetoric had shored up the Kremlin old guard and delayed the inevitable. For
+conservatives too the explanation was obvious: Reagan had called the Soviets’ bluff by
+upping the arms-race ante and now Gorbachev was folding. It was all predictable, when
+you viewed it in the right retrospective light.
+My inner cynic started to suspect that no matter what had happened the experts would
+have been just as adept at downplaying their predictive failures and sketching an arc of
+history that made it appear they saw it coming all along. After all, the world had just
+witnessed a huge surprise involving one of the most consequential matters imaginable. If
+this didn’t induce a shiver of doubt, what would? I was not questioning the intelligence or
+integrity of these experts, many of whom had won big scientific prizes or held high
+government offices when I was in grade school. But intelligence and integrity are not
+enough. The national security elites looked a lot like the renowned physicians from the
+prescientific era. They too overflowed with intelligence and integrity. But tip-of-your-nose
+delusions can fool anyone, even the best and the brightest—perhaps especially the best
+and the brightest.
+JUDGING JUDGMENTS
+This got me thinking about expert forecasts. At lunch one day in 1988, my then–Berkeley
+colleague Daniel Kahneman tossed out a testable idea that proved prescient. He
+speculated that intelligence and knowledge would improve forecasting but the benefits
+
+would taper off fast. People armed with PhDs and decades of experience may be only a tad
+more accurate than attentive readers of the New York Times. Of course Kahneman was
+just guessing and even Kahneman guesses are just guesses. No one had ever seriously
+tested the forecasting accuracy of political experts and the more I pondered the challenge,
+the more I realized why.
+Take the problem of timelines. Obviously, a forecast without a time frame is absurd.
+And yet, forecasters routinely make them, as they did in that letter to Ben Bernanke.
+They’re not being dishonest, at least not usually. Rather, they’re relying on a shared
+implicit understanding, however rough, of the timeline they have in mind. That’s why
+forecasts without timelines don’t appear absurd when they are made. But as time passes,
+memories fade, and tacit time frames that once seemed obvious to all become less so. The
+result is often a tedious dispute about the “real” meaning of the forecast. Was the event
+expected this year or next? This decade or next? With no time frame, there is no way to
+resolve these arguments to everyone’s satisfaction—especially when reputations are on
+the line.
+This problem alone renders many everyday forecasts untestable. Similarly, forecasts
+often rely on implicit understandings of key terms rather than explicit definitions—like
+“significant market share” in Steve Ballmer’s forecast. This sort of vague verbiage is more
+the rule than the exception. And it too renders forecasts untestable.
+These are among the smaller obstacles to judging forecasts. Probability is a much
+bigger one.
+Some forecasts are easy to judge because they claim unequivocally that something will
+or won’t happen, as in Jonathan Schell’s forecast for nuclear war. Either we get rid of
+nuclear weapons or “a holocaust…will occur,” Schell wrote. As it turned out, neither
+superpower scrapped its nuclear arsenal and there was no nuclear war, neither in the year
+Schell’s book appeared nor in the next year. So Schell, read literally, was clearly wrong.
+But what if Schell had said it was “very likely” there would be nuclear war? Then it would
+be less clear. Schell might have grossly exaggerated the risk or he might have been exactly
+right and humanity was lucky to survive the most reckless game of Russian roulette ever
+played. The only way to settle this definitively would be to rerun history hundreds of
+times, and if civilization ends in piles of irradiated rubble in most of those reruns, we
+would know Schell was right. But we can’t do that, so we can’t know.
+But let’s imagine we are omnipotent beings and we can conduct that experiment. We
+rerun history hundreds of times and we find that 63% of those reruns end in nuclear war.
+Was Schell right? Perhaps. But we still can’t say with confidence—because we don’t know
+exactly what he meant by “very likely.”
+That may sound like a semantic quibble. But it is much more than that, as Sherman
+Kent discovered to his alarm.
+In intelligence circles, Sherman Kent is a legend. With a PhD in history, Kent left a
+faculty position at Yale to join the Research and Analysis Branch of the newly created
+Coordinator of Information (COI) in 1941. The COI became the Office of Strategic
+Services (OSS). The OSS became the Central Intelligence Agency (CIA). By the time Kent
+
+retired from the CIA in 1967, he had profoundly shaped how the American intelligence
+community does what it calls intelligence analysis—the methodical examination of the
+information collected by spies and surveillance to figure out what it means, and what will
+happen next.
+The key word in Kent’s work is estimate. As Kent wrote, “estimating is what you do
+when you do not know.”9 And as Kent emphasized over and over, we never truly know
+what will happen next. Hence forecasting is all about estimating the likelihood of
+something happening, which Kent and his colleagues did for many years at the Office of
+National Estimates—an obscure but extraordinarily influential bureau whose job was to
+draw on all information available to the CIA, synthesize it, and forecast anything and
+everything that might help the top officeholders in the US government decide what to do
+next. Kent and his colleagues were far from perfect. Most notoriously, they published a
+1962 estimate that argued the Soviets would not be so foolish as to deploy offensive
+missiles to Cuba, when, in fact, they already had. But for the most part, their estimates
+were well regarded because Kent upheld high standards of analytical rigor. In drafting
+national intelligence estimates, the stakes were high. Every word mattered. Kent weighed
+each one carefully. But not even Kent’s professionalism could stop confusion from
+seeping in.
+In the late 1940s, the Communist government of Yugoslavia broke from the Soviet
+Union, raising fears the Soviets would invade. In March 1951 National Intelligence
+Estimate (NIE) 29-51 was published. “Although it is impossible to determine which
+course of action the Kremlin is likely to adopt,” the report concluded, “we believe that the
+extent of [Eastern European] military and propaganda preparations indicates that an
+attack on Yugoslavia in 1951 should be considered a serious possibility.” By most
+standards, that is clear, meaningful language. No one suggested otherwise when the
+estimate was published and read by top officials throughout the government. But a few
+days later, Kent was chatting with a senior State Department official who casually asked,
+“By the way, what did you people mean by the expression ‘serious possibility’? What kind
+of odds did you have in mind?” Kent said he was pessimistic. He felt the odds were about
+65 to 35 in favor of an attack. The official was startled. He and his colleagues had taken
+“serious possibility” to mean much lower odds.10
+Disturbed, Kent went back to his team. They had all agreed to use “serious possibility”
+in the NIE so Kent asked each person, in turn, what he thought it meant. One analyst said
+it meant odds of about 80 to 20, or four times more likely than not that there would be an
+invasion. Another thought it meant odds of 20 to 80—exactly the opposite. Other answers
+were scattered between those extremes. Kent was floored. A phrase that looked
+informative was so vague as to be almost useless. Or perhaps it was worse than useless,
+as it had created dangerous misunderstandings. And what about all the other work they
+had done? Had they “been seeming to agree on five months’ worth of estimative
+judgments with no real agreement at all?” Kent wrote in a 1964 essay. “Were the NIEs
+dotted with ‘serious possibilities’ and other expressions that meant very different things
+to both producers and readers? What were we really trying to say when we wrote a
+
+sentence such as this?”11
+Kent was right to worry. In 1961, when the CIA was planning to topple the Castro
+government by landing a small army of Cuban expatriates at the Bay of Pigs, President
+John F. Kennedy turned to the military for an unbiased assessment. The Joint Chiefs of
+Staff concluded that the plan had a “fair chance” of success. The man who wrote the
+words “fair chance” later said he had in mind odds of 3 to 1 against success. But Kennedy
+was never told precisely what “fair chance” meant and, not unreasonably, he took it to be
+a much more positive assessment. Of course we can’t be sure that if the Chiefs had said
+“We feel it’s 3 to 1 the invasion will fail” that Kennedy would have called it off, but it
+surely would have made him think harder about authorizing what turned out to be an
+unmitigated disaster.12
+Sherman Kent suggested a solution. First, the word “possible” should be reserved for
+important matters where analysts have to make a judgment but can’t reasonably assign
+any probability. So something that is “possible” has a likelihood ranging from almost zero
+to almost 100%. Of course that’s not helpful, so analysts should narrow the range of their
+estimates whenever they can. And to avoid confusion, the terms they use should have
+designated numerical meanings, which Kent set out in a chart.13
+
+CERTAINTY
+
+THE GENERAL AREA OF POSSIBILITY
+
+100%
+
+Certain
+
+93% (give or take about 6%)
+
+Almost certain
+
+75% (give or take about 12%) Probable
+50% (give or take about 10%) Chances about even
+30% (give or take about 10%) Probably not
+7% (give or take about 5%)
+
+Almost certainly not
+
+0%
+
+Impossible
+
+So if the National Intelligence Estimate said something is “probable,” it would mean a
+63% to 87% chance it would happen. Kent’s scheme was simple—and it greatly reduced
+the room for confusion.
+But it was never adopted. People liked clarity and precision in principle but when it
+came time to make clear and precise forecasts they weren’t so keen on numbers. Some
+said it felt unnatural or awkward, which it does when you’ve spent a lifetime using vague
+language, but that’s a weak argument against change. Others expressed an aesthetic
+revulsion. Language has its own poetry, they felt, and it’s tacky to talk explicitly about
+numerical odds. It makes you sound like a bookie. Kent wasn’t impressed. “I’d rather be a
+bookie than a goddamn poet,” was his legendary response.14
+
+A more serious objection—then and now—is that expressing a probability estimate with
+a number may imply to the reader that it is an objective fact, not the subjective judgment
+it is. That is a danger. But the answer is not to do away with numbers. It’s to inform
+readers that numbers, just like words, only express estimates—opinions—and nothing
+more. Similarly, it might be argued that the precision of a number implicitly says “the
+forecaster knows with exactitude that this number is right.” But that’s not intended and
+shouldn’t be inferred. Also, bear in mind that words like “serious possibility” suggest the
+same thing numbers do, the only real difference being that numbers make it explicit,
+reducing the risk of confusion. And they have another benefit: vague thoughts are easily
+expressed with vague language but when forecasters are forced to translate terms like
+“serious possibility” into numbers, they have to think carefully about how they are
+thinking, a process known as metacognition. Forecasters who practice get better at
+distinguishing finer degrees of uncertainty, just as artists get better at distinguishing
+subtler shades of gray.
+But a more fundamental obstacle to adopting numbers relates to accountability and
+what I call the wrong-side-of-maybe fallacy.
+If a meteorologist says there is a 70% chance of rain and it doesn’t rain, is she wrong?
+Not necessarily. Implicitly, her forecast also says there is a 30% chance it will not rain. So
+if it doesn’t rain, her forecast may have been off, or she may have been exactly right. It’s
+not possible to judge with only that one forecast in hand. The only way to know for sure
+would be to rerun the day hundreds of times. If it rained in 70% of those reruns, and
+didn’t rain in 30%, she would be bang on. Of course we’re not omnipotent beings, so we
+can’t rerun the day—and we can’t judge. But people do judge. And they always judge the
+same way: they look at which side of “maybe”—50%—the probability was on. If the
+forecast said there was a 70% chance of rain and it rains, people think the forecast was
+right; if it doesn’t rain, they think it was wrong. This simple mistake is extremely
+common. Even sophisticated thinkers fall for it. In 2012, when the Supreme Court was
+about to release its long-awaited decision on the constitutionality of Obamacare,
+prediction markets—markets that let people bet on possible outcomes—pegged the
+probability of the law being struck down at 75%. When the court upheld the law, the
+sagacious New York Times reporter David Leonhardt declared that “the market—the
+wisdom of the crowds—was wrong.”15
+The prevalence of this elementary error has a terrible consequence. Consider that if an
+intelligence agency says there is a 65% chance that an event will happen, it risks being
+pilloried if it does not—and because the forecast itself says there is a 35% chance it will
+not happen, that’s a big risk. So what’s the safe thing to do? Stick with elastic language.
+Forecasters who use “a fair chance” and “a serious possibility” can even make the wrongside-of-maybe fallacy work for them: If the event happens, “a fair chance” can
+retroactively be stretched to mean something considerably bigger than 50%—so the
+forecaster nailed it. If it doesn’t happen, it can be shrunk to something much smaller than
+50%—and again the forecaster nailed it. With perverse incentives like these, it’s no
+wonder people prefer rubbery words over firm numbers.
+
+Kent couldn’t overcome such political barriers, but as the years passed the case he
+made for using numbers only grew. Study after study showed that people attach very
+different meanings to probabilistic language like “could,” “might,” and “likely.” Still the
+intelligence community resisted. Only after the debacle over Saddam Hussein’s supposed
+weapons of mass destruction, and the wholesale reforms that followed, did it become
+more acceptable to express probabilities with numbers. When CIA analysts told President
+Obama they were “70%” or “90%” sure the mystery man in a Pakistani compound was
+Osama bin Laden, it was a small, posthumous triumph for Sherman Kent. In some other
+fields, numbers have become standard. “Slight chance of showers” has given way to “30%
+chance of showers” in weather forecasts. But hopelessly vague language is still so
+common, particularly in the media, that we rarely notice how vacuous it is. It just slips by.
+“I think the debt crisis in Europe is unresolved and may be very close to going critical,”
+the Harvard economic historian and popular commentator Niall Ferguson told an
+interviewer in January 2012. “The Greek default may be a matter of days away.” Was
+Ferguson right? The popular understanding of “default” involves a complete repudiation
+of debt, and Greece didn’t do that days, months, or years later, but there’s also a technical
+definition of “default,” which Greece did shortly after Ferguson’s forecast. Which
+definition was Ferguson using? That’s not clear, so while there’s reason to think Ferguson
+was right, we can’t be certain. But let’s imagine there was no default of any kind. Could
+we then say Ferguson was wrong? No. He only said Greece “may” default and “may” is a
+hollow word. It means something is possible but it says nothing about the probability of
+that possibility. Almost anything “may” happen. I can confidently forecast that the Earth
+may be attacked by aliens tomorrow. And if it isn’t? I’m not wrong. Every “may” is
+accompanied by an asterisk and the words “or may not” are buried in the fine print. But
+the interviewer didn’t notice the fine print in Ferguson’s forecast, so he did not ask him to
+clarify.16
+If we are serious about measuring and improving, this won’t do. Forecasts must have
+clearly defined terms and timelines. They must use numbers. And one more thing is
+essential: we must have lots of forecasts.
+We cannot rerun history so we cannot judge one probabilistic forecast—but everything
+changes when we have many probabilistic forecasts. If a meteorologist says there is a 70%
+chance of rain tomorrow, that forecast cannot be judged, but if she predicts the weather
+tomorrow, and the day after, and the day after that, for months, her forecasts can be
+tabulated and her track record determined. If her forecasting is perfect, rain happens 70%
+of the time when she says there is 70% chance of rain, 30% of the time when she says
+there is 30% chance of rain, and so on. This is called calibration. It can be plotted on a
+simple chart. Perfect calibration is captured by the diagonal line on this chart:
+
+Picture-perfect calibration
+If the meteorologist’s curve is far above the line, she is underconfident—so things she
+says are 20% likely actually happen 50% of the time (see this page). If her curve is far
+under the line, she is overconfident—so things she says are 80% likely actually happen
+only 50% of the time (see this page).
+
+Two ways to be miscalibrated: underconfident (over the line) and
+overconfident (under the line)
+This method works well for weather forecasts because there is new weather every day
+and forecasts stack up fast. But it works less well for events like presidential elections
+because it would take centuries—undisturbed by wars, plagues, and other shocks that
+perturb the true underlying causes—to pile up enough forecasts to make the statistics
+work. A little creativity can help. We could focus on the state level in presidential
+elections, for example, which would give us fifty results per election, not one. But we still
+have a problem. The many forecasts required for calibration calculations make it
+impractical to judge forecasts about rare events, and even with common events it means
+we must be patient data collectors—and cautious data interpreters.
+Important as calibration is, it’s not the whole story because “perfect calibration” isn’t
+what we think of when we imagine perfect forecasting accuracy. Perfection is godlike
+omniscience. It’s saying “this will happen” and it does, or “this won’t happen” and it
+doesn’t. The technical term for this is “resolution.”
+The two figures on this page show how calibration and resolution capture distinct
+facets of good judgment. The figure on top represents perfect calibration but poor
+resolution. It’s perfect calibration because when the forecaster says there is a 40% chance
+something will happen, it happens 40% of the time, and when she says there is a 60%
+
+chance something will happen, it happens 60% of the time. But it’s poor resolution
+because the forecaster never strays out of the minor-shades-of-maybe zone between 40%
+and 60%. The figure on the bottom represents superb calibration and resolution. Again,
+the calibration is superb because forecasts happen as often as they should—40% calls
+happen 40% of the time. But this time the forecaster is much more decisive and does a
+great job of assigning high probabilities to things that happen and low probabilities to
+things that don’t.
+
+Well-calibrated but cowardly (top); well-calibrated and brave (bottom)
+When we combine calibration and resolution, we get a scoring system that fully
+captures our sense of what good forecasters should do. Someone who says there is a 70%
+chance of X should do fairly well if X happens. But someone who says there is a 90%
+chance of X should do better. And someone bold enough to correctly predict X with 100%
+confidence gets top marks. But hubris must be punished. The forecaster who says X is a
+slam dunk should take a big hit if X does not happen. How big a hit is debatable, but it’s
+reasonable to think of it in betting terms. If I say it is 80% likely that the Yankees will
+beat the Dodgers, and I am willing to put a bet on it, I am offering you 4 to 1 odds. If you
+take my bet, and put $100 on it, you will pay me $100 if the Yankees win and I will pay
+you $400 if the Yankees lose. But if I say the probability of a Yankees victory is 90%, I’ve
+upped the odds to 9 to 1. If I say a win is 95% likely, I’ve put the odds at 19 to 1. That’s
+extreme. If you agree to bet $100, I will owe you $1,900 if the Yankees lose. Our scoring
+system for forecasting should capture that pain.
+The math behind this system was developed by Glenn W. Brier in 1950, hence results
+are called Brier scores. In effect, Brier scores measure the distance between what you
+forecast and what actually happened. So Brier scores are like golf scores: lower is better.
+Perfection is 0. A hedged fifty-fifty call, or random guessing in the aggregate, will produce
+a Brier score of 0.5. A forecast that is wrong to the greatest possible extent—saying there
+
+is a 100% chance that something will happen and it doesn’t, every time—scores a
+disastrous 2.0, as far from The Truth as it is possible to get.17
+So we’ve come a long way. We have forecasting questions with clearly defined terms
+and timelines. We have lots of forecasts with numbers, and the math to calculate scores.
+We have squeezed out as much ambiguity as appears humanly possible. We’re ready to
+march into the New Enlightenment, right?
+THE MEANING OF THE MATH
+Not quite. Remember that the whole point of this exercise is to judge the accuracy of
+forecasts so we can then figure out what works in forecasting and what doesn’t. To do
+that, we have to interpret the meaning of the Brier scores, which requires two more
+things: benchmarks and comparability.
+Let’s suppose we discover that you have a Brier score of 0.2. That’s far from godlike
+omniscience (0) but a lot better than chimp-like guessing (0.5), so it falls in the range of
+what one might expect from, say, a human being. But we can say much more than that.
+What a Brier score means depends on what’s being forecast. For instance, it’s quite easy
+to imagine circumstances where a Brier score of 0.2 would be disappointing. Consider the
+weather in Phoenix, Arizona. Each June, it gets very hot and sunny. A forecaster who
+followed a mindless rule like, “always assign 100% to hot and sunny” could get a Brier
+score close to 0, leaving 0.2 in the dust. Here, the right test of skill would be whether a
+forecaster can do better than mindlessly predicting no change. This is an
+underappreciated point. For example, after the 2012 presidential election, Nate Silver,
+Princeton’s Sam Wang, and other poll aggregators were hailed for correctly predicting all
+fifty state outcomes, but almost no one noted that a crude, across-the-board prediction of
+“no change”—if a state went Democratic or Republican in 2008, it will do the same in
+2012—would have scored forty-eight out of fifty, which suggests that the many excited
+exclamations of “He called all fifty states!” we heard at the time were a tad overwrought.
+Fortunately, poll aggregators are pros: they know that improving predictions tends to be a
+game of inches.
+Another key benchmark is other forecasters. Who can beat everyone else? Who can
+beat the consensus forecast? How do they pull it off? Answering these questions requires
+comparing Brier scores, which, in turn, requires a level playing field. Forecasting the
+weather in Phoenix is just plain easier than forecasting the weather in Springfield,
+Missouri, where weather is notoriously variable, so comparing the Brier scores of a
+Phoenix meteorologist with those of a Springfield meteorologist would be unfair. A 0.2
+Brier score in Springfield could be a sign that you are a world-class meteorologist. It’s a
+simple point, with a big implication: dredging up old forecasts from newspapers will
+seldom yield apples-to-apples comparisons because, outside of tournaments, real-world
+forecasters seldom predict exactly the same developments over exactly the same time
+period.
+Add it all up and we are ready to roll. Like Archie Cochrane and other pioneers of
+
+evidence-based medicine, we must run carefully crafted experiments. Assemble
+forecasters. Ask them large numbers of questions with precise time frames and
+unambiguous language. Require that forecasts be expressed using numerical probability
+scales. And wait for time to pass. If the researchers have done their jobs, the results will
+be clear. The data can be analyzed and the key questions—How good are the forecasters?
+Who are the best? What sets them apart?—can be answered.
+EXPERT POLITICAL JUDGMENT
+That’s what I set out to do in the mid-1980s, but I ran into rough spots early on. Despite
+my all but begging the highest-profile pundits to take part, none would participate.
+Nonetheless, I managed to recruit 284 serious professionals, card-carrying experts whose
+livelihoods involved analyzing political and economic trends and events. Some were
+academics working in universities or think tanks. Others worked for branches of the US
+government, or for international organizations such as the World Bank and the
+International Monetary Fund, or for the media. A small number were quite famous,
+others well known in their professional communities, some early in their careers and at
+that point quite obscure. But I still had to guarantee anonymity because even experts who
+were not in the Tom Friedman–elite class were reluctant to risk their reputations for zero
+professional payoff. Anonymity also ensured that participants would make their best
+guesses, uninfluenced by fear of embarrassment. The effects of public competition would
+have to wait for a future study.
+The first questions put to the experts were about themselves. Age? (The average was
+forty-three.) Relevant work experience? (The average was 12.2 years.) Education? (Almost
+all had postgraduate training; half had PhDs.) We also asked about their ideological
+leanings and preferred approaches to solving political problems.
+Forecast questions covered time frames that ranged from one to five to ten years out,
+and tapped into diverse topics drawn from the news of the day: political and economic,
+domestic and international. They were asked about whatever topics experts could be
+found expounding on in the media and halls of power, which meant our experts would
+sometimes be asked to forecast in their zone of expertise, but more often not—which let
+us compare the accuracy of true subject-matter experts with that of smart, well-informed
+laypeople. In total, our experts made roughly twenty-eight thousand predictions.
+Asking questions took years. Then came the waiting, a test of patience for even the
+tenured. I began the experiment when Mikhail Gorbachev and the Soviet Politburo were
+key players shaping the fate of the world; by the time I started to write up the results, the
+USSR existed only on historical maps and Gorbachev was doing commercials for Pizza
+Hut. The final results appeared in 2005—twenty-one years, six presidential elections, and
+three wars after I sat on the National Research Council panel that got me thinking about
+forecasting. I published them in the academic treatise Expert Political Judgment: How
+Good Is It? How Can We Know? To keep things simple, I’ll call this whole research
+program “EPJ.”
+
+AND THE RESULTS…
+If you didn’t know the punch line of EPJ before you read this book, you do now: the
+average expert was roughly as accurate as a dart-throwing chimpanzee. But as students
+are warned in introductory statistics classes, averages can obscure. Hence the old joke
+about statisticians sleeping with their feet in an oven and their head in a freezer because
+the average temperature is comfortable.
+In the EPJ results, there were two statistically distinguishable groups of experts. The
+first failed to do better than random guessing, and in their longer-range forecasts even
+managed to lose to the chimp. The second group beat the chimp, though not by a wide
+margin, and they still had plenty of reason to be humble. Indeed, they only barely beat
+simple algorithms like “always predict no change” or “predict the recent rate of change.”
+Still, however modest their foresight was, they had some.
+So why did one group do better than the other? It wasn’t whether they had PhDs or
+access to classified information. Nor was it what they thought—whether they were
+liberals or conservatives, optimists or pessimists. The critical factor was how they
+thought.
+One group tended to organize their thinking around Big Ideas, although they didn’t
+agree on which Big Ideas were true or false. Some were environmental doomsters (“We’re
+running out of everything”); others were cornucopian boomsters (“We can find costeffective substitutes for everything”). Some were socialists (who favored state control of
+the commanding heights of the economy); others were free-market fundamentalists (who
+wanted to minimize regulation). As ideologically diverse as they were, they were united by
+the fact that their thinking was so ideological. They sought to squeeze complex problems
+into the preferred cause-effect templates and treated what did not fit as irrelevant
+distractions. Allergic to wishy-washy answers, they kept pushing their analyses to the
+limit (and then some), using terms like “furthermore” and “moreover” while piling up
+reasons why they were right and others wrong. As a result, they were unusually confident
+and likelier to declare things “impossible” or “certain.” Committed to their conclusions,
+they were reluctant to change their minds even when their predictions clearly failed. They
+would tell us, “Just wait.”
+The other group consisted of more pragmatic experts who drew on many analytical
+tools, with the choice of tool hinging on the particular problem they faced. These experts
+gathered as much information from as many sources as they could. When thinking, they
+often shifted mental gears, sprinkling their speech with transition markers such as
+“however,” “but,” “although,” and “on the other hand.” They talked about possibilities and
+probabilities, not certainties. And while no one likes to say “I was wrong,” these experts
+more readily admitted it and changed their minds.
+Decades ago, the philosopher Isaiah Berlin wrote a much-acclaimed but rarely read
+essay that compared the styles of thinking of great authors through the ages. To organize
+his observations, he drew on a scrap of 2,500-year-old Greek poetry attributed to the
+warrior-poet Archilochus: “The fox knows many things but the hedgehog knows one big
+
+thing.” No one will ever know whether Archilochus was on the side of the fox or the
+hedgehog but Berlin favored foxes. I felt no need to take sides. I just liked the metaphor
+because it captured something deep in my data. I dubbed the Big Idea experts
+“hedgehogs” and the more eclectic experts “foxes.”
+Foxes beat hedgehogs. And the foxes didn’t just win by acting like chickens, playing it
+safe with 60% and 70% forecasts where hedgehogs boldly went with 90% and 100%. Foxes
+beat hedgehogs on both calibration and resolution. Foxes had real foresight. Hedgehogs
+didn’t.
+How did hedgehogs manage to do slightly worse than random guessing? To answer that
+question, let’s meet a prototypic hedgehog.18
+Larry Kudlow hosted a business talk show on CNBC and is a widely published pundit,
+but he got his start as an economist in the Reagan administration and later worked with
+Art Laffer, the economist whose theories were the cornerstone of Ronald Reagan’s
+economic policies. Kudlow’s one Big Idea is supply-side economics. When President
+George W. Bush followed the supply-side prescription by enacting substantial tax cuts,
+Kudlow was certain an economic boom of equal magnitude would follow. He dubbed it
+“the Bush boom.” Reality fell short: growth and job creation were positive but somewhat
+disappointing relative to the long-term average and particularly in comparison to that of
+the Clinton era, which began with a substantial tax hike. But Kudlow stuck to his guns
+and insisted, year after year, that the “Bush boom” was happening as forecast, even if
+commentators hadn’t noticed. He called it “the biggest story never told.” In December
+2007, months after the first rumblings of the financial crisis had been felt, the economy
+looked shaky, and many observers worried a recession was coming, or had even arrived,
+Kudlow was optimistic. “There is no recession,” he wrote. “In fact, we are about to enter
+the seventh consecutive year of the Bush boom.”19
+The National Bureau of Economic Research later designated December 2007 as the
+official start of the Great Recession of 2007–9. As the months passed, the economy
+weakened and worries grew, but Kudlow did not budge. There is no recession and there
+will be no recession, he insisted. When the White House said the same in April 2008,
+Kudlow wrote, “President George W. Bush may turn out to be the top economic forecaster
+in the country.”20 Through the spring and into summer, the economy worsened but
+Kudlow denied it. “We are in a mental recession, not an actual recession,”21 he wrote, a
+theme he kept repeating until September 15, when Lehman Brothers filed for bankruptcy,
+Wall Street was thrown into chaos, the global financial system froze, and people the world
+over felt like passengers in a plunging jet, eyes wide, fingers digging into armrests.
+How could Kudlow be so consistently wrong? Like all of us, hedgehog forecasters first
+see things from the tip-of-your-nose perspective. That’s natural enough. But the
+hedgehog also “knows one big thing,” the Big Idea he uses over and over when trying to
+figure out what will happen next. Think of that Big Idea like a pair of glasses that the
+hedgehog never takes off. The hedgehog sees everything through those glasses. And they
+aren’t ordinary glasses. They’re green-tinted glasses—like the glasses that visitors to the
+Emerald City were required to wear in L. Frank Baum’s The Wonderful Wizard of Oz.
+
+Now, wearing green-tinted glasses may sometimes be helpful, in that they accentuate
+something real that might otherwise be overlooked. Maybe there is just a trace of green in
+a tablecloth that a naked eye might miss, or a subtle shade of green in running water. But
+far more often, green-tinted glasses distort reality. Everywhere you look, you see green,
+whether it’s there or not. And very often, it’s not. The Emerald City wasn’t even emerald
+in the fable. People only thought it was because they were forced to wear green-tinted
+glasses! So the hedgehog’s one Big Idea doesn’t improve his foresight. It distorts it. And
+more information doesn’t help because it’s all seen through the same tinted glasses. It
+may increase the hedgehog’s confidence, but not his accuracy. That’s a bad combination.
+The predictable result? When hedgehogs in the EPJ research made forecasts on the
+subjects they knew the most about—their own specialties—their accuracy declined. The
+American economy is Larry Kudlow’s beat, but in 2008, when it was increasingly obvious
+that it was in trouble, he didn’t see what others did. He couldn’t. Everything looked green
+to him.
+Not that being wrong hurt Kudlow’s career. In January 2009, with the American
+economy in a crisis worse than any since the Great Depression, Kudlow’s new show, The
+Kudlow Report, premiered on CNBC. That too is consistent with the EPJ data, which
+revealed an inverse correlation between fame and accuracy: the more famous an expert
+was, the less accurate he was. That’s not because editors, producers, and the public go
+looking for bad forecasters. They go looking for hedgehogs, who just happen to be bad
+forecasters. Animated by a Big Idea, hedgehogs tell tight, simple, clear stories that grab
+and hold audiences. As anyone who has done media training knows, the first rule is “keep
+it simple, stupid.” Better still, hedgehogs are confident. With their one-perspective
+analysis, hedgehogs can pile up reasons why they are right—“furthermore,” “moreover”—
+without considering other perspectives and the pesky doubts and caveats they raise. And
+so, as EPJ showed, hedgehogs are likelier to say something definitely will or won’t
+happen. For many audiences, that’s satisfying. People tend to find uncertainty disturbing
+and “maybe” underscores uncertainty with a bright red crayon. The simplicity and
+confidence of the hedgehog impairs foresight, but it calms nerves—which is good for the
+careers of hedgehogs.
+Foxes don’t fare so well in the media. They’re less confident, less likely to say
+something is “certain” or “impossible,” and are likelier to settle on shades of “maybe.”
+And their stories are complex, full of “howevers” and “on the other hands,” because they
+look at problems one way, then another, and another. This aggregation of many
+perspectives is bad TV. But it’s good forecasting. Indeed, it’s essential.
+DRAGONFLY EYE
+In 1906 the legendary British scientist Sir Francis Galton went to a country fair and
+watched as hundreds of people individually guessed the weight that a live ox would be
+after it was “slaughtered and dressed.” Their average guess—their collective judgment—
+was 1,197 pounds, one pound short of the correct answer, 1,198 pounds. It was the earliest
+
+demonstration of a phenomenon popularized by—and now named for—James
+Surowiecki’s bestseller The Wisdom of Crowds. Aggregating the judgment of many
+consistently beats the accuracy of the average member of the group, and is often as
+startlingly accurate as Galton’s weight-guessers. The collective judgment isn’t always
+more accurate than any individual guess, however. In fact, in any group there are likely to
+be individuals who beat the group. But those bull’s-eye guesses typically say more about
+the power of luck—chimps who throw a lot of darts will get occasional bull’s-eyes—than
+about the skill of the guesser. That becomes clear when the exercise is repeated many
+times. There will be individuals who beat the group in each repetition, but they will tend
+to be different individuals. Beating the average consistently requires rare skill.
+Some reverently call it the miracle of aggregation but it is easy to demystify. The key is
+recognizing that useful information is often dispersed widely, with one person possessing
+a scrap, another holding a more important piece, a third having a few bits, and so on.
+When Galton watched people guessing the weight of the doomed ox, he was watching
+them translate whatever information they had into a number. When a butcher looked at
+the ox, he contributed the information he possessed thanks to years of training and
+experience. When a man who regularly bought meat at the butcher’s store made his
+guess, he added a little more. A third person, who remembered how much the ox weighed
+at last year’s fair, did the same. And so it went. Hundreds of people added valid
+information, creating a collective pool far greater than any one of them possessed. Of
+course they also contributed myths and mistakes, creating a pool of misleading clues as
+big as the pool of useful clues. But there was an important difference between the two
+pools. All the valid information pointed in one direction—toward 1,198 pounds—but the
+errors had different sources and pointed in different directions. Some suggested the
+correct answer was higher, some lower. So they canceled each other out. With valid
+information piling up and errors nullifying themselves, the net result was an
+astonishingly accurate estimate.
+How well aggregation works depends on what you are aggregating. Aggregating the
+judgments of many people who know nothing produces a lot of nothing. Aggregating the
+judgments of people who know a little is better, and if there are enough of them, it can
+produce impressive results, but aggregating the judgments of an equal number of people
+who know lots about lots of different things is most effective because the collective pool
+of information becomes much bigger. Aggregations of aggregations can also yield
+impressive results. A well-conducted opinion survey aggregates a lot of information about
+voter intentions, but combining surveys—a “poll of polls”—turns many information pools
+into one big pool. That’s the core of what Nate Silver, Sam Wang, and other statisticians
+did in the presidential election of 2012. And a poll of polls can be further aggregated with
+other data sources. PollyVote is a project of an academic consortium that forecasts
+presidential elections by aggregating diverse sources, including election polls, the
+judgments of a panel of political experts, and quantitative models developed by political
+scientists. In operation since the 1990s, it has a strong record, often sticking with the
+eventual winner when the polls turn and the experts change their minds.
+Now look at how foxes approach forecasting. They deploy not one analytical idea but
+
+many and seek out information not from one source but many. Then they synthesize it all
+into a single conclusion. In a word, they aggregate. They may be individuals working
+alone, but what they do is, in principle, no different from what Galton’s crowd did. They
+integrate perspectives and the information contained within them. The only real
+difference is that the process occurs within one skull.
+But doing this sort of inside-your-head aggregation can be challenging. Consider a
+guess-the-number game in which players must guess a number between 0 and 100. The
+person whose guess comes closest to two-thirds of the average guess of all contestants
+wins. That’s it. And imagine there is a prize: the reader who comes closest to the correct
+answer wins a pair of business-class tickets for a flight between London and New York.
+The Financial Times actually held this contest in 1997, at the urging of Richard Thaler,
+a pioneer of behavioral economics. If I were reading the Financial Times in 1997, how
+would I win those tickets? I might start by thinking that because anyone can guess
+anything between 0 and 100 the guesses will be scattered randomly. That would make the
+average guess 50. And two-thirds of 50 is 33. So I should guess 33. At this point, I’m
+feeling pretty pleased with myself. I’m sure I’ve nailed it. But before I say “final answer,” I
+pause, think about the other contestants, and it dawns on me that they went through the
+same thought process as I did. Which means they all guessed 33 too. Which means the
+average guess is not 50. It’s 33. And two-thirds of 33 is 22. So my first conclusion was
+actually wrong. I should guess 22.
+Now I’m feeling very clever indeed. But wait! The other contestants also thought about
+the other contestants, just as I did. Which means they would have all guessed 22. Which
+means the average guess is actually 22. And two-thirds of 22 is about 15. So I should…See
+where this is going? Because the contestants are aware of each other, and aware that they
+are aware, the number is going to keep shrinking until it hits the point where it can no
+longer shrink. That point is 0. So that’s my final answer. And I will surely win. My logic is
+airtight. And I happen to be one of those highly educated people who is familiar with
+game theory, so I know 0 is called the Nash equilibrium solution. QED. The only question
+is who will come with me to London.
+Guess what? I’m wrong.
+In the actual contest, many people did work all the way down to 0, but 0 was not the
+right answer. It wasn’t even close to right. The average guess of all the contestants was
+18.91, so the winning guess was 13. How did I get this so wrong? It wasn’t my logic, which
+was sound. I failed because I only looked at the problem from one perspective—the
+perspective of logic.
+Who are the other contestants? Are they all the sort of people who would think about
+this carefully, spot the logic, and pursue it relentlessly to the final answer of 0? If they
+were Vulcans, certainly. But they are humans. Maybe we can assume that Financial Times
+readers are a tad smarter than the general public, and better puzzle solvers, but they can’t
+all be perfectly rational. Surely some of them will be cognitively lazy and fail to realize
+that the other contestants are working through the problem just as they are. They will
+settle on 33 as their final answer. Maybe some others will spot the logic and get to 22, but
+
+they may not keep thinking, so they will stop there. And that’s just what happened—33
+and 22 were popular answers. And because I did not think about the problem from this
+different perspective, and factor it into my own judgment, I was wrong.
+What I should have done is look at the problem from both perspectives—the
+perspectives of both logic and psycho-logic—and combine what I saw. And this merging of
+perspectives need not be limited to two. In Thaler’s guess-the-number game we might
+easily imagine a third perspective and use it to further improve our judgment. The first
+perspective is that of the rational Vulcan. The second is that of the sometimes rational but
+a little lazy human. A third perspective would be that of contestants who identified the
+first two perspectives and aggregated them to make their guess. In the original Star Trek
+TV series, Mr. Spock was the unflappably logical Vulcan, Dr. McCoy was the hot-headed
+human, and Captain Kirk was the synthesis of the two. In the guess-the-number game,
+Spock’s answer would have been 0, McCoy’s would have been 33—or maybe 22—and
+Captain Kirk would have considered them both. So we could call this the Captain Kirk
+perspective. If there are only a few Captain Kirks among the contestants, their responses
+may not shift the math much. But if there are more, their sophisticated thinking may
+make a significant difference and it would improve our answer, at least a little, if we could
+factor that third perspective into our own judgment. It would not be easy. This is getting
+complicated and the gradations of judgment required—should the final guess be 10 or 11
+or 12?—are fine-grained. But sometimes these fine distinctions are the difference between
+good and great, as we will see later with the superforecasters.
+And there is no reason to stop at three or four perspectives, although in the guess-thenumber game that’s about as far as it is practical to go. In other contexts, a fourth, fifth,
+and sixth perspective can further sharpen a judgment. In theory, there is no limit. So the
+best metaphor for this process is the vision of the dragonfly.
+Like us, dragonflies have two eyes, but theirs are constructed very differently. Each eye
+is an enormous, bulging sphere, the surface of which is covered with tiny lenses.
+Depending on the species, there may be as many as thirty thousand of these lenses on a
+single eye, each one occupying a physical space slightly different from those of the
+adjacent lenses, giving it a unique perspective. Information from these thousands of
+unique perspectives flows into the dragonfly’s brain where it is synthesized into vision so
+superb that the dragonfly can see in almost every direction simultaneously, with the
+clarity and precision it needs to pick off flying insects at high speed.
+A fox with the bulging eyes of a dragonfly is an ugly mixed metaphor but it captures a
+key reason why the foresight of foxes is superior to that of hedgehogs with their greentinted glasses. Foxes aggregate perspectives.
+Unfortunately, aggregation doesn’t come to us naturally. The tip-of-your-nose
+perspective insists that it sees reality objectively and correctly, so there is no need to
+consult other perspectives. All too often we agree. We don’t consider alternative views—
+even when it’s clear that we should.
+This is painfully obvious at a poker table. Even weak players know, in principle, that
+seeing through the eyes of opponents is critical. She raised the bet $20? What does that
+
+tell me about her thinking—and the cards she has? Each bet is another clue to what your
+opponent is holding, or wants you to think she is holding, and the only way to piece it
+together is to imagine yourself in her seat. Good perspective-takers can make a lot of
+money. So you might suppose that anyone who takes poker seriously would get good at it,
+quickly, or take up another hobby. And yet they so often don’t.
+“Here’s a very simple example,” says Annie Duke, an elite professional poker player,
+winner of the World Series of Poker, and a former PhD-level student of psychology.
+“Everyone who plays poker knows you can either fold, call, or raise [a bet]. So what will
+happen is that when a player who isn’t an expert sees another player raise, they
+automatically assume that that player is strong, as if the size of the bet is somehow
+correlated at one with the strength of the other person’s hand.” This is a mistake. Duke
+teaches poker and to get her students to see like dragonflies she walks them through a
+game situation. A hand is dealt. You like your cards. In the first of several rounds of
+betting, you wager a certain amount. The other player immediately raises your bet
+substantially. Now, what do you think the other player has? Duke has taught thousands
+of students “and universally, they say ‘I think they have a really strong hand.’ ” So then
+she asks them to imagine the same situation, except they’re playing against her. The cards
+are dealt. Their hand is more than strong—it’s unbeatable. Duke makes her bet. Now,
+what will you do? Will you raise her bet? “And they say to me, ‘Well, no.’ ” If they raise,
+Duke may conclude their hand is strong and fold. They don’t want to scare her off. They
+want Duke to stay in for each of the rounds of betting so they can expand the pot as much
+as possible before they scoop it up. So they won’t raise. They’ll only call. Duke then walks
+them through the same hypothetical with a hand that is beatable but still very strong.
+Will you raise? No. How about a little weaker hand that is still a likely winner? No raise.
+“They would never raise with any of these really great hands because they don’t want to
+chase me away.” Then Duke asks them: Why did you assume that an opponent who raises
+the bet has a strong hand if you would not raise with the same strong hand? “And it’s not
+until I walk them through the exercise,” Duke says, that people realize they failed to truly
+look at the table from the perspective of their opponent.
+If Duke’s students were all vacationing retirees trying poker for the first time, this
+would only tell us that dilettantes tend to be naive. But “these are people who have played
+enough poker, and are passionate about the game, and consider themselves good enough,
+that they’re paying a thousand dollars for a seminar with me,” Duke says. “And they don’t
+understand this basic concept.”22
+Stepping outside ourselves and really getting a different view of reality is a struggle. But
+foxes are likelier to give it a try. Whether by virtue of temperament or habit or conscious
+effort, they tend to engage in the hard work of consulting other perspectives.
+But remember the old reflexivity-paradox joke. There are two types of people in the
+world: those who think there are two types and those who don’t. I’m of the second type.
+My fox/hedgehog model is not a dichotomy. It is a spectrum. In EPJ, my analyses
+extended to what I called “hybrids”—“fox-hedgehogs,” who are foxes a little closer to the
+hedgehog end of the spectrum, and “hedgehog-foxes,” who are hedgehogs with a little
+
+foxiness. But even expanding the categories to four doesn’t capture people’s styles of
+thinking. People can and do think differently in different circumstances—cool and
+calculating at work, perhaps, but intuitive and impulsive when shopping. And our
+thinking habits are not immutable. Sometimes they evolve without our awareness of the
+change. But we can also, with effort, choose to shift gears from one mode to another.23
+No model captures the richness of human nature. Models are supposed to simplify
+things, which is why even the best are flawed. But they’re necessary. Our minds are full of
+models. We couldn’t function without them. And we often function pretty well because
+some of our models are decent approximations of reality. “All models are wrong,” the
+statistician George Box observed, “but some are useful.” The fox/hedgehog model is a
+starting point, not the end.
+Forget the dart-throwing-chimp punch line. What matters is that EPJ found modest but
+real foresight, and the critical ingredient was the style of thinking. The next step was
+figuring out how to advance that insight.
+
+

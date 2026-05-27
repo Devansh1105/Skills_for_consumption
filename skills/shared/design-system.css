@@ -1,0 +1,150 @@
+/* ============================================================
+   Distilled Book — Design System
+   One stylesheet for every output, so all books look consistent,
+   polished, and readable. Visuals must use these tokens/components
+   rather than inventing ad-hoc styles.
+   ============================================================ */
+
+:root {
+  /* Type scale (fluid-ish, optimized for reading) */
+  --font-body: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  --font-ui:   ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", "Cascadia Code", Menlo, monospace;
+
+  --fs-base: 1.125rem;     /* body */
+  --fs-sm:   0.9rem;
+  --fs-lg:   1.35rem;
+  --fs-h3:   1.5rem;
+  --fs-h2:   2rem;
+  --fs-h1:   2.75rem;
+  --leading: 1.65;
+  --measure: 68ch;         /* max line length for comfortable reading */
+
+  /* Palette — neutral page, ONE accent. Color = meaning, not decoration. */
+  --bg:        #faf8f4;
+  --surface:   #ffffff;
+  --ink:       #1f1d1a;
+  --ink-soft:  #4b4843;
+  --ink-faint: #8a857d;
+  --line:      #e6e1d8;
+
+  --accent:        #b5481f;   /* focus / emphasis */
+  --accent-soft:   #f3e2da;
+  --accent-ink:    #7a2f12;
+
+  --info:    #2f6f8f;  --info-soft:  #e0eef4;
+  --good:    #3f7a4d;  --good-soft:  #e2efe4;
+  --warn:    #9a6a14;  --warn-soft:  #f5ebd6;
+
+  --radius: 12px;
+  --shadow: 0 1px 2px rgba(0,0,0,.04), 0 8px 24px rgba(0,0,0,.05);
+  --space:  1.5rem;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg:#16140f; --surface:#1f1c16; --ink:#ece7dd; --ink-soft:#c3bdb1;
+    --ink-faint:#8a857d; --line:#322e26;
+    --accent:#e0794f; --accent-soft:#3a261d; --accent-ink:#f0a583;
+    --info-soft:#16323d; --good-soft:#17301d; --warn-soft:#322611;
+    --shadow:0 1px 2px rgba(0,0,0,.3), 0 8px 24px rgba(0,0,0,.4);
+  }
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: var(--fs-base);
+  line-height: var(--leading);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Reading column */
+.book { max-width: var(--measure); margin: 0 auto; padding: 3rem 1.25rem 6rem; }
+.book p, .book li { color: var(--ink-soft); }
+.book > * { margin-block: 0 1.1em; }
+
+h1,h2,h3,h4 { font-family: var(--font-ui); color: var(--ink); line-height: 1.2; font-weight: 700; }
+h1 { font-size: var(--fs-h1); margin-block: 0 .5em; letter-spacing: -.02em; }
+h2 { font-size: var(--fs-h2); margin-block: 2.5em 0.6em; padding-top: 1.5em; border-top: 1px solid var(--line); }
+h3 { font-size: var(--fs-h3); margin-block: 1.8em 0.5em; }
+a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 2px; }
+
+code { font-family: var(--font-mono); font-size: .9em; background: var(--accent-soft); padding: .1em .35em; border-radius: 4px; }
+pre { font-family: var(--font-mono); font-size: var(--fs-sm); background: var(--surface); border: 1px solid var(--line);
+      border-radius: var(--radius); padding: 1rem 1.25rem; overflow-x: auto; line-height: 1.5; }
+pre code { background: none; padding: 0; }
+
+/* ---------- Callouts: re-encode the author's emphasis ---------- */
+.callout { font-family: var(--font-ui); border-radius: var(--radius); padding: 1rem 1.25rem;
+           margin-block: 1.5em; border-left: 4px solid var(--accent); background: var(--accent-soft); }
+.callout .label { font-size: var(--fs-sm); font-weight: 700; letter-spacing: .06em; text-transform: uppercase;
+                  color: var(--accent-ink); margin: 0 0 .35em; }
+.callout.info { border-color: var(--info); background: var(--info-soft); }
+.callout.info .label { color: var(--info); }
+.callout.good { border-color: var(--good); background: var(--good-soft); }
+.callout.good .label { color: var(--good); }
+.callout.warn { border-color: var(--warn); background: var(--warn-soft); }
+.callout.warn .label { color: var(--warn); }
+
+/* Key-principle card — for high-emphasis ideas */
+.principle { font-family: var(--font-ui); background: var(--surface); border: 1px solid var(--line);
+             border-top: 3px solid var(--accent); border-radius: var(--radius); padding: 1.25rem 1.5rem;
+             box-shadow: var(--shadow); margin-block: 1.75em; }
+.principle .tag { font-size: var(--fs-sm); color: var(--accent); font-weight: 700; letter-spacing: .05em; }
+.principle .statement { font-size: var(--fs-lg); color: var(--ink); font-weight: 600; margin: .25em 0 0; }
+
+/* ---------- Figures & visuals ---------- */
+figure { margin: 2em 0; }
+figure svg, figure img, .viz { max-width: 100%; }
+.viz { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+       padding: 1.25rem; box-shadow: var(--shadow); }
+figcaption { font-family: var(--font-ui); font-size: var(--fs-sm); color: var(--ink-faint);
+             margin-top: .6em; text-align: center; font-style: italic; }
+
+/* Comparison / data tables */
+table { width: 100%; border-collapse: collapse; font-family: var(--font-ui); font-size: var(--fs-sm); margin: 2em 0; }
+th, td { text-align: left; padding: .6rem .8rem; border-bottom: 1px solid var(--line); }
+thead th { color: var(--ink); border-bottom: 2px solid var(--ink-faint); font-weight: 700; }
+tbody tr:hover { background: var(--accent-soft); }
+
+/* ---------- Interactive controls ---------- */
+.control { font-family: var(--font-ui); display: flex; gap: .75rem; align-items: center; flex-wrap: wrap;
+           margin: 1rem 0; font-size: var(--fs-sm); }
+.control input[type="range"] { accent-color: var(--accent); flex: 1; min-width: 160px; }
+.control .readout { font-family: var(--font-mono); font-weight: 700; color: var(--accent); }
+button.toggle { font-family: var(--font-ui); border: 1px solid var(--line); background: var(--surface);
+                color: var(--ink); border-radius: 999px; padding: .4rem .9rem; cursor: pointer; }
+button.toggle[aria-pressed="true"] { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+/* ---------- Animated visuals ---------- */
+.reveal-step { opacity: 0; transform: translateY(8px); transition: opacity .5s ease, transform .5s ease; }
+.reveal-step.in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  .reveal-step { opacity: 1 !important; transform: none !important; transition: none !important; }
+  * { animation: none !important; }
+}
+
+/* ---------- Chrome: TOC, principles rail, chapter headers ---------- */
+.cover { text-align: center; padding: 4rem 0 3rem; border-bottom: 1px solid var(--line); margin-bottom: 2rem; }
+.cover .author { font-family: var(--font-ui); color: var(--ink-faint); font-size: var(--fs-lg); }
+.cover .badge { display:inline-block; font-family: var(--font-ui); font-size: var(--fs-sm); color: var(--accent);
+                border: 1px solid var(--accent); border-radius: 999px; padding: .2rem .7rem; margin-top: 1rem; }
+
+nav.toc { font-family: var(--font-ui); background: var(--surface); border: 1px solid var(--line);
+          border-radius: var(--radius); padding: 1.25rem 1.5rem; margin: 2rem 0; }
+nav.toc ol { margin: 0; padding-left: 1.25rem; }
+nav.toc a { color: var(--ink-soft); text-decoration: none; }
+nav.toc a:hover { color: var(--accent); }
+
+.principles-rail { font-family: var(--font-ui); background: var(--accent-soft); border-radius: var(--radius);
+                   padding: 1.25rem 1.5rem; margin: 2rem 0; }
+.principles-rail h3 { color: var(--accent-ink); margin-top: 0; }
+.principles-rail ul { margin: 0; padding-left: 1.2rem; }
+
+.chapter { scroll-margin-top: 1rem; }
+.chapter-meta { font-family: var(--font-ui); font-size: var(--fs-sm); color: var(--ink-faint); letter-spacing: .05em; text-transform: uppercase; }

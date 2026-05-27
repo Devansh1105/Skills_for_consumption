@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>The Autobiography of Benjamin Franklin — distilled</title>
+<style>
+:root{
+  --font-body:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+  --font-ui:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --font-mono:ui-monospace,"SF Mono","Cascadia Code",Menlo,monospace;
+  --fs-base:1.16rem;--fs-sm:.9rem;--fs-lg:1.32rem;--fs-h3:1.5rem;--fs-h2:2rem;--fs-h1:2.9rem;
+  --leading:1.72;--measure:66ch;
+  --bg:#faf8f4;--surface:#fff;--ink:#22201c;--ink-soft:#43403a;--ink-faint:#8a857d;--line:#e6e1d8;
+  --accent:#b5481f;--accent-soft:#f3e2da;--accent-ink:#7a2f12;
+  --info:#2f6f8f;--info-soft:#e0eef4;--good:#3f7a4d;--good-soft:#e2efe4;--warn:#9a6a14;--warn-soft:#f5ebd6;
+  --radius:12px;--shadow:0 1px 2px rgba(0,0,0,.04),0 10px 30px rgba(0,0,0,.06);
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#16140f;--surface:#1f1c16;--ink:#ece7dd;--ink-soft:#cdc8bd;--ink-faint:#8a857d;--line:#322e26;
+  --accent:#e0794f;--accent-soft:#3a261d;--accent-ink:#f0a583;--info-soft:#16323d;--good-soft:#17301d;
+  --warn-soft:#322611;--shadow:0 1px 2px rgba(0,0,0,.3),0 10px 30px rgba(0,0,0,.45);}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:var(--fs-base);line-height:var(--leading);-webkit-font-smoothing:antialiased;height:100vh;display:flex;flex-direction:column;overflow:hidden}
+.screen p,.screen li{color:var(--ink-soft)}
+h1,h2,h3,h4{font-family:var(--font-ui);color:var(--ink);line-height:1.18;font-weight:700}
+h1{font-size:var(--fs-h1);margin-block:0 .4em;letter-spacing:-.02em}
+h2{font-size:var(--fs-h2);margin-block:.2em .2em;position:relative;display:inline-block}
+h3{font-size:var(--fs-h3);margin-block:1.9em .5em}
+a{color:var(--accent);text-underline-offset:2px}
+em{color:inherit}
+
+#progress{position:fixed;top:0;left:0;height:4px;width:0;background:linear-gradient(90deg,var(--accent),var(--warn));z-index:60;transition:width .15s linear}
+.topbar{display:flex;align-items:center;gap:1rem;padding:.6rem 1.1rem;border-bottom:1px solid var(--line);background:var(--surface);flex-wrap:wrap;z-index:40}
+.topbar .bt{font-family:var(--font-ui);font-weight:800;font-size:.95rem;color:var(--ink);margin-right:auto}
+.tabs{display:flex;gap:.35rem;flex-wrap:wrap}
+.tab{font-family:var(--font-ui);font-size:.8rem;border:1px solid var(--line);background:var(--bg);color:var(--ink-soft);border-radius:999px;padding:.3rem .75rem;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.tab.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.tab:hover:not(.active){border-color:var(--accent);color:var(--accent)}
+.stage{flex:1;overflow-y:auto;scroll-behavior:smooth}
+.screen{display:none;max-width:var(--measure);margin:0 auto;padding:2.4rem 1.25rem 4rem}
+.screen.active{display:block;animation:screenIn .5s cubic-bezier(.2,.7,.2,1)}
+.screen>*{margin-block:0 1.15em}
+@keyframes screenIn{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+.screen.active h2::after{content:"";position:absolute;left:0;bottom:-.12em;height:3px;width:0;background:var(--accent);border-radius:2px;animation:uline .7s .3s cubic-bezier(.2,.7,.2,1) forwards}
+@keyframes uline{to{width:2.6rem}}
+.navbar{display:flex;align-items:center;gap:1rem;padding:.7rem 1.1rem;border-top:1px solid var(--line);background:var(--surface)}
+.navbar button{font-family:var(--font-ui);font-weight:700;font-size:.85rem;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;padding:.5rem .95rem;cursor:pointer;transition:border-color .2s,color .2s}
+.navbar button:hover:not(:disabled){border-color:var(--accent);color:var(--accent)}
+.navbar button:disabled{opacity:.35;cursor:default}
+.navbar .ind{margin:0 auto;font-family:var(--font-ui);font-size:.8rem;color:var(--ink-faint);letter-spacing:.03em}
+
+.reveal{opacity:0;transform:translateY(16px);transition:opacity .6s cubic-bezier(.2,.7,.2,1),transform .6s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+
+/* orientation frame + pull quote (comprehension-first scaffolding) */
+.frame{font-family:var(--font-ui);background:var(--info-soft);border-radius:var(--radius);padding:1.1rem 1.3rem;margin-block:1.8em;font-size:1rem}
+.frame .lab{font-size:.74rem;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--info);margin:0 0 .35em}
+.frame p{margin:0;color:var(--ink-soft);font-size:1rem}
+.pull{font-family:var(--font-ui);font-size:1.4rem;line-height:1.4;color:var(--ink);font-style:italic;border-left:4px solid var(--accent);padding:.15em 0 .15em 1rem;margin-block:1.4em}
+.pull .who{display:block;font-size:.9rem;font-style:normal;color:var(--ink-faint);margin-top:.5rem}
+
+figure{margin:2.2em 0}figure svg{max-width:100%;height:auto;display:block;margin:0 auto}
+.viz{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:1.4rem;box-shadow:var(--shadow)}
+figcaption{font-family:var(--font-ui);font-size:var(--fs-sm);color:var(--ink-faint);margin-top:.7em;text-align:center;font-style:italic}
+
+.stats{display:flex;flex-wrap:wrap;gap:1rem;font-family:var(--font-ui);margin-block:2em}
+.stat{flex:1;min-width:120px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:1rem;text-align:center;box-shadow:var(--shadow)}
+.stat .num{font-size:2.1rem;font-weight:800;color:var(--accent);line-height:1}
+.stat .lab{font-size:var(--fs-sm);color:var(--ink-faint);margin-top:.3rem}
+
+.cover{text-align:center;padding:2.5rem 0 2.5rem;border-bottom:1px solid var(--line);margin-bottom:1.5rem}
+.cover .author{font-family:var(--font-ui);color:var(--ink-faint);font-size:var(--fs-lg)}
+.cover .badge{display:inline-block;font-family:var(--font-ui);font-size:var(--fs-sm);color:var(--accent);border:1px solid var(--accent);border-radius:999px;padding:.2rem .8rem;margin-top:1rem}
+nav.toc{font-family:var(--font-ui);background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:1.25rem 1.5rem;margin-block:1.5rem}
+nav.toc ol{margin:.5rem 0 0;padding-left:1.25rem}nav.toc a{color:var(--ink-soft);text-decoration:none}nav.toc a:hover{color:var(--accent)}
+.chapter-meta{font-family:var(--font-ui);font-size:var(--fs-sm);color:var(--ink-faint);letter-spacing:.05em;text-transform:uppercase}
+
+.draw{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.8s ease}
+.in .draw,.draw.in{stroke-dashoffset:0}
+.svg-node{opacity:0;transition:opacity .6s ease}.in .svg-node{opacity:1}
+
+.timeline{list-style:none;margin:1rem 0 0;padding:0;position:relative}
+.timeline:before{content:"";position:absolute;left:13px;top:6px;bottom:6px;width:2px;background:var(--line)}
+.timeline li{position:relative;padding:0 0 1.1rem 2.5rem;font-family:var(--font-ui);color:var(--ink-soft);opacity:0;transform:translateX(10px);transition:opacity .5s,transform .5s}
+.in .timeline li{opacity:1;transform:none}
+.timeline .dot{position:absolute;left:6px;top:4px;width:16px;height:16px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px var(--surface)}
+.timeline .age{font-weight:700;color:var(--accent)}
+.timeline .yr{font-family:var(--font-mono);font-size:var(--fs-sm);color:var(--ink-faint)}
+
+.virtues{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:.7rem;margin-block:1rem;font-family:var(--font-ui)}
+.vcard{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:.7rem .8rem;box-shadow:var(--shadow);opacity:0;transform:translateY(12px) scale(.97);transition:opacity .5s,transform .5s}
+.in .vcard{opacity:1;transform:none}
+.vcard .vn{font-size:.7rem;color:var(--accent);font-weight:800}.vcard .vt{font-weight:700;color:var(--ink)}
+.vcard .vp{font-size:.78rem;color:var(--ink-faint);margin-top:.25rem;line-height:1.35}
+
+.tracker{font-family:var(--font-ui)}
+.tracker .head{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem;margin-bottom:.8rem}
+.tracker .focusname{font-weight:800;color:var(--accent);font-size:1.15rem}
+.tracker .focusprec{color:var(--ink-faint);font-size:.85rem}
+.tracker .ctrls{margin-left:auto;display:flex;gap:.4rem}
+.tracker button{font-family:var(--font-ui);border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:8px;padding:.35rem .6rem;cursor:pointer;font-weight:600}
+.tracker button:hover{border-color:var(--accent);color:var(--accent)}
+.grid{width:100%;border-collapse:collapse;font-size:.78rem}
+.grid th{color:var(--ink-faint);font-weight:600;padding:.2rem;text-align:center}
+.grid td.vlab{text-align:left;color:var(--ink-soft);white-space:nowrap;padding:.18rem .5rem .18rem .2rem;font-weight:600;width:1%}
+.grid td.cell{width:26px;height:22px;border:1px solid var(--line);text-align:center;background:var(--surface);transition:background .3s}
+.grid tr.focus td{background:var(--accent-soft)}.grid tr.focus td.vlab{color:var(--accent-ink)}
+.grid tr.mastered td.cell{background:var(--good-soft)}.grid tr.upcoming td.vlab{color:var(--ink-faint)}
+.spot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--ink);opacity:0;transform:scale(0);transition:opacity .3s,transform .3s}
+.spot.on{opacity:.8;transform:scale(1)}
+@media (max-width:560px){.grid td.cell{width:18px}.vcard .vp{display:none}}
+
+.daybar{display:flex;height:54px;border-radius:8px;overflow:hidden;border:1px solid var(--line);font-family:var(--font-ui);margin:.2rem 0}
+.daybar>div{display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:.72rem;font-weight:700;color:var(--ink);text-align:center;line-height:1.1;padding:0 2px;opacity:0;transform:translateY(6px);transition:opacity .6s ease,transform .6s ease}
+.in .daybar>div{opacity:1;transform:none}.daybar .hr{font-size:.6rem;font-weight:500;color:var(--ink-faint)}
+
+.nrect{fill:var(--surface);stroke:var(--line);stroke-width:1.5}.nrect.f{fill:var(--accent-soft);stroke:var(--accent);stroke-width:2.5}
+.nrect.b{fill:var(--info-soft);stroke:var(--info);stroke-width:1.5}
+.nt{font-family:var(--font-ui,sans-serif);font-size:14px;font-weight:700;fill:var(--ink)}.ns{font-family:var(--font-ui,sans-serif);font-size:11px;fill:var(--ink-faint)}
+.conn{fill:none;stroke:var(--ink-faint);stroke-width:1.6}.hl{fill:none;stroke:var(--accent);stroke-width:2.6}
+
+@media (prefers-reduced-motion:reduce){
+  .reveal,.timeline li,.vcard,.daybar>div{opacity:1!important;transform:none!important;transition:none!important}
+  .draw{stroke-dashoffset:0!important;transition:none!important}.svg-node{opacity:1!important}
+  .screen.active{animation:none}.screen.active h2::after{animation:none;width:2.6rem}*{animation:none!important}
+}
+</style>
+</head>
+<body>
+<div id="progress"></div>
+
+<header class="topbar">
+  <span class="bt">The Autobiography of Benjamin Franklin</span>
+  <nav class="tabs" aria-label="Sections">
+    <button class="tab">✦ Home</button>
+    <button class="tab">1 · Origins</button>
+    <button class="tab">2 · Philadelphia</button>
+    <button class="tab">3 · Virtues</button>
+  </nav>
+</header>
+
+<main class="stage">
+
+<!-- ===================== HOME ===================== -->
+<section class="screen" id="s0">
+  <header class="cover">
+    <h1>The Autobiography of Benjamin Franklin</h1>
+    <p class="author">Benjamin Franklin · written 1771–1790</p>
+    <span class="badge">Distilled · readable + illustrated · 3 sections</span>
+  </header>
+
+  <div class="frame reveal">
+    <p class="lab">What this book is</p>
+    <p>Benjamin Franklin (1706–1790) — printer, scientist, inventor, American founder — wrote his life story late in life as a long letter to his son. It's less a tell-all than a case study: Franklin examining the habits and choices that carried him from poverty to fame, so others might copy what worked. These three sections give you the opening arc, written so you can follow it even if you've never read a word of Franklin — with diagrams and animations that do the explaining where a picture beats a paragraph.</p>
+  </div>
+
+  <nav class="toc reveal" aria-label="Table of contents">
+    <strong>Contents — pick a section, or press <em>Begin reading →</em></strong>
+    <ol>
+      <li><a href="#s1">1 · Origins &amp; Boyhood in Boston</a></li>
+      <li><a href="#s2">2 · Breaking Free &amp; the Walk into Philadelphia</a></li>
+      <li><a href="#s3">3 · The Project of Moral Perfection</a></li>
+    </ol>
+  </nav>
+</section>
+
+<!-- ===================== SECTION 1 ===================== -->
+<article class="screen" id="s1">
+  <p class="chapter-meta reveal">Section 1 · pp. 33–45</p>
+  <h2 class="reveal">Origins &amp; Boyhood in Boston</h2>
+
+  <div class="frame reveal">
+    <p class="lab">Where we begin</p>
+    <p>Franklin starts his story at the very beginning — his family's roots and his own childhood. Before any of his fame, he was the youngest son of a Boston candlemaker, pulled out of school at ten. This section is the raw material he started from, and it quietly sets up the trait that drives everything after: a family of ordinary tradespeople who bettered themselves through reading.</p>
+  </div>
+
+  <p class="reveal">Franklin opens by explaining <em>why</em> he is writing. Having risen, as he puts it, "from the poverty and obscurity in which I was born and bred, to a state of affluence and some reputation in the world," he wants his descendants to know the means he used — because some might suit their own lives and be worth imitating. He'd happily live the whole thing over; and since no one gets that second run, writing it down is the next best thing. He even admits part of his motive is plain vanity — which he refuses to apologize for, arguing it often does real good. That mix of frank self-examination and dry humour is the voice of the whole book, and it's why he lingers on small boyhood episodes a normal memoir would skip: to Franklin, they're <em>evidence</em>.</p>
+
+  <p class="pull reveal">Were it offered to my choice, I should have no objection to a repetition of the same life from its beginning — only asking the advantages authors have in a second edition, to correct some faults of the first.<span class="who">— Franklin, on why he writes</span></p>
+
+  <h3 class="reveal">A family bred to one trade, for three centuries</h3>
+  <p class="reveal">He begins far back. From notes kept by an uncle, Franklin learned the family had lived in one English village — Ecton, in Northamptonshire — for about three hundred years, on a small thirty-acre freehold supported by the village smithy, the eldest son always raised to the blacksmith's trade. One detail pleased him enough to verify in the parish registers: he was "the youngest son of the youngest son for five generations back." It tells you he saw himself as starting from the very tail of an ordinary line — the opposite of a head start.</p>
+
+  <div class="stats reveal">
+    <div class="stat"><div class="num" data-count="300">0</div><div class="lab">years the family lived in Ecton</div></div>
+    <div class="stat"><div class="num" data-count="5">0</div><div class="lab">generations: youngest of the youngest</div></div>
+    <div class="stat"><div class="num" data-count="17">0</div><div class="lab">children of his father Josiah</div></div>
+  </div>
+
+  <p class="reveal">His grandfather Thomas had four sons; two matter here. <em>Uncle Thomas</em>, though bred a blacksmith, taught himself into the profession of scrivener and became a respected, public-spirited man of the county — Franklin's first family example of self-made improvement. <em>Uncle Benjamin</em>, a London silk-dyer, was the one Franklin was named after: bookish, devout, a writer of poetry and collector of pamphlets, who eventually came to live with the family in Boston and taught young Benjamin a shorthand he'd invented. The diagram below just maps the people in this paragraph — you don't need it to follow the story, but it makes the line easy to hold in your head:</p>
+
+  <figure class="reveal">
+    <div class="viz">
+      <svg viewBox="0 0 820 400" role="img" aria-label="The Franklin family, Ecton to Benjamin">
+        <path class="conn draw" pathLength="1" d="M410 52 V80"/>
+        <path class="conn draw" pathLength="1" d="M410 116 V150 M120 150 H690 M120 150 V165 M320 150 V165 M500 150 V165"/>
+        <path class="hl draw" pathLength="1" d="M690 150 V165"/><path class="hl draw" pathLength="1" d="M690 205 V255"/>
+        <path class="hl draw" pathLength="1" d="M660 285 V310 M600 310 H730 M730 310 V320"/><path class="conn draw" pathLength="1" d="M600 310 V320"/>
+        <g class="svg-node"><rect class="nrect" x="210" y="22" rx="9" width="400" height="30"/><text class="nt" x="410" y="42" text-anchor="middle">Ecton, Northamptonshire — the family smithy, ~300 yrs</text></g>
+        <g class="svg-node"><rect class="nrect" x="290" y="80" rx="9" width="240" height="36"/><text class="nt" x="410" y="103" text-anchor="middle">Grandfather Thomas · b.1598</text></g>
+        <g class="svg-node"><rect class="nrect" x="45" y="165" rx="9" width="150" height="40"/><text class="nt" x="120" y="183" text-anchor="middle">Thomas</text><text class="ns" x="120" y="198" text-anchor="middle">self-made scrivener</text></g>
+        <g class="svg-node"><rect class="nrect" x="245" y="165" rx="9" width="150" height="40"/><text class="nt" x="320" y="183" text-anchor="middle">John</text><text class="ns" x="320" y="198" text-anchor="middle">dyer</text></g>
+        <g class="svg-node"><rect class="nrect b" x="425" y="165" rx="9" width="150" height="40"/><text class="nt" x="500" y="183" text-anchor="middle">Benjamin</text><text class="ns" x="500" y="198" text-anchor="middle">uncle &amp; namesake</text></g>
+        <g class="svg-node"><rect class="nrect f" x="615" y="165" rx="9" width="150" height="40"/><text class="nt" x="690" y="183" text-anchor="middle">Josiah</text><text class="ns" x="690" y="198" text-anchor="middle">his father → New England</text></g>
+        <g class="svg-node"><rect class="nrect" x="540" y="255" rx="9" width="240" height="30"/><text class="nt" x="660" y="275" text-anchor="middle">⚭ Abiah Folger (dau. of Peter Folger)</text></g>
+        <g class="svg-node"><rect class="nrect" x="540" y="320" rx="9" width="120" height="40"/><text class="nt" x="600" y="338" text-anchor="middle">James</text><text class="ns" x="600" y="353" text-anchor="middle">printer brother</text></g>
+        <g class="svg-node"><rect class="nrect f" x="670" y="320" rx="9" width="120" height="40"/><text class="nt" x="730" y="338" text-anchor="middle">Benjamin</text><text class="ns" x="730" y="353" text-anchor="middle">the author</text></g>
+      </svg>
+    </div>
+    <figcaption>How the family narrows down to Franklin (highlighted), and where his printer brother James fits.</figcaption>
+  </figure>
+
+  <h3 class="reveal">Why the family crossed the ocean</h3>
+  <p class="reveal">The Franklins were stubborn Protestants who had held their faith through dangerous times — including the reign of the Catholic Queen Mary, when owning an English Bible could mean trouble. Franklin keeps one family anecdote intact because it captures that danger: his great-great-grandfather hid a forbidden English Bible under the lid of a stool and read it to the family by tipping the stool on his knees, while a child watched at the door for the church officer. This religious independence is what eventually put Franklin in America: around 1682, to worship freely among the suppressed nonconformist congregations, his father <em>Josiah</em> emigrated to New England. So Franklin was born in Boston not by accident but because his father chose conscience over comfort and started over.</p>
+
+  <p class="reveal">In America Josiah married twice and had seventeen children; Benjamin, born 1706, was the youngest son. His mother — Josiah's second wife — was <em>Abiah Folger</em>, daughter of an early New England settler, Peter Folger, who had himself written a bold 1675 pamphlet pleading for liberty of conscience and signed his own name to it. On both sides, Franklin came from people who read, wrote, and spoke their minds at some cost.</p>
+
+  <h3 class="reveal">School, cut short — and a trade he couldn't stand</h3>
+  <p class="reveal">Because Benjamin read so early, his father first meant to make him the family's contribution to the Church and sent him to grammar school at eight, where he shot to the top of his class. But within a year, weighing the cost of college against a clergyman's modest pay — with a huge family to feed — Josiah changed course, moving him to a cheaper school for writing and arithmetic. Benjamin wrote well but, by his own admission, failed completely at arithmetic. Then, at ten, his schooling ended: he was taken home to work in his father's shop as a <em>tallow-chandler and soap-boiler</em> — making candles and soap — cutting wicks and minding the store. He hated it.</p>
+
+  <p class="reveal">What he wanted was the sea. Living by the water he learned to swim and handle boats, and was usually the boys' ringleader — sometimes into trouble. He keeps one such episode for its lesson: to build a place to fish on a muddy marsh, he led the boys in carrying off a pile of stones meant for a house and built a small wharf. When it was discovered and they were punished, Benjamin defended the project as <em>useful</em> — and his father corrected him with a principle he never forgot:</p>
+
+  <p class="pull reveal">…that nothing was useful which was not honest.<span class="who">— the first moral Franklin records drawing from his own life</span></p>
+
+  <h3 class="reveal">His parents, and what truly shaped him</h3>
+  <p class="reveal">Franklin pauses to describe his parents, because their characters shaped his. His father Josiah was capable and musical but his real gift was sound judgment: though he never held office, neighbours constantly sought his opinion and asked him to settle disputes. At dinner he steered talk toward some useful subject and ignored the food entirely — leaving Benjamin permanently, conveniently indifferent to what he ate. His mother Abiah was equally robust and nursed all ten of her children. Both lived long (89 and 85) and were married fifty-five years; Franklin set a stone over their grave turning their hardworking lives into a small lesson: be diligent in your calling, and trust Providence.</p>
+
+  <p class="reveal">But what truly formed him was reading. Every penny went to books — Bunyan, then cheap histories, Plutarch's <em>Lives</em>, and two that he believed redirected his life: Defoe's <em>Essay on Projects</em> and Cotton Mather's <em>Essays to do Good</em>. This obvious hunger for books finally decided his father's choice of trade for him. Here is that first stretch of his life at a glance:</p>
+
+  <figure class="reveal">
+    <div class="viz">
+      <p class="chapter-meta" style="margin:0 0 .75rem">The first twelve years</p>
+      <ul class="timeline">
+        <li><span class="dot"></span><span class="age">Born 1706</span> · <span class="yr">Boston</span><br>Youngest son of Josiah &amp; Abiah Franklin.</li>
+        <li><span class="dot"></span><span class="age">Age 8</span> · <span class="yr">1714</span><br>Grammar school — meant for the Church; rises to head of class.</li>
+        <li><span class="dot"></span><span class="age">&lt; 1 yr later</span><br>Pulled out over cost; sent to a writing &amp; arithmetic school.</li>
+        <li><span class="dot"></span><span class="age">Age 10</span> · <span class="yr">1716</span><br>Taken home to the candle trade he disliked.</li>
+        <li><span class="dot"></span><span class="age">Age 12</span> · <span class="yr">1718</span><br>Apprenticed to brother James, the printer — bound until 21.</li>
+      </ul>
+    </div>
+    <figcaption>Reading, not schooling, is the thread that runs through it.</figcaption>
+  </figure>
+
+  <div class="frame reveal">
+    <p class="lab">Where this leaves him → Section 2</p>
+    <p>Because Benjamin loved books, his father apprenticed him to his older son <strong>James</strong>, who had returned from England in 1717 with a printing press. At twelve, Benjamin signed papers binding him to serve his brother until twenty-one. The print shop gave him access to better books — which he devoured late at night — but he still secretly longed for the sea. A gifted, restless boy bound by contract to his own brother: that tension is what the next section grows out of.</p>
+  </div>
+</article>
+
+<!-- ===================== SECTION 2 ===================== -->
+<article class="screen" id="s2">
+  <p class="chapter-meta reveal">Section 2 · pp. 54–64</p>
+  <h2 class="reveal">Breaking Free &amp; the Walk into Philadelphia</h2>
+
+  <div class="frame reveal">
+    <p class="lab">Where we are</p>
+    <p>Benjamin is now a teenager, apprenticed to his brother James in the Boston print shop — talented, proud, and chafing under a brother who treats him roughly. This section is how he broke that contract and ran, and how he washed up penniless in Philadelphia. Franklin tells the arrival in deliberate, almost comic detail, because the whole memoir trades on the contrast between this ragged runaway and the famous man he became.</p>
+  </div>
+
+  <p class="reveal">The apprenticeship had soured. James was harsh — his "passion too often urged him to bestow blows" — even though Benjamin had become genuinely useful, and had even secretly written popular pieces for James's newspaper. After a fresh quarrel, Benjamin asserted his freedom by gambling on a technicality: he knew James would not dare reveal a set of secret indentures, so he simply walked. He is hard on himself about it:</p>
+
+  <p class="pull reveal">It was not fair in me to take this advantage… I therefore reckon it one of the first <em>errata</em> of my life.<span class="who">— Franklin calls his mistakes "errata," a printer's word for errors to fix in a later edition</span></p>
+
+  <p class="reveal">That printer's metaphor — errata, the errors you correct in the next printing — is how Franklin audits his own life throughout the book, and it's worth noticing here. James retaliated by persuading every other printer in Boston to refuse him work. Benjamin had other reasons to leave anyway: he'd made himself unpopular with the colony's leaders, and his blunt arguing about religion had him "pointed at with horror… as an infidel or atheist." With his father now siding with James, leaving openly was impossible. So a friend, Collins, quietly arranged passage on a New York sloop under a cover story. Benjamin sold some of his books for cash, slipped aboard, and three days later landed in New York — about three hundred miles from home, just seventeen, without a single letter of introduction.</p>
+
+  <p class="reveal">New York's one printer, Bradford, had no work but pointed him further on, to Philadelphia. What followed was a brutal relay of a journey — and the map below is its shape; the route draws itself in the order he travelled:</p>
+
+  <figure class="reveal">
+    <div class="viz">
+      <svg viewBox="0 0 760 300" role="img" aria-label="Franklin's runaway journey from Boston to Philadelphia">
+        <defs><style>
+          .leg{fill:none;stroke:var(--accent);stroke-width:3;stroke-linecap:round}
+          .city{fill:var(--surface);stroke:var(--accent);stroke-width:2.5}
+          .ct{font-family:var(--font-ui,sans-serif);font-size:13px;font-weight:700;fill:var(--ink)}
+          .cs{font-family:var(--font-ui,sans-serif);font-size:10.5px;fill:var(--ink-faint)}
+        </style></defs>
+        <path class="leg draw" pathLength="1" d="M700 55 L470 110 L380 150 L250 200 L110 248"/>
+        <g class="svg-node"><circle class="city" cx="700" cy="55" r="7"/><text class="ct" x="690" y="42" text-anchor="end">Boston</text><text class="cs" x="690" y="75" text-anchor="end">home — left in secret</text></g>
+        <g class="svg-node"><circle class="city" cx="470" cy="110" r="7"/><text class="ct" x="470" y="97" text-anchor="middle">New York</text><text class="cs" x="470" y="130" text-anchor="middle">3 days by sloop · no work</text></g>
+        <g class="svg-node"><circle class="city" cx="380" cy="150" r="7"/><text class="ct" x="392" y="146" text-anchor="start">Amboy</text><text class="cs" x="392" y="162" text-anchor="start">storm · 30 hrs · only "filthy rum"</text></g>
+        <g class="svg-node"><circle class="city" cx="250" cy="200" r="7"/><text class="ct" x="262" y="196" text-anchor="start">Burlington</text><text class="cs" x="262" y="212" text-anchor="start">50 miles on foot, in the rain</text></g>
+        <g class="svg-node"><circle class="city" cx="110" cy="248" r="8" style="fill:var(--accent)"/><text class="ct" x="122" y="244" text-anchor="start">Philadelphia</text><text class="cs" x="122" y="260" text-anchor="start">a night row, then a Sunday arrival</text></g>
+      </svg>
+    </div>
+    <figcaption>Boston → New York by sloop, a storm-crossing to Amboy, fifty miles on foot to Burlington, then a night row to Philadelphia.</figcaption>
+  </figure>
+
+  <p class="reveal">Every leg punished him. The crossing toward Amboy hit a squall; a drunken passenger fell overboard and had to be hauled back; they spent thirty hours on the water with no food and nothing to drink but, as he says, "a bottle of filthy rum." A fever the next night he cured himself, having read that cold water and sweating would help. Then fifty miles on foot through hard rain to Burlington — so bedraggled he was suspected of being a runaway servant, and "began now to wish that I had never left home." Kindness carried him the rest of the way: a sociable doctor befriended him on the road, a hospitable old woman fed and lodged him, and finally a passing boat rowed through the night, overshot the city in the dark, and camped at a creek until daybreak.</p>
+
+  <div class="stats reveal">
+    <div class="stat"><div class="num" data-count="300" data-prefix="~">0</div><div class="lab">miles from home</div></div>
+    <div class="stat"><div class="num" data-count="17">0</div><div class="lab">years old</div></div>
+    <div class="stat"><div class="num" data-count="30" data-suffix=" hrs">0</div><div class="lab">storm-tossed, no food</div></div>
+    <div class="stat"><div class="num" data-count="1" data-prefix="$">0</div><div class="lab">Dutch dollar to his name</div></div>
+  </div>
+
+  <p class="reveal">He reaches Philadelphia on a Sunday morning — and tells the scene, in his words, "the more particular" on purpose, so a reader can "compare such unlikely beginnings with the figure I have since made." He is in dirty working clothes, his pockets stuffed with shirts and stockings, knowing no one, his entire fortune a Dutch dollar and a shilling in copper — which he presses on the boatmen anyway, observing that a man is often more generous when he has little than when he has much. Then comes the most famous image in the book:</p>
+
+  <p class="pull reveal">…I walk'd off with a roll under each arm, and eating the other.<span class="who">— the penniless runaway who would become the city's first citizen</span></p>
+
+  <p class="reveal">Not knowing Philadelphia's bread or money, he had asked a baker for "three-penny worth of any sort" and been handed three enormous rolls. Carrying two and eating the third, he walked up Market Street straight past the door of a Mr. Read — whose daughter <em>Deborah</em>, his future wife, watched him pass and thought he made "a most awkward, ridiculous appearance." He gave the spare rolls to a woman and child from the boat, drank river water, and — swept along by churchgoers — drifted into a Quaker meeting house and promptly fell asleep: the first house he ever slept in, in Philadelphia.</p>
+
+  <p class="reveal">Once settled, he sized up the town's two printers and found both wanting: <strong>Bradford</strong>, who wasn't really trained for the trade, and <strong>Keimer</strong>, a bit of a scholar but a poor craftsman and "a good deal of the knave." (In one telling scene, Bradford — unrecognised as the rival's father — genially drew Keimer into blurting out all his business plans while young Franklin stood watching.) Keimer gave him work, and arranged lodging for him at the house of Mr. Read — which is how the ragged runaway came to live, by chance, under his future wife's roof.</p>
+
+  <div class="frame reveal">
+    <p class="lab">Where this leaves him → Section 3</p>
+    <p>So the penniless boy now has a trade, a employer, and a roof in a new city. The arrival scene is the book's baseline — the "before" against which Franklin measures everything he builds next. We now jump well ahead, to the part of the book where the grown, established Franklin turns his engineer's mind on his own character.</p>
+  </div>
+</article>
+
+<!-- ===================== SECTION 3 ===================== -->
+<article class="screen" id="s3">
+  <p class="chapter-meta reveal">Section 3 · pp. 131–143 (Part Two)</p>
+  <h2 class="reveal">The Project of Moral Perfection</h2>
+
+  <div class="frame reveal">
+    <p class="lab">A jump forward</p>
+    <p>This section skips ahead in the book. Franklin wrote it years later, deliberately stepping out of the chronology: by now he is an established Philadelphia printer in his late twenties, and he wants to describe a self-improvement system he invented. It's the most famous — and most copied — idea in the whole memoir, so it's worth seeing exactly how the machine worked.</p>
+  </div>
+
+  <p class="reveal">Franklin set himself what he calls "the bold and arduous project of arriving at moral perfection" — to live "without committing any fault at any time." He assumed it would be simple: know right from wrong, then always choose right. It collapsed almost at once. While he guarded against one fault, another caught him off guard; habit and inclination kept overpowering good intentions. The lesson he drew is the hinge of the whole scheme:</p>
+
+  <p class="pull reveal">Mere speculative conviction that it was our interest to be completely virtuous was not sufficient… the contrary habits must be broken, and good ones acquired and established.<span class="who">— why knowing the good isn't the same as doing it</span></p>
+
+  <p class="reveal">In other words, virtue is a set of <em>habits</em> to be built, not decisions to be willed — so he needed a method for building them. His first design choice was about clarity. Rather than a few grand virtue-names each stuffed with meaning, he used <strong>more names, each pinned to a single sharp precept</strong>, so there was never any vagueness about what to actually do. He settled on thirteen:</p>
+
+  <figure class="reveal">
+    <div class="viz"><div class="virtues" id="virtueCards"></div></div>
+    <figcaption>The thirteen virtues, each reduced to one precept — Franklin's own definitions, verbatim.</figcaption>
+  </figure>
+
+  <p class="reveal">He refused to attack all thirteen at once. Like a gardener weeding one bed at a time rather than the whole plot, he worked on them <strong>one per week, in a deliberate order</strong> — and the order was the clever part. <em>Temperance</em> comes first because a clear head makes all other self-control possible; <em>Silence</em> next, so he'd learn by listening and break his habit of "prattling, punning, and joking"; then <em>Order</em> and <em>Resolution</em> to free and steady the whole effort. Each virtue, once it became a habit, made the next one easier to win.</p>
+
+  <p class="reveal">Then came the engine: a little book, with a line for each virtue and a column for each day. Every time he slipped, he marked a black dot. Each week he gave just <strong>one</strong> virtue his full attention — fighting to keep its line spotless — while only noting lapses in the others. Thirteen virtues took thirteen weeks; four full courses fit in a year. The dream was that, course after course, the dots would thin until he reached a "clean book." You can run his method here — watch the weekly focus slide down and the lines clear:</p>
+
+  <figure class="reveal">
+    <div class="viz tracker" id="tracker">
+      <div class="head">
+        <div><div class="focusname" id="fname">Temperance</div><div class="focusprec" id="fprec"></div></div>
+        <div class="ctrls">
+          <button id="prev" aria-label="previous week">◀</button>
+          <button id="play" aria-label="play/pause">❚❚ Pause</button>
+          <button id="next" aria-label="next week">▶</button>
+        </div>
+      </div>
+      <table class="grid" id="grid"><tbody></tbody></table>
+      <p style="font-size:.8rem;color:var(--ink-faint);margin:.6rem 0 0">Week <span id="wk">1</span> of 13 · the highlighted line is the week's single focus; mastered weeks above it stay clean. <em>(Dots are illustrative.)</em></p>
+    </div>
+    <figcaption>One virtue a week; the focus slides down the book, working toward a "clean book."</figcaption>
+  </figure>
+
+  <p class="reveal">Because the precept of <em>Order</em> demanded that "every part of my business should have its allotted time," one page of the book laid out a fixed plan for the twenty-four-hour day — and, tellingly, he bracketed it with two questions he asked himself every morning and night:</p>
+
+  <figure class="reveal">
+    <div class="viz">
+      <div class="callout" style="font-family:var(--font-ui);background:var(--good-soft);border-radius:var(--radius);padding:.8rem 1rem;margin:0 0 .7rem"><strong style="color:var(--good)">Morning:</strong> "What good shall I do this day?" — then rise, plan, study, breakfast.</div>
+      <div class="daybar" role="img" aria-label="Franklin's fixed 24-hour day">
+        <div style="flex:3;background:var(--warn-soft)">5–8<span class="hr">rise · plan</span></div>
+        <div style="flex:4;background:var(--accent-soft)">8–12<span class="hr">Work</span></div>
+        <div style="flex:2;background:var(--info-soft)">12–2<span class="hr">read · dine</span></div>
+        <div style="flex:4;background:var(--accent-soft)">2–6<span class="hr">Work</span></div>
+        <div style="flex:4;background:var(--good-soft)">6–10<span class="hr">supper · examine</span></div>
+        <div style="flex:7;background:var(--bg)">10–5<span class="hr">Sleep</span></div>
+      </div>
+      <div class="callout" style="font-family:var(--font-ui);background:var(--info-soft);border-radius:var(--radius);padding:.8rem 1rem;margin:.7rem 0 0"><strong style="color:var(--info)">Evening:</strong> "What good have I done to-day?" — the examination of the day, then sleep.</div>
+    </div>
+    <figcaption>His planned day, framed by the two questions that opened and closed it.</figcaption>
+  </figure>
+
+  <p class="reveal">He prefixed the little book with mottoes from Cicero, the Proverbs, and Addison's <em>Cato</em>, plus a short prayer of his own. And the result of actually keeping it was honest rather than triumphant: he was "surpris'd to find myself so much fuller of faults than I had imagined" — but "had the satisfaction of seeing them diminish." His paper pages even wore holes from scraping out old marks, so he moved the tables onto ivory leaves ruled in red ink and marked his faults with an erasable pencil — an engineer's fix for a moral ledger he meant to keep for life.</p>
+
+  <div class="frame reveal">
+    <p class="lab">The point of it all</p>
+    <p>Franklin never reached his "clean book" — he admitted that <em>Order</em> defeated him for the rest of his life. Yet he judged the project a success, believing he owed "the constant felicity of his life" to the attempt. That is the lesson the chapter teaches: not that you can be perfect, but that <em>a flawed system, kept honestly, still bends you upward.</em></p>
+  </div>
+</article>
+
+</main>
+
+<footer class="navbar">
+  <button id="navprev">← Home</button>
+  <span class="ind" id="navind">Start here</span>
+  <button id="navnext">Begin reading →</button>
+</footer>
+
+<script>
+const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const prog=document.getElementById('progress');
+const stage=document.querySelector('.stage');
+const screens=[...document.querySelectorAll('.screen')];
+const tabs=[...document.querySelectorAll('.tab')];
+const prevBtn=document.getElementById('navprev'),nextBtn=document.getElementById('navnext'),indEl=document.getElementById('navind');
+let cur=-1;
+
+function runCount(el){
+  const to=+el.dataset.count,pre=el.dataset.prefix||'',suf=el.dataset.suffix||'';
+  if(reduce){el.textContent=pre+to+suf;return;}
+  const dur=1100,t0=performance.now();
+  const tick=(t)=>{let k=Math.min(1,(t-t0)/dur);k=1-Math.pow(1-k,3);
+    el.textContent=pre+Math.round(to*k)+suf;if(k<1)requestAnimationFrame(tick);};
+  requestAnimationFrame(tick);
+}
+function playScreen(scr){
+  const items=[...scr.querySelectorAll('.reveal,figure')];
+  items.forEach(el=>el.classList.remove('in'));
+  void scr.offsetWidth;
+  items.forEach((el,idx)=>{
+    const delay=reduce?0:Math.min(idx,8)*70;
+    setTimeout(()=>{
+      el.classList.add('in');
+      el.querySelectorAll('.timeline li,.vcard,.daybar>div').forEach((c,j)=>c.style.transitionDelay=(reduce?0:j*0.05)+'s');
+      el.querySelectorAll('.num[data-count]').forEach(runCount);
+    },delay);
+  });
+  if(scr.id==='s3')trackerReset();else trackerPause();
+}
+function activate(i){
+  i=Math.max(0,Math.min(screens.length-1,i));
+  if(i===cur)return;cur=i;
+  screens.forEach((s,k)=>s.classList.toggle('active',k===i));
+  tabs.forEach((t,k)=>t.classList.toggle('active',k===i));
+  stage.scrollTop=0;
+  prevBtn.disabled=i===0;nextBtn.disabled=i===screens.length-1;
+  prevBtn.textContent=i<=1?'← Home':'← Back';
+  nextBtn.textContent=i===0?'Begin reading →':(i===screens.length-1?'✓ Last section':'Next →');
+  indEl.textContent=i===0?'Start here':`Section ${i} of ${screens.length-1}`;
+  playScreen(screens[i]);updateProgress();
+}
+function updateProgress(){
+  const within=(stage.scrollHeight>stage.clientHeight)?stage.scrollTop/(stage.scrollHeight-stage.clientHeight):0;
+  prog.style.width=(((cur+within)/screens.length)*100)+'%';
+}
+function navTo(i){i=Math.max(0,Math.min(screens.length-1,i));const id=screens[i].id;
+  if('#'+id===location.hash)activate(i);else location.hash=id;}
+addEventListener('hashchange',()=>activate(Math.max(0,screens.findIndex(s=>s.id===location.hash.slice(1)))));
+stage.addEventListener('scroll',updateProgress,{passive:true});
+tabs.forEach((t,k)=>t.onclick=()=>navTo(k));
+prevBtn.onclick=()=>navTo(cur-1);nextBtn.onclick=()=>navTo(cur+1);
+addEventListener('keydown',e=>{if(['INPUT','TEXTAREA','BUTTON'].includes(document.activeElement.tagName))return;
+  if(e.key==='ArrowRight')navTo(cur+1);if(e.key==='ArrowLeft')navTo(cur-1);});
+
+const V=[
+ ["Temperance","Eat not to dullness; drink not to elevation."],
+ ["Silence","Speak not but what may benefit others or yourself; avoid trifling conversation."],
+ ["Order","Let all your things have their places; let each part of your business have its time."],
+ ["Resolution","Resolve to perform what you ought; perform without fail what you resolve."],
+ ["Frugality","Make no expense but to do good to others or yourself; waste nothing."],
+ ["Industry","Lose no time; be always employ'd in something useful."],
+ ["Sincerity","Use no hurtful deceit; think innocently and justly."],
+ ["Justice","Wrong none by injuries, or omitting the benefits that are your duty."],
+ ["Moderation","Avoid extremes; forbear resenting injuries so much as you think they deserve."],
+ ["Cleanliness","Tolerate no uncleanliness in body, cloaths, or habitation."],
+ ["Tranquillity","Be not disturbed at trifles, or at accidents common or unavoidable."],
+ ["Chastity","Rarely use venery but for health or offspring."],
+ ["Humility","Imitate Jesus and Socrates."]
+];
+const cards=document.getElementById('virtueCards');
+V.forEach((v,i)=>{const d=document.createElement('div');d.className='vcard';
+  d.innerHTML=`<div class="vn">${i+1}</div><div class="vt">${v[0]}</div><div class="vp">${v[1]}</div>`;cards.appendChild(d);});
+
+const days=['S','M','T','W','T','F','S'];
+const faults=[[1,4,6],[2,5],[0,3,4],[3],[1,6],[2,4],[5],[1],[3,6],[2],[4],[0],[]];
+const tb=document.querySelector('#grid tbody');
+const hrow=document.createElement('tr');hrow.innerHTML='<th></th>'+days.map(d=>`<th>${d}</th>`).join('');tb.appendChild(hrow);
+const rows=[];
+V.forEach((v,i)=>{const tr=document.createElement('tr');
+  let html=`<td class="vlab">${i+1}. ${v[0]}</td>`;
+  for(let d=0;d<7;d++)html+=`<td class="cell"><span class="spot" data-r="${i}" data-d="${d}"></span></td>`;
+  tr.innerHTML=html;tb.appendChild(tr);rows.push(tr);});
+
+let week=0,playing=false,timer=null;
+const fname=document.getElementById('fname'),fprec=document.getElementById('fprec'),wk=document.getElementById('wk');
+const prevW=document.getElementById('prev'),nextW=document.getElementById('next'),playBtn=document.getElementById('play');
+function trackerRender(){
+  rows.forEach((tr,i)=>{tr.classList.toggle('focus',i===week);tr.classList.toggle('mastered',i<week);tr.classList.toggle('upcoming',i>week);});
+  document.querySelectorAll('.spot').forEach(s=>{const r=+s.dataset.r,d=+s.dataset.d;s.classList.toggle('on',r===week&&faults[r].includes(d));});
+  fname.textContent=(week+1)+'. '+V[week][0];fprec.textContent=V[week][1];wk.textContent=week+1;
+}
+function trackerStep(n){week=(week+n+13)%13;trackerRender();}
+function trackerPlay(){if(reduce){playing=false;playBtn.textContent='▶ Play';return;}playing=true;playBtn.textContent='❚❚ Pause';clearInterval(timer);timer=setInterval(()=>trackerStep(1),1500);}
+function trackerPause(){playing=false;playBtn.textContent='▶ Play';clearInterval(timer);}
+function trackerReset(){week=0;trackerRender();trackerPlay();}
+prevW.onclick=()=>{trackerStep(-1);trackerPause();};
+nextW.onclick=()=>{trackerStep(1);trackerPause();};
+playBtn.onclick=()=>{playing?trackerPause():trackerPlay();};
+trackerRender();
+
+activate(Math.max(0,screens.findIndex(s=>s.id===(location.hash.slice(1)||'s0'))));
+</script>
+</body>
+</html>

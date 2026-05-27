@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{{BOOK_TITLE}} — distilled</title>
+  <!-- SELF-CONTAINED OUTPUT: paste the full contents of shared/design-system.css
+       inside this <style> block so the finished file has zero external dependencies. -->
+  <style>
+  {{DESIGN_SYSTEM_CSS}}
+  </style>
+  <!-- Diagrams: prefer hand-authored INLINE SVG so the file stays self-contained and offline.
+       Use Mermaid only if you must, and inline its script (download the lib content into the page)
+       rather than relying on a CDN, so the file still works with no network. -->
+
+</head>
+<body>
+  <main class="book">
+
+    <header class="cover">
+      <h1>{{BOOK_TITLE}}</h1>
+      <p class="author">{{AUTHOR}}</p>
+      <span class="badge">Distilled · {{DENSITY}} · {{RATIO}} of original</span>
+    </header>
+
+    <!-- Persistent rail for the book's high-emphasis throughlines. -->
+    <section class="principles-rail">
+      <h3>Core principles of this book</h3>
+      <ul>
+        {{PRINCIPLES}}
+      </ul>
+    </section>
+
+    <nav class="toc" aria-label="Table of contents">
+      <strong>Contents</strong>
+      <ol>
+        {{TOC}}  <!-- <li><a href="#ch-01">Chapter title</a></li> -->
+      </ol>
+    </nav>
+
+    <!-- Chapter fragments inlined here, each wrapped like: -->
+    <!--
+    <article class="chapter" id="ch-01">
+      <p class="chapter-meta">Chapter 1</p>
+      <h2>Chapter title</h2>
+      ... distilled content + visuals ...
+    </article>
+    -->
+    {{CHAPTERS}}
+
+  </main>
+
+  <!-- Shared interaction helpers. Per-visual JS can be added inline near each figure. -->
+  <script>
+    // Play "reveal-step" animations when they scroll into view (respects reduced-motion via CSS).
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, { threshold: 0.2 });
+    document.querySelectorAll('.reveal-step').forEach(el => io.observe(el));
+  </script>
+</body>
+</html>
