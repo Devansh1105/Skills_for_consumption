@@ -1,0 +1,1503 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Superforecasting — distilled</title>
+<style>
+:root{
+  --font-body:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+  --font-ui:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --font-mono:ui-monospace,"SF Mono","Cascadia Code",Menlo,monospace;
+  --fs-base:1.16rem;--fs-sm:.9rem;--fs-lg:1.32rem;--fs-h3:1.5rem;--fs-h2:2rem;--fs-h1:2.9rem;
+  --leading:1.72;--measure:66ch;
+  --bg:#faf8f4;--surface:#fff;--ink:#22201c;--ink-soft:#43403a;--ink-faint:#8a857d;--line:#e6e1d8;
+  --accent:#b5481f;--accent-soft:#f3e2da;--accent-ink:#7a2f12;
+  --info:#2f6f8f;--info-soft:#e0eef4;--good:#3f7a4d;--good-soft:#e2efe4;--warn:#9a6a14;--warn-soft:#f5ebd6;
+  --radius:12px;--shadow:0 1px 2px rgba(0,0,0,.04),0 10px 30px rgba(0,0,0,.06);
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#16140f;--surface:#1f1c16;--ink:#ece7dd;--ink-soft:#cdc8bd;--ink-faint:#8a857d;--line:#322e26;
+  --accent:#e0794f;--accent-soft:#3a261d;--accent-ink:#f0a583;--info:#5aa3c4;--info-soft:#16323d;--good:#6fb07e;--good-soft:#17301d;
+  --warn:#caa24e;--warn-soft:#322611;--shadow:0 1px 2px rgba(0,0,0,.3),0 10px 30px rgba(0,0,0,.45);}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:var(--fs-base);line-height:var(--leading);-webkit-font-smoothing:antialiased;height:100vh;display:flex;flex-direction:column;overflow:hidden}
+.screen p,.screen li{color:var(--ink-soft)}
+h1,h2,h3,h4{font-family:var(--font-ui);color:var(--ink);line-height:1.18;font-weight:700}
+h1{font-size:var(--fs-h1);margin-block:0 .4em;letter-spacing:-.02em}
+h2{font-size:var(--fs-h2);margin-block:.2em .2em;position:relative;display:inline-block}
+h3{font-size:var(--fs-h3);margin-block:1.9em .5em}
+h4{font-size:1.05rem;margin-block:1.4em .3em}
+a{color:var(--accent);text-underline-offset:2px}
+em{color:inherit}strong{color:var(--ink)}
+
+#progress{position:fixed;top:0;left:0;height:4px;width:0;background:linear-gradient(90deg,var(--accent),var(--warn));z-index:60;transition:width .15s linear}
+.topbar{display:flex;align-items:center;gap:1rem;padding:.6rem 1.1rem;border-bottom:1px solid var(--line);background:var(--surface);flex-wrap:wrap;z-index:40}
+.topbar .bt{font-family:var(--font-ui);font-weight:800;font-size:.95rem;color:var(--ink);margin-right:auto}
+.tabs{display:flex;gap:.35rem;flex-wrap:wrap}
+.tab{font-family:var(--font-ui);font-size:.8rem;border:1px solid var(--line);background:var(--bg);color:var(--ink-soft);border-radius:999px;padding:.3rem .75rem;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.tab.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.tab:hover:not(.active){border-color:var(--accent);color:var(--accent)}
+.stage{flex:1;overflow-y:auto;scroll-behavior:smooth}
+.screen{display:none;max-width:var(--measure);margin:0 auto;padding:2.4rem 1.25rem 4rem}
+.screen.active{display:block;animation:screenIn .5s cubic-bezier(.2,.7,.2,1)}
+.screen>*{margin-block:0 1.15em}
+@keyframes screenIn{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+.screen.active h2::after{content:"";position:absolute;left:0;bottom:-.12em;height:3px;width:0;background:var(--accent);border-radius:2px;animation:uline .7s .3s cubic-bezier(.2,.7,.2,1) forwards}
+@keyframes uline{to{width:2.6rem}}
+.navbar{display:flex;align-items:center;gap:1rem;padding:.7rem 1.1rem;border-top:1px solid var(--line);background:var(--surface)}
+.navbar button{font-family:var(--font-ui);font-weight:700;font-size:.85rem;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;padding:.5rem .95rem;cursor:pointer;transition:border-color .2s,color .2s}
+.navbar button:hover:not(:disabled){border-color:var(--accent);color:var(--accent)}
+.navbar button:disabled{opacity:.35;cursor:default}
+.navbar .ind{margin:0 auto;font-family:var(--font-ui);font-size:.8rem;color:var(--ink-faint);letter-spacing:.03em}
+
+.reveal{opacity:0;transform:translateY(16px);transition:opacity .6s cubic-bezier(.2,.7,.2,1),transform .6s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+
+.frame{font-family:var(--font-ui);background:var(--info-soft);border-radius:var(--radius);padding:1.1rem 1.3rem;margin-block:1.8em;font-size:1rem}
+.frame .lab{font-size:.74rem;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--info);margin:0 0 .35em}
+.frame p{margin:0;color:var(--ink-soft);font-size:1rem}
+.pull{font-family:var(--font-ui);font-size:1.4rem;line-height:1.4;color:var(--ink);font-style:italic;border-left:4px solid var(--accent);padding:.15em 0 .15em 1rem;margin-block:1.4em}
+.pull .who{display:block;font-size:.9rem;font-style:normal;color:var(--ink-faint);margin-top:.5rem}
+
+.callout{font-family:var(--font-ui);border-radius:var(--radius);padding:1rem 1.25rem;margin-block:1.5em;border-left:4px solid var(--accent);background:var(--accent-soft);font-size:1rem}
+.callout .label{font-size:.74rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--accent-ink);margin:0 0 .35em}
+.callout p{margin:0;color:var(--ink-soft)}
+.callout.warn{border-color:var(--warn);background:var(--warn-soft)}.callout.warn .label{color:var(--warn)}
+.callout.good{border-color:var(--good);background:var(--good-soft)}.callout.good .label{color:var(--good)}
+
+.principle{font-family:var(--font-ui);background:var(--surface);border:1px solid var(--line);border-top:3px solid var(--accent);border-radius:var(--radius);padding:1.1rem 1.4rem;box-shadow:var(--shadow);margin-block:1.6em}
+.principle .tag{font-size:.74rem;color:var(--accent);font-weight:800;letter-spacing:.05em;text-transform:uppercase}
+.principle .statement{font-size:var(--fs-lg);color:var(--ink);font-weight:600;margin:.2em 0 0;line-height:1.35}
+
+figure{margin:2.2em 0}figure svg{max-width:100%;height:auto;display:block;margin:0 auto}
+.viz{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:1.4rem;box-shadow:var(--shadow)}
+.viz .vlab{font-family:var(--font-ui);font-size:.72rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-faint);margin:0 0 .9rem}
+figcaption{font-family:var(--font-ui);font-size:var(--fs-sm);color:var(--ink-faint);margin-top:.7em;text-align:center;font-style:italic}
+
+.stats{display:flex;flex-wrap:wrap;gap:1rem;font-family:var(--font-ui);margin-block:2em}
+.stat{flex:1;min-width:130px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:1rem;text-align:center;box-shadow:var(--shadow)}
+.stat .num{font-size:2.1rem;font-weight:800;color:var(--accent);line-height:1}
+.stat .lab{font-size:var(--fs-sm);color:var(--ink-faint);margin-top:.3rem}
+
+.cover{text-align:center;padding:2.5rem 0 2.5rem;border-bottom:1px solid var(--line);margin-bottom:1.5rem}
+.cover .author{font-family:var(--font-ui);color:var(--ink-faint);font-size:var(--fs-lg)}
+.cover .badge{display:inline-block;font-family:var(--font-ui);font-size:var(--fs-sm);color:var(--accent);border:1px solid var(--accent);border-radius:999px;padding:.2rem .8rem;margin-top:1rem}
+nav.toc{font-family:var(--font-ui);background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:1.25rem 1.5rem;margin-block:1.5rem}
+nav.toc ol{margin:.5rem 0 0;padding-left:1.25rem}nav.toc a{color:var(--ink-soft);text-decoration:none}nav.toc a:hover{color:var(--accent)}
+.chapter-meta{font-family:var(--font-ui);font-size:var(--fs-sm);color:var(--ink-faint);letter-spacing:.05em;text-transform:uppercase}
+
+table.cmp{width:100%;border-collapse:collapse;font-family:var(--font-ui);font-size:.92rem;margin:0}
+table.cmp th,table.cmp td{text-align:left;padding:.6rem .75rem;border-bottom:1px solid var(--line);vertical-align:top;color:var(--ink-soft)}
+table.cmp thead th{color:var(--ink);border-bottom:2px solid var(--ink-faint);font-weight:800}
+table.cmp td:first-child,table.cmp th:first-child{color:var(--ink);font-weight:700}
+
+.draw{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.8s ease}
+.in .draw{stroke-dashoffset:0}
+.svg-node{opacity:0;transition:opacity .6s ease}.in .svg-node{opacity:1}
+.svg-node.d2{transition-delay:.5s}.svg-node.d3{transition-delay:1s}.svg-node.d4{transition-delay:1.5s}.svg-node.d5{transition-delay:2s}
+
+/* SVG token classes */
+.s-fill{fill:var(--surface)}.s-line{stroke:var(--line)}.s-ink{fill:var(--ink)}.s-soft{fill:var(--ink-soft)}.s-faint{fill:var(--ink-faint)}
+.nrect{fill:var(--surface);stroke:var(--line);stroke-width:1.5}
+.nrect.acc{fill:var(--accent-soft);stroke:var(--accent);stroke-width:2.5}
+.nrect.info{fill:var(--info-soft);stroke:var(--info);stroke-width:1.8}
+.nt{font-family:var(--font-ui);font-size:13px;font-weight:700;fill:var(--ink)}
+.ns{font-family:var(--font-ui);font-size:10.5px;fill:var(--ink-faint)}
+.axt{font-family:var(--font-ui);font-size:11px;fill:var(--ink-faint)}
+.arr{fill:none;stroke:var(--accent);stroke-width:2.4}
+.gridln{stroke:var(--line);stroke-width:1}
+.perfect{fill:none;stroke:var(--ink-faint);stroke-width:1.6;stroke-dasharray:5 4}
+.curveO{fill:none;stroke:var(--accent);stroke-width:3}
+.curveU{fill:none;stroke:var(--info);stroke-width:3}
+
+@media (prefers-reduced-motion:reduce){
+  .reveal{opacity:1!important;transform:none!important;transition:none!important}
+  .draw{stroke-dashoffset:0!important;transition:none!important}.svg-node{opacity:1!important}
+  .screen.active{animation:none}.screen.active h2::after{animation:none;width:2.6rem}*{animation:none!important}
+}
+</style>
+
+<style>
+.virtues{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:.7rem;margin-block:1rem;font-family:var(--font-ui)}
+.vcard{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:.7rem .8rem;box-shadow:var(--shadow);opacity:0;transform:translateY(12px) scale(.97);transition:opacity .5s,transform .5s}
+.in .vcard{opacity:1;transform:none}
+.vcard .vn{font-size:.7rem;color:var(--accent);font-weight:800}.vcard .vt{font-weight:700;color:var(--ink)}
+.vcard .vp{font-size:.78rem;color:var(--ink-faint);margin-top:.25rem;line-height:1.35}
+.principles-rail{font-family:var(--font-ui);background:var(--accent-soft);border-radius:var(--radius);padding:1.1rem 1.4rem;margin-block:1.5rem}
+.principles-rail h3{color:var(--accent-ink);margin:0 0 .5rem;font-size:1.05rem}
+.principles-rail ul{margin:0;padding-left:1.1rem}.principles-rail li{margin-bottom:.35rem;color:var(--ink-soft)}
+.toc-group{font-weight:800;color:var(--ink);margin:.8rem 0 .2rem;font-size:.85rem;text-transform:uppercase;letter-spacing:.04em}
+</style>
+</head>
+<body>
+<div id="progress"></div>
+
+<header class="topbar">
+  <span class="bt">Superforecasting <span style="color:var(--ink-faint);font-weight:600">· Tetlock &amp; Gardner</span></span>
+  <nav class="tabs" aria-label="Sections">
+    <button class="tab" data-go="s0">✦ Home</button>
+    <button class="tab" data-go="s1">1</button>
+    <button class="tab" data-go="s2">2</button>
+    <button class="tab" data-go="s3">3</button>
+    <button class="tab" data-go="s4">4</button>
+    <button class="tab" data-go="s5">5</button>
+    <button class="tab" data-go="s6">6</button>
+    <button class="tab" data-go="s7">7</button>
+    <button class="tab" data-go="s8">8</button>
+    <button class="tab" data-go="s9">9</button>
+    <button class="tab" data-go="s10">10</button>
+    <button class="tab" data-go="s11">11</button>
+    <button class="tab" data-go="s12">12</button>
+    <button class="tab" data-go="s13">Epi</button>
+    <button class="tab" data-go="s14">★</button>
+  </nav>
+</header>
+
+<main class="stage" id="stage">
+
+<section class="screen" id="s0">
+  <header class="cover">
+    <h1>Superforecasting</h1>
+    <p class="author">Philip E. Tetlock &amp; Dan Gardner · 2015</p>
+    <span class="badge">Distilled &amp; illustrated · all 12 chapters + appendix</span>
+  </header>
+
+  <div class="frame reveal">
+    <p class="lab">What this book is</p>
+    <p>A rigorous answer to a question almost no one measures: <em>how good are the people who tell us what's coming?</em> Tetlock spent decades scoring real forecasts against reality and found that a small group of ordinary people — “superforecasters” — reliably beat experts, pundits, and even intelligence analysts with classified data. This is the whole book, distilled so you can follow it cold, with diagrams that do the explaining where a picture beats a paragraph.</p>
+  </div>
+
+  <section class="principles-rail reveal">
+    <h3>The core ideas, in one place</h3>
+    <ul>
+        <li>Foresight is real and learnable — it is what forecasters <em>do</em>, not who they are.</li>
+        <li>Think in fine-grained probabilities — many shades of “maybe,” never just yes / no.</li>
+        <li>Start from the outside view (base rates), then adjust — and Fermi-ize hard questions into answerable parts.</li>
+        <li>Be a fox, not a hedgehog: gather and synthesize many perspectives (the dragonfly eye).</li>
+        <li>Update your beliefs often, but in small steps — and keep score so you can actually learn.</li>
+        <li>“Perpetual beta” — the drive to keep improving — predicts success ~3× better than intelligence.</li>
+        <li>Treat beliefs as hypotheses to be tested, not treasures to be guarded (active open-mindedness).</li>
+    </ul>
+  </section>
+
+  <nav class="toc reveal" aria-label="Table of contents">
+    <strong>Contents — pick a chapter, or press <em>Begin reading →</em></strong>
+    <ol style="list-style:none;padding-left:0">
+        <li class="toc-group">The problem</li>
+        <li><a data-go="s1" href="#s1">1 · An Optimistic Skeptic</a></li>
+        <li><a data-go="s2" href="#s2">2 · Illusions of Knowledge</a></li>
+        <li><a data-go="s3" href="#s3">3 · Keeping Score</a></li>
+        <li class="toc-group">The discovery — and why they're good</li>
+        <li><a data-go="s4" href="#s4">4 · Superforecasters</a></li>
+        <li><a data-go="s5" href="#s5">5 · Supersmart?</a></li>
+        <li><a data-go="s6" href="#s6">6 · Superquants?</a></li>
+        <li><a data-go="s7" href="#s7">7 · Supernewsjunkies?</a></li>
+        <li><a data-go="s8" href="#s8">8 · Perpetual Beta</a></li>
+        <li><a data-go="s9" href="#s9">9 · Superteams</a></li>
+        <li class="toc-group">Leadership, critiques &amp; what's next</li>
+        <li><a data-go="s10" href="#s10">10 · The Leader's Dilemma</a></li>
+        <li><a data-go="s11" href="#s11">11 · Are They Really So Super?</a></li>
+        <li><a data-go="s12" href="#s12">12 · What's Next?</a></li>
+        <li class="toc-group">Closing</li>
+        <li><a data-go="s13" href="#s13">Epilogue</a></li>
+        <li><a data-go="s14" href="#s14">Appendix · Ten Commandments</a></li>
+    </ol>
+  </nav>
+
+  <div class="navbar" style="border:0;background:none;padding-left:0">
+    <button data-go="s1">Begin reading →</button>
+  </div>
+</section>
+
+<article class="screen" id="s1">
+  <p class="chapter-meta reveal">Chapter 1 · An Optimistic Skeptic</p>
+  <h2 class="reveal">An Optimistic Skeptic</h2>
+
+  <div class="frame reveal">
+    <p class="lab">Where we begin</p>
+    <p>This is the book's opening argument, and it has to do two opposite-seeming jobs at once: convince you that the future is genuinely <em>hard</em> to predict — and that prediction is nonetheless a real, measurable, improvable skill. Tetlock calls the resulting stance "optimistic skepticism." Everything later in the book is built on it.</p>
+  </div>
+
+  <p class="reveal">We are all forecasters. Changing jobs, marrying, buying a home, launching a product — every such decision rests on a picture of how the future will unfold. Often we forecast for ourselves. But when the stakes are high — markets crash, wars loom — we turn to experts. People like <em>Tom Friedman</em>, the <em>New York Times</em> columnist you'll find in the Oval Office one week and at Davos the next, read by millions for his account of what's happening and what comes next.</p>
+
+  <p class="reveal">Now meet <strong>Bill Flack</strong>. He also forecasts global events — but there's far less demand for his. A fifty-five-year-old retiree in Kearney, Nebraska, a former Department of Agriculture worker and avid birdwatcher, Bill spends some of his free time answering questions like <em>"Will Russia officially annex more Ukrainian territory in the next three months?"</em> or <em>"Will any country withdraw from the eurozone in the next year?"</em> — the same hard questions that banks, embassies, and intelligence agencies wrestle with. When he first sees one, he may have no idea. So he does his homework: gathers facts, weighs clashing arguments, and commits to an answer.</p>
+
+  <p class="reveal">No one puts Bill on CNN. And that's a shame — because Bill Flack is a <em>remarkable</em> forecaster. We know this for an unusual reason: every one of his predictions has been dated, recorded, and scored for accuracy by independent scientists. His track record is excellent. He isn't alone. Among the thousands of volunteers answering these questions, about <strong>2%</strong> are this good — engineers, lawyers, artists, retirees. Tetlock calls them <em>superforecasters</em>, "because that is what they are. Reliable evidence proves it."</p>
+
+  <p class="reveal">Could Bill beat a celebrity like Friedman? We can't say — because Friedman's accuracy has <em>never been rigorously tested.</em> There are endless opinions about his record but no hard facts. And that is business as usual everywhere. The news delivers forecasts without ever asking how good the forecaster is; governments and firms pay for predictions of unknown quality; all of us decide on that basis.</p>
+
+  <div class="callout reveal">
+    <p class="label">The core asymmetry</p>
+    <p>A baseball manager wouldn't sign a player without consulting performance stats — fans expect them on the scoreboard. Yet for the forecasters who shape decisions that matter far more than any ballgame, "we're content to be ignorant." The first move of the whole book is simply: <em>start keeping score.</em></p>
+  </div>
+
+  <p class="reveal">The encouraging news, which this book sets out to prove, is that forecasting is not a "you have it or you don't" gift. It is a skill that can be cultivated.</p>
+
+  <h3 class="reveal">The one about the chimp</h3>
+  <p class="reveal">You've probably heard the punch line: <em>the average expert was roughly as accurate as a dart-throwing chimpanzee.</em> Tetlock is the researcher behind it. His study — the most comprehensive assessment of expert judgment in the scientific literature — ran about twenty years, from 1984 to 2004. For a while he didn't mind the joke. It raised awareness, and it makes a valid point: the experts on TV are there for their gift at telling a confident story, not for any proven accuracy. Many have grown wealthy "peddling forecasting of untested value… as dubious as elixirs sold from the back of a wagon."</p>
+
+  <p class="reveal">But as the finding spread, its meaning mutated — like a phrase in a game of telephone. What the research actually showed was narrower and more interesting:</p>
+
+  <div class="callout warn reveal">
+    <p class="label">What the chimp result really said</p>
+    <p>Experts beat random guessing on <strong>short-range</strong> (about one-year) questions. Accuracy then <em>decayed</em> the further out they looked, approaching chimp level only at <strong>three-to-five years</strong>. "Many" experts did little better than chance — but <em>many is not all</em>. The retelling flattened this into "all expert forecasts are useless," which is nonsense, and made the study "a backstop reference for nihilists." Tetlock rejects that reading.</p>
+  </div>
+
+  <p class="reveal">So he stakes out the ground between debunkers and defenders. The debunkers have a point — there are charlatans, and real limits on foresight that may never be surmounted. But they go too far in dismissing all prediction as a fool's errand. Foresight is possible, at least in some situations and to some degree, and the skills can be cultivated. Call him an <strong>optimistic skeptic.</strong></p>
+
+  <h3 class="reveal">The skeptic: clocks, clouds, and a Tunisian fruit vendor</h3>
+  <p class="reveal">To feel the "skeptic" half, consider <strong>Mohamed Bouazizi</strong>, a twenty-six-year-old street vendor in Sidi Bouzid, Tunisia. On 17 December 2010 the police shook him down, confiscated his scales and cart, and a policewoman slapped him and insulted his dead father. Humiliated and powerless, turned away at the town office, he returned with fuel, doused himself, and set himself alight.</p>
+
+  <p class="reveal">Only the ending was unusual — such humiliations are a daily occurrence across the Arab world, mattering to no one but victim and police. Yet this one sparked protests, then the toppling of Tunisia's dictator, then uprisings in Egypt, Libya, Syria, and beyond: the <em>Arab Spring</em>, set off by one powerless man, no different from countless others.</p>
+
+  <figure class="reveal" id="chain">
+    <div class="viz">
+      <p class="vlab">From one humiliation to a NATO war — a chain no one could have run forward</p>
+      <svg viewBox="0 0 880 250" role="img" aria-label="Causal chain from Bouazizi to a NATO intervention">
+        <path class="arr draw" pathLength="1" d="M120 60 H190 M310 60 H380 M500 60 H570 M120 150 H190 M310 150 H380 M500 150 H570 M735 95 V120"/>
+        <g class="svg-node"><rect class="nrect acc" x="10" y="35" rx="9" width="110" height="50"/><text class="nt" x="65" y="56" text-anchor="middle">Bouazizi</text><text class="ns" x="65" y="72" text-anchor="middle">self-immolates</text></g>
+        <g class="svg-node d2"><rect class="nrect" x="200" y="35" rx="9" width="110" height="50"/><text class="nt" x="255" y="56" text-anchor="middle">Protests</text><text class="ns" x="255" y="72" text-anchor="middle">in Tunisia</text></g>
+        <g class="svg-node d3"><rect class="nrect" x="390" y="35" rx="9" width="110" height="50"/><text class="nt" x="445" y="56" text-anchor="middle">Ben Ali flees</text><text class="ns" x="445" y="72" text-anchor="middle">23-yr rule ends</text></g>
+        <g class="svg-node d4"><rect class="nrect" x="580" y="35" rx="9" width="120" height="50"/><text class="nt" x="640" y="56" text-anchor="middle">Arab Spring</text><text class="ns" x="640" y="72" text-anchor="middle">Egypt, Libya, Syria…</text></g>
+        <g class="svg-node d4"><rect class="nrect" x="580" y="125" rx="9" width="120" height="50"/><text class="nt" x="640" y="146" text-anchor="middle">Libyan war</text><text class="ns" x="640" y="162" text-anchor="middle">2012 NATO action</text></g>
+        <g class="svg-node d5"><rect class="nrect info" x="660" y="190" rx="9" width="150" height="50"/><text class="nt" x="735" y="211" text-anchor="middle">A US navigator</text><text class="ns" x="735" y="227" text-anchor="middle">dodging fire over Tripoli</text></g>
+      </svg>
+    </div>
+    <figcaption>Easy to trace backward; impossible to run forward. A Kansas City woman's husband ends up flying combat missions because of one vendor's cart, half a world away.</figcaption>
+  </figure>
+
+  <p class="reveal">Looking backward, a skilled pundit can draw that arc with ease. But could anyone, that fatal morning, have foreseen it? Of course not. You could have called Tunisia a "powder keg" — and you could have said the same the year before, and the decade before. It never blew, until the police pushed one man too far.</p>
+
+  <p class="reveal">In 1972 the meteorologist <strong>Edward Lorenz</strong> asked: "Does the flap of a butterfly's wings in Brazil set off a tornado in Texas?" He had found by accident that tiny differences in weather-simulation inputs — replacing 0.506127 with 0.506 — produced wildly different long-range forecasts. This seeded <em>chaos theory</em>: in nonlinear systems like the atmosphere, small initial differences can mushroom enormously. Not that the butterfly <em>causes</em> the tornado the way a hammer breaks a glass — but without that flap, the system would have evolved differently, and that tornado might never form. Just as the Arab Spring might never have happened, then and there, had the police left Bouazizi alone.</p>
+
+  <p class="reveal">Lorenz overturned an old dream. For centuries scientists imagined reality as a giant <em>clock</em>: learn its gears and you can predict its every move. In 1814 <strong>Laplace</strong> pushed this to the limit — an intellect knowing every force and position could "embrace in a single formula" past and future alike. He called it a "demon." Lorenz answered with the <em>cloud</em>: even knowing all the physics, you cannot predict the exact shape a given cloud will take, because it hinges on butterfly-sensitive feedback. The great irony — today's scientists know vastly more, and trust perfect prediction far less.</p>
+
+  <h3 class="reveal">The optimist: how much is quietly predictable</h3>
+  <p class="reveal">But recognizing limits is one thing; dismissing all prediction is another. Crank up the microscope on an ordinary day for that Kansas City woman. She leaves at 6:30 to <em>beat rush hour</em> — a forecast, and a reliable one. She anticipates other drivers stopping at red lights and signaling before turns. She expects her 10:30 conference-call colleagues to show, and they do. She meets her sister at noon because the restaurant's posted hours are a dependable guide.</p>
+
+  <p class="reveal">Around her, larger predictive machines hum unnoticed: power companies anticipate the morning demand surge and ramp output; Amazon and Google forecast what she'll want; her own employer, the Kansas City Life Insurance Company (founded 1895), profitably forecasts disability and death. Sunrise, sunset, tides, and eclipses can be predicted to the minute, fifty years out — pure Laplacean clockwork. Each pocket of predictability can be punctured (a restaurant may not open; a space rock could nudge Earth's orbit) — there are no certainties — but the predictable is everywhere.</p>
+
+  <div class="principle reveal">
+    <span class="tag">The pivot the whole book turns on</span>
+    <p class="statement">"Clocklike or cloud-like?" is a false dichotomy. How predictable something is depends on <em>what</em> you're predicting, <em>how far</em> into the future, and <em>under what circumstances.</em></p>
+  </div>
+
+  <p class="reveal">Weather makes it concrete: forecasts are reliable a few days out and decay until, much past a week, you might as well consult the chimp. (The time-rule has exceptions — a bull market or the dinosaurs' reign stayed predictable for ages, until they suddenly didn't.) Separating the predictable from the unpredictable is genuinely hard work; there's no shortcut.</p>
+
+  <p class="reveal">Why are weather forecasts good, and slowly getting better? Because meteorologists do something almost no one else does — they run a relentless loop:</p>
+
+  <figure class="reveal" id="loop">
+    <div class="viz">
+      <p class="vlab">The engine of improvement — and why most fields never start it</p>
+      <svg viewBox="0 0 620 200" role="img" aria-label="The forecast, measure, revise, repeat cycle">
+        <path class="arr draw" pathLength="1" d="M150 55 H250" marker-end="url(#ah)"/>
+        <path class="arr draw" pathLength="1" d="M340 95 V120" marker-end="url(#ah)"/>
+        <path class="arr draw" pathLength="1" d="M250 150 H150" marker-end="url(#ah)"/>
+        <path class="arr draw" pathLength="1" d="M90 120 V95" marker-end="url(#ah)"/>
+        <defs><marker id="ah" markerWidth="9" markerHeight="9" refX="6" refY="3" orient="auto"><path d="M0 0 L7 3 L0 6 z" fill="var(--accent)"/></marker></defs>
+        <g class="svg-node"><rect class="nrect acc" x="40" y="35" rx="9" width="110" height="42"/><text class="nt" x="95" y="61" text-anchor="middle">Forecast</text></g>
+        <g class="svg-node d2"><rect class="nrect" x="250" y="35" rx="9" width="110" height="42"/><text class="nt" x="305" y="61" text-anchor="middle">Measure</text></g>
+        <g class="svg-node d3"><rect class="nrect" x="250" y="120" rx="9" width="110" height="42"/><text class="nt" x="305" y="146" text-anchor="middle">Revise</text></g>
+        <g class="svg-node d4"><rect class="nrect" x="40" y="120" rx="9" width="110" height="42"/><text class="nt" x="95" y="146" text-anchor="middle">Repeat</text></g>
+        <text class="ns" x="470" y="90" text-anchor="start">No measurement</text>
+        <text class="ns" x="470" y="108" text-anchor="start">→ no revision</text>
+        <text class="ns" x="470" y="126" text-anchor="start">→ no improvement.</text>
+      </svg>
+    </div>
+    <figcaption>Forecast → measure → revise → repeat. Break the loop at "measure" and the rest never happens.</figcaption>
+  </figure>
+
+  <p class="reveal">Most high-stakes forecasters never close that loop. They have no idea how good their forecasts are, or could be. The root cause is a <em>demand-side</em> problem: the consumers of forecasting — governments, business, the public — don't demand evidence of accuracy. So there's no measurement, no revision, no improvement. Imagine a world that loves running but has no stopwatches, finish lines, or officials: how fast would anyone get? As Bill Gates put it, you make incredible progress only when "you set a clear goal and find a measure that will drive progress" — yet in forecasting even that first step is skipped.</p>
+
+  <p class="reveal">Partly that's because accuracy often isn't even the <em>goal</em>. Forecasts are made to entertain (CNBC's "booyah!" shtick), to advance political agendas, to dress-to-impress wealthy clients, or simply to comfort partisans — "the cognitive equivalent of slipping into a warm bath." This jumble of unspoken goals is exactly why so little gets measured.</p>
+
+  <p class="reveal">And <em>that</em> is why Tetlock is also an optimist. The rigor is so absent that the opportunity is huge: to seize it, all you must do is set the goal — <strong>accuracy</strong> — and get serious about measuring.</p>
+
+  <h3 class="reveal">Phase two: the tournament</h3>
+  <p class="reveal">The chimp study was phase one. Phase two began in 2011, when Tetlock and his partner Barbara Mellers launched the <strong>Good Judgment Project (GJP)</strong> and invited volunteers to forecast the future. Bill Flack signed up; so did thousands. GJP was one of five university teams in a forecasting tournament run by <strong>IARPA</strong>, the intelligence community's research arm. Every team forecast the same questions at the same time — a level playing field that produced a rich trove of evidence about what actually works.</p>
+
+  <div class="stats reveal">
+    <div class="stat"><div class="num" data-count="20000" data-prefix="&gt;">0</div><div class="lab">volunteers over the project</div></div>
+    <div class="stat"><div class="num" data-count="500" data-prefix="~">0</div><div class="lab">questions on world affairs</div></div>
+    <div class="stat"><div class="num" data-count="1" data-suffix="M+">0</div><div class="lab">individual judgments gathered</div></div>
+  </div>
+
+  <p class="reveal">The results were lopsided. In year 1, GJP beat the official control group by <strong>60%</strong>; in year 2, by <strong>78%</strong>. It beat rival teams from Michigan and MIT by 30–70%, and outperformed professional intelligence analysts who had access to <em>classified</em> data. After two years, IARPA simply dropped the other teams.</p>
+
+  <div class="callout good reveal">
+    <p class="label">Two conclusions that drive the rest of the book</p>
+    <p><strong>1. Foresight is real.</strong> People like Bill have a genuine, measurable skill at judging how events will unfold three months to a year-and-a-half out — not oracles, but far better than chance. <strong>2. It's what they <em>do</em>, not who they are.</strong> Foresight is a product of particular habits of thinking, gathering information, and updating beliefs — habits any determined person can learn.</p>
+  </div>
+
+  <p class="reveal">How learnable? One result surprised even Tetlock: a tutorial of basic concepts (the ones in this book's "Ten Commandments" appendix) took about <em>sixty minutes</em> to read and improved accuracy by roughly <strong>10%</strong> across the whole tournament year. Modest — but bought cheaply, and modest gains compound. As one hedge-fund risk manager said, sustained, it's "the difference between a consistent winner who's making a living, or the guy who's going broke all the time." A world-class poker player put it more bluntly: the pros are the ones who know the difference between a 60/40 bet and a 40/60 bet.</p>
+
+  <p class="reveal">If measuring is so cheap and rewarding, why isn't it standard? Largely because of a psychology that convinces us we already know things we don't (the subject of chapter 2). Medicine was hobbled the same way for centuries — until doctors accepted that their impressions were unreliable and turned to scientific testing. Forecasting needs the same revolution. Notably, Tetlock's earlier work already hinted at the cure: one group of experts <em>did</em> have modest but real foresight, and what set them apart wasn't credentials, information, or beliefs — it was <em>how they thought.</em> Why superforecasters are so good is not intelligence, not arcane math, not endless hours; it is thinking that is open-minded, careful, curious, and above all self-critical — which is why commitment to self-improvement turns out to be the strongest predictor of performance.</p>
+
+  <h3 class="reveal">A forecast about forecasting</h3>
+  <p class="reveal">Isn't all this about to be swept away by Big Data and ever-smarter machines? Tetlock takes the challenge seriously. In 1954 the psychologist <strong>Paul Meehl</strong> showed that simple algorithms adding up objective indicators often beat expert judgment; more than 200 studies since confirm it. The verdict is indisputable: <em>when you have a well-validated statistical algorithm, use it.</em> The catch — and the reason subjective judgment still reigns — is that for most real questions we simply don't have one.</p>
+
+  <p class="reveal">Machines are advancing fast (Deep Blue beat Kasparov in 1997; Watson won <em>Jeopardy!</em> in 2011). So Tetlock asked Watson's chief engineer, <strong>David Ferrucci</strong>, how far off real forecasting is. Ferrucci drew the key line: a computer can instantly answer <em>"Which two Russian leaders traded jobs?"</em> — a fact to look up. But <em>"Will two Russian leaders trade jobs again?"</em> demands judgment about Putin's intentions and the dynamics of Russian politics. Machines can increasingly <em>mimic</em> meaning; <em>originating</em> meaning remains human ground. Ferrucci is cautious about timelines — back in 1965 the polymath Herbert Simon predicted machines would do "any work a man can do" within twenty years, and that kind of breezy optimism is exactly what three decades in AI taught him to distrust.</p>
+
+  <div class="callout reveal">
+    <p class="label">The synthesis Tetlock bets on</p>
+    <p>Not man <em>versus</em> machine, but man <em>plus</em> machine — like "freestyle chess," where a human paired with a computer beats either alone. What goes obsolete is the <em>guru model</em>: dueling pundits trading op-eds. The future blends computer-based forecasting with disciplined subjective judgment — "so it's time we got serious about both."</p>
+  </div>
+
+  <div class="frame reveal">
+    <p class="lab">Where this leaves us → Chapter 3</p>
+    <p>The whole argument rests on one promise: that we <em>can</em> keep score. But scoring a forecast is far trickier than "see if it came true." Chapter 3 builds the measuring apparatus from scratch — and shows why most everyday forecasts can't be graded at all.</p>
+  </div>
+</article>
+
+<!-- ===================== CHAPTER 2 ===================== -->
+<article class="screen" id="s2">
+  <p class="chapter-meta reveal">Chapter 2 · Illusions of Knowledge</p>
+  <h2 class="reveal">Illusions of Knowledge</h2>
+
+  <div class="frame reveal">
+    <p class="lab">Why this chapter exists</p>
+    <p>Chapter 1 promised that forecasting can be improved by measurement — yet measurement is rarely done. This chapter explains the deeper reason: a quirk of human cognition that makes us feel we know things we don't. It runs the diagnosis through the history of medicine (which suffered the same disease for millennia) and then through the psychology of how the mind actually forms its instant convictions.</p>
+  </div>
+
+  <p class="reveal">In 1956 a renowned specialist cut into the armpit of a patient, found tissue he judged "full of cancerous tissue," removed a muscle, and told the man he hadn't long to live. The patient calmly made peace with dying. He didn't have cancer — not anywhere. The diagnosis was simply wrong, as a pathologist's report (which no one had waited for) later showed. The striking part: the patient was himself a famous physician, <strong>Archie Cochrane</strong>, a pioneer of evidence-based medicine — and he never doubted the surgeon's word.</p>
+
+  <div class="principle reveal">
+    <span class="tag">The disease this chapter names</span>
+    <p class="statement">We are all too quick to make up our minds and too slow to change them. If we don't examine <em>how</em> we make that mistake, we keep making it — for years, a lifetime, even centuries.</p>
+  </div>
+
+  <h3 class="reveal">Blind men arguing over the colors of the rainbow</h3>
+  <p class="reveal">Medicine's history is long — and, less obviously, <em>wretched</em>. Judged by modern science, most historical treatments were useless or harmful: bloodletting, mercury, blistering. When George Washington fell ill in 1799, his esteemed doctors bled him, purged him, and blistered him; a physician from ancient Rome would have approved. Until recently a sick person was often <em>safer</em> with no doctor at all. Why didn't results force a rethink? Because a single outcome proves nothing — too many factors, too many unknowns — and physicians already sure their treatments worked read the ambiguity in their own favor.</p>
+
+  <p class="reveal">The archetype is <strong>Galen</strong>, the second-century authority who reigned over medicine for a thousand years and never ran an experiment. Why would he? Experiments are for people unsure of the truth, and Galen had no doubts: "All who drink of this treatment recover in a short time, except those whom it does not help, who all die. It is obvious, therefore, that it fails only in incurable cases." Heads I win, tails don't count.</p>
+
+  <p class="reveal">A near-miss came in 1747, when ship's doctor <strong>James Lind</strong> split twelve scurvy-stricken sailors into pairs and gave each a different remedy; the citrus pair recovered — but Lind didn't grasp his own result, and sailors kept dying for decades. The real turn came only in the twentieth century, when statistician <strong>Austin Bradford Hill</strong> formalized the <em>randomized controlled trial</em>: you can't make two people identical, but if you assign enough of them to treatment-or-control at random, their differences balance out, and any gap in outcomes must be the treatment. Obvious today; revolutionary then — because medicine had never actually been scientific.</p>
+
+  <div class="callout reveal">
+    <p class="label">Cargo cult science</p>
+    <p>Physicist Richard Feynman's phrase for the trap: Pacific islanders, after wartime airbases left, built bamboo "control towers" and runway fires and waited for planes that never came — they copied the <em>form</em> of what worked without its substance. Old medicine had the form of science (titles, lectures, case studies) but not the substance. What it lacked was <strong>doubt</strong> — which, Feynman said, "is not a fearful thing, but a thing of very great value." Progress comes from "the rate at which you create new things to test."</p>
+  </div>
+
+  <p class="reveal">Even after RCTs proved themselves, the establishment resisted — gripped by what Cochrane called the "God complex": <em>we don't need validation, we just know.</em> When hospitals built cardiac care units, doctors called it unethical to deny them to anyone, so Cochrane forced a trial anyway. Midway he told the cardiologists his data showed home care doing slightly better; they erupted — "you must stop this unethical trial at once." Then he revealed he'd <em>reversed</em> the numbers; the units were ahead. Dead silence. Their certainty had nothing to do with the evidence. The same lesson scales to policy: roll a program out everywhere (Thatcher's "short, sharp, shock" for young offenders) with no control group and you get only the <em>illusion</em> of insight — blind men arguing over the rainbow.</p>
+
+  <p class="reveal">Which leaves two riddles. Why do people resist the modest idea that intuition alone isn't enough? And why did Cochrane — who preached exactly that — rush to accept his own death sentence? The answers are in how the mind works.</p>
+
+  <h3 class="reveal">Thinking about thinking: the two systems</h3>
+  <p class="reveal">Psychologists model the mind in two parts. <strong>System 2</strong> is conscious, deliberate thought — slow, effortful, the part you'd call "thinking." <strong>System 1</strong> is automatic and lightning-fast, running constantly beneath awareness (it's reading these words for you right now). System 1 answers first; System 2's job is to <em>check</em> that answer — if it bothers to engage at all.</p>
+
+  <figure class="reveal">
+    <div class="viz">
+      <p class="vlab">Two systems — and the hand-off that decides whether you catch your own error</p>
+      <svg viewBox="0 0 640 230" role="img" aria-label="System 1 hands an answer to System 2, which may or may not check it">
+        <defs><marker id="ah2" markerWidth="9" markerHeight="9" refX="6" refY="3" orient="auto"><path d="M0 0 L7 3 L0 6 z" fill="var(--accent)"/></marker></defs>
+        <g class="svg-node">
+          <rect class="nrect acc" x="20" y="40" rx="10" width="250" height="150"/>
+          <text class="nt" x="145" y="70" text-anchor="middle">SYSTEM 1</text>
+          <text class="ns" x="145" y="92" text-anchor="middle">fast · automatic · always on</text>
+          <text class="ns" x="145" y="116" text-anchor="middle">"if it feels true, it is"</text>
+          <text class="ns" x="145" y="138" text-anchor="middle">jumps to conclusions</text>
+          <text class="ns" x="145" y="160" text-anchor="middle">from little evidence (WYSIATI)</text>
+        </g>
+        <path class="arr draw" pathLength="1" d="M270 115 H370" marker-end="url(#ah2)"/>
+        <text class="ns d2 svg-node" x="320" y="105" text-anchor="middle">hands over</text>
+        <text class="ns d2 svg-node" x="320" y="132" text-anchor="middle">an answer</text>
+        <g class="svg-node d3">
+          <rect class="nrect info" x="370" y="40" rx="10" width="250" height="150"/>
+          <text class="nt" x="495" y="70" text-anchor="middle">SYSTEM 2</text>
+          <text class="ns" x="495" y="92" text-anchor="middle">slow · conscious · effortful</text>
+          <text class="ns" x="495" y="116" text-anchor="middle">interrogates System 1</text>
+          <text class="ns" x="495" y="138" text-anchor="middle">"does it survive scrutiny?"</text>
+          <text class="ns" x="495" y="160" text-anchor="middle">…but often never engages</text>
+        </g>
+      </svg>
+    </div>
+    <figcaption>Errors slip through when we accept System 1's instant answer without ever switching System 2 on.</figcaption>
+  </figure>
+
+  <div class="callout reveal">
+    <p class="label">Try it: the bat and ball</p>
+    <p>"A bat and ball together cost $1.10. The bat costs a dollar more than the ball. How much is the ball?" Almost everyone instantly thinks <em>ten cents</em> — that's System 1. It feels right. It's wrong (the answer is five cents). On the Cognitive Reflection Test, most people — including very smart ones — write "ten cents" and never check. Going with the strong hunch is normal human behavior.</p>
+  </div>
+
+  <p class="reveal">System 1's logic is primitive but, in the world our brains evolved in, adaptive: a hunter who stopped to gather lion statistics before reacting to a shadow didn't pass on his genes. One of its tools is the <em>availability heuristic</em> — if an example comes easily to mind, you judge it common. And it operates on a tacit rule Kahneman labeled <strong>WYSIATI</strong>: <em>What You See Is All There Is.</em> System 1 must treat whatever evidence it has as reliable and complete, or it couldn't deliver snap answers at all — it never pauses to ask whether better evidence exists.</p>
+
+  <p class="reveal">Worse, the mind insists the world make sense, so we are compulsive storytellers. In split-brain experiments, Michael Gazzaniga showed a patient's mute hemisphere a snow scene (he pointed at a shovel), then asked the <em>talking</em> hemisphere — which never saw the snow — why. It didn't say "I don't know." It confabulated: "the shovel's for cleaning the chicken shed." We do this daily: a market rises and a journalist reports it "rose on news" that often broke <em>after</em> the rise. We sprint from "I have no idea" to "oh, that's simple," skipping the honest middle — "this is one possibility among several."</p>
+
+  <p class="reveal">When a car bomb tore through Oslo in 2011, the internet instantly "knew" it was Islamist terrorism — and found confirming facts. There was one perpetrator, Anders Breivik, an anti-Muslim extremist. Given what was known, Islamist terrorism was a <em>plausible hypothesis</em> — but a scientist treats a plausible hypothesis very differently from a truth.</p>
+
+  <div class="principle reveal">
+    <span class="tag">What separates a scientist's hunch from anyone else's</span>
+    <p class="statement">Scientists feel certainty too — then set it aside and ask: "What would convince me I'm wrong?" The best evidence a hypothesis is true is often a determined attempt to <em>falsify</em> it that fails.</p>
+  </div>
+
+  <p class="reveal">Against this runs <em>confirmation bias</em> — we seek evidence for our first guess — and its nasty twin, <em>motivated skepticism</em>: when contrary evidence appears, we find reasons to dismiss it (exactly Galen's "it fails only in incurable cases"). This yields tidy, loose-end-free explanations that <em>feel</em> like knowledge. As Kahneman warns, "declarations of high confidence mainly tell you that an individual has constructed a coherent story in his mind, not necessarily that the story is true."</p>
+
+  <h3 class="reveal">Bait and switch, and the tip of your nose</h3>
+  <p class="reveal">There's one more move, which Tetlock calls <strong>bait and switch</strong> (psychologists say "attribute substitution"): faced with a hard question, we quietly answer an easier one instead. "Should I fear the shadow in the grass?" (hard) becomes "can I recall a lion attack?" (easy). Cochrane, the great skeptic, swapped "Do I have cancer?" for "Is this the sort of eminent man who'd know?" — and of course the answer to <em>that</em> was yes, so he acquiesced.</p>
+
+  <p class="reveal">All of this — System 1, WYSIATI, confabulation, bait and switch — adds up to a single, always-on, subjective vantage point Tetlock names the <strong>tip-of-your-nose perspective</strong>. It isn't a "default" you can switch off; it hums on beneath consciousness whether you like it or not. The question is whether you also look past it.</p>
+
+  <h3 class="reveal">Blink and think — not blink versus think</h3>
+  <p class="reveal">That doesn't mean intuition is worthless. Popular books pit "blink" against "think" and tell you to pick one; that's another false dichotomy. While Kahneman and Amos Tversky catalogued System 1's failures, psychologist <strong>Gary Klein</strong> studied experts whose snap judgments were uncanny — like the fire commander who felt a wrongness (too hot, too quiet) and pulled his crew out seconds before the floor collapsed over a hidden basement fire. He called it ESP; it was <em>pattern recognition</em>. Rather than fire dueling polemics, Kahneman and Klein co-wrote a 2009 paper and agreed.</p>
+
+  <div class="callout good reveal">
+    <p class="label">When to trust a gut</p>
+    <p>Intuition is real pattern recognition, but it only works in a world of <strong>valid cues</strong> you've had the chance to learn (it takes ~10,000 hours to absorb the 50,000+ patterns a chess master holds). Trust the fireground commander's read of a building, or a nurse's read of an infant — there are real early signs. Distrust a stockbroker's "feel" for a stock — if valid public cues existed, the price would already reflect them. Pattern recognition also breeds false positives (the Virgin Mary in burnt toast).</p>
+  </div>
+
+  <p class="reveal">So even world chess champion Magnus Carlsen, who knows his move in ten seconds, spends the rest of the time "double-checking." The advice sounds like a fortune cookie — if you have time before a big decision, think, and stay open to being wrong — but tip-of-your-nose illusions are so convincing we routinely ignore it. The day before the 2012 election, columnist Peggy Noonan called it for Romney because the rally crowds felt joyful: "the vibrations are right." We've all felt that certainty.</p>
+
+  <div class="frame reveal">
+    <p class="lab">The diagnosis → the rest of the book</p>
+    <p>Twenty-first-century forecasting looks like nineteenth-century medicine: confident famous figures, little experimentation, far less real knowledge than we assume — and we pay for it in bad decisions. Medicine found its cure, and it's the same one forecasting needs: a tablespoon of doubt. The superforecasters, we'll see, are the people who actually take it.</p>
+  </div>
+</article>
+</content>
+
+<article class="screen" id="s3">
+  <p class="chapter-meta reveal">Chapter 3 · Keeping Score</p>
+  <h2 class="reveal">Keeping Score</h2>
+
+  <div class="frame reveal">
+    <p class="lab">What this chapter does</p>
+    <p>Chapter 1 promised we could measure forecasting accuracy. This chapter cashes that promise — and it's far harder than it sounds. Step by step it assembles the rules a forecast must obey to be gradable at all, arrives at a scoring system (the <em>Brier score</em>), and then uses that lens to reveal <em>why</em> some forecasters beat others: not what they know, but how they think — the famous <strong>fox vs. hedgehog</strong> distinction.</p>
+  </div>
+
+  <p class="reveal">Bringing measurement to forecasting <em>seems</em> trivial: collect forecasts, judge their accuracy, add the numbers. It isn't. Consider Steve Ballmer in 2007, then CEO of Microsoft: <em>"There's no chance that the iPhone is going to get any significant market share. No chance."</em> Enshrined in the hall of shame — and it looks spectacularly wrong.</p>
+
+  <p class="reveal">But parse it. What is "significant"? Which market — North America, the world? Phones, or smartphones? Ballmer didn't say. His full quote makes clear he meant the <em>global mobile phone</em> market, where he expected Apple to get "2% or 3%." Actual share in 2013 was about <strong>6%</strong> — higher than he guessed, but not laugh-out-loud wrong. The lesson isn't that Ballmer was right; it's that his forecast is too ambiguous to grade.</p>
+
+  <div class="principle reveal">
+    <span class="tag">Requirement #1 &amp; #2</span>
+    <p class="statement">A forecast can't be judged unless it has <em>unambiguous terms</em> and a <em>clear timeline.</em></p>
+  </div>
+
+  <p class="reveal">Timelines matter just as much. In 2010 a list of eminent economists wrote to Fed chairman Ben Bernanke warning that "quantitative easing" risked "currency debasement and inflation." Neither arrived. Proved wrong? Not provably — the letter named no time frame, so defenders can always say "just wait, it's coming," forever. Worse, it called inflation a "<em>risk</em>," meaning it might or might not happen — so even non-arrival doesn't make it literally wrong. Smart people, a clear-seeming forecast, and still no way to settle it. "The truth is, the truth is elusive."</p>
+
+  <h3 class="reveal">"A holocaust… will occur"</h3>
+  <p class="reveal">Tetlock learned this the hard way. In the early 1980s, fear of nuclear war was everywhere — Jonathan Schell warned a holocaust "will occur… if not this year, then the next," and hundreds of thousands marched. In 1984 a distinguished National Research Council panel (three Nobel laureates among them, plus the psychologist Amos Tversky) convened to study "preventing nuclear war." Tetlock, then thirty, was the junior member.</p>
+
+  <p class="reveal">The assembled experts were deeply informed and confident. They largely agreed the next Soviet leader would be another stern Party man; the aging Chernenko would soon die. He did — they were right. Then history hit a curve. Within hours the Politburo chose <strong>Mikhail Gorbachev</strong>, whose <em>glasnost</em> and <em>perestroika</em> swiftly reversed course and ended the arms race. Almost no one saw it coming.</p>
+
+  <p class="reveal">What disturbed Tetlock was the aftermath: those who'd missed it instantly explained why it had been inevitable — <em>both</em> liberals and conservatives, each in their own flattering retrospective light. His inner cynic concluded they'd have done the same no matter what happened. These were brilliant, high-integrity people — but, like the renowned physicians of the pre-scientific era, "tip-of-your-nose delusions can fool anyone, even the best and brightest — perhaps especially the best and brightest." A year later, his Berkeley colleague Daniel Kahneman offered a testable hunch: intelligence and knowledge help forecasting, but the benefit taper off fast — a PhD with decades of experience might be only a touch better than an attentive newspaper reader. No one had ever tested it.</p>
+
+  <h3 class="reveal">The biggest obstacle: probability</h3>
+  <p class="reveal">Some forecasts are easy to grade because they're unconditional: Schell said nuclear war <em>will</em> occur, it didn't, so — read literally — he was wrong. But what if he'd said it was "<em>very likely</em>"? Now you're stuck. He might have wildly exaggerated, or been exactly right while humanity got lucky. The only way to know would be to rerun history hundreds of times — and even if 63% of the reruns ended in nuclear war, you still couldn't grade him, because you don't know what he <em>meant</em> by "very likely."</p>
+
+  <p class="reveal">That's not a quibble, as <strong>Sherman Kent</strong> — a CIA legend who shaped American intelligence analysis — discovered. His motto: "estimating is what you do when you do not know." In a 1951 estimate, his team judged a Soviet attack on Yugoslavia "a serious possibility." Days later a State Department official asked what odds he had in mind. Kent said about <strong>65 to 35</strong>. The official was startled — he'd read it as much lower. Alarmed, Kent polled his own team:</p>
+
+  <div class="callout warn reveal">
+    <p class="label">What "serious possibility" meant to the people who wrote it</p>
+    <p>One analyst meant odds of <strong>80 to 20</strong>. Another meant <strong>20 to 80</strong> — the exact opposite. The rest scattered in between. "A phrase that looked informative was so vague as to be almost useless" — or worse than useless, because it bred false agreement and dangerous misunderstanding.</p>
+  </div>
+
+  <p class="reveal">The stakes are real. At the 1961 Bay of Pigs, the Joint Chiefs called the plan's odds "a fair chance" of success; the officer who wrote it later said he meant <strong>3-to-1 against</strong>. Kennedy, never told the number, read it far more positively — and approved a disaster. Kent's fix was simple: reserve "possible" for true unknowns, narrow estimates whenever you can, and pin words to agreed numbers.</p>
+
+  <figure class="reveal" id="kent">
+    <div class="viz">
+      <p class="vlab">Sherman Kent's word-to-odds ladder — so "probable" can't mean 50% to you and 90% to me</p>
+      <svg viewBox="0 0 560 330" role="img" aria-label="Kent's chart mapping words to probability ranges">
+        <line class="gridln" x1="200" y1="20" x2="200" y2="310"/>
+        <g class="svg-node">
+          <rect x="160" y="22" width="80" height="3" fill="var(--accent)"/>
+          <text class="nt" x="250" y="30" text-anchor="start">Certain — 100%</text>
+        </g>
+        <g class="svg-node d2">
+          <rect x="172" y="60" width="56" height="3" fill="var(--accent)"/>
+          <text class="nt" x="250" y="58" text-anchor="start">Almost certain</text><text class="ns" x="250" y="73" text-anchor="start">93% (± 6)</text>
+        </g>
+        <g class="svg-node d2">
+          <rect x="160" y="108" width="80" height="3" fill="var(--accent)"/>
+          <text class="nt" x="250" y="106" text-anchor="start">Probable</text><text class="ns" x="250" y="121" text-anchor="start">75% (± 12)</text>
+        </g>
+        <g class="svg-node d3">
+          <rect x="166" y="160" width="68" height="3" fill="var(--ink-faint)"/>
+          <text class="nt" x="250" y="158" text-anchor="start">Chances about even</text><text class="ns" x="250" y="173" text-anchor="start">50% (± 10)</text>
+        </g>
+        <g class="svg-node d3">
+          <rect x="160" y="212" width="80" height="3" fill="var(--info)"/>
+          <text class="nt" x="250" y="210" text-anchor="start">Probably not</text><text class="ns" x="250" y="225" text-anchor="start">30% (± 10)</text>
+        </g>
+        <g class="svg-node d4">
+          <rect x="172" y="262" width="56" height="3" fill="var(--info)"/>
+          <text class="nt" x="250" y="260" text-anchor="start">Almost certainly not</text><text class="ns" x="250" y="275" text-anchor="start">7% (± 5)</text>
+        </g>
+        <g class="svg-node d4">
+          <rect x="160" y="305" width="80" height="3" fill="var(--info)"/>
+          <text class="nt" x="250" y="313" text-anchor="start">Impossible — 0%</text>
+        </g>
+        <text class="axt" x="120" y="20" text-anchor="middle" transform="rotate(-90 120 165)">likelihood the thing happens →</text>
+      </svg>
+    </div>
+    <figcaption>Kent's scheme was simple and slashed confusion — and was never adopted.</figcaption>
+  </figure>
+
+  <p class="reveal">Why rejected? Some said numbers felt unnatural; others felt aesthetic revulsion — language has its poetry, and numbers make you "sound like a bookie." (Kent: "I'd rather be a bookie than a goddamn poet.") A serious objection — that a number implies false objectivity and precision — has a clean answer: tell readers numbers are estimates too, just explicit ones. And numbers carry a hidden benefit. Forced to turn "serious possibility" into a figure, a forecaster must think about <em>how</em> they're thinking — <em>metacognition</em> — and with practice gets better at telling finer degrees of uncertainty apart, like an artist learning subtler shades of gray.</p>
+
+  <h3 class="reveal">The wrong-side-of-maybe fallacy</h3>
+  <p class="reveal">There's a deeper barrier, though, and it's about accountability. If a meteorologist says 70% chance of rain and it stays dry, was she wrong? Not necessarily — her forecast also said 30% chance of <em>no</em> rain. You can't tell from a single forecast. Yet people always judge the same crude way: which side of 50% was it on? Even sophisticated thinkers fall for it — when prediction markets put Obamacare's odds of being struck down at 75% and the court upheld it, a sharp <em>New York Times</em> reporter declared "the wisdom of the crowds was wrong."</p>
+
+  <div class="callout reveal">
+    <p class="label">Why vagueness pays</p>
+    <p>This fallacy gives forecasters a perverse incentive. Say "65% chance" and you're pilloried if the 35% happens. But say "a fair chance" and you're safe both ways — if the event occurs, stretch it past 50%; if not, shrink it below. Elastic words let you always claim you nailed it. No wonder people prefer rubbery language to firm numbers. Only after the Iraq WMD debacle did numbers gain ground — "70%" or "90%" sure the man in the compound was bin Laden was a small, posthumous win for Sherman Kent.</p>
+  </div>
+
+  <p class="reveal">So a gradable forecast needs unambiguous terms, a timeline, <em>numbers</em> — and one more thing: <strong>lots of forecasts.</strong> A single probabilistic call can't be judged, but many can.</p>
+
+  <h3 class="reveal">Calibration and resolution</h3>
+  <p class="reveal">With enough forecasts you can check <strong>calibration</strong>: of all the times she said "70%," did it happen 70% of the time? Plot "what you said" against "what happened" and perfect calibration is the diagonal line.</p>
+
+  <figure class="reveal" id="calib">
+    <div class="viz">
+      <p class="vlab">Calibration: do your 70%s really happen 70% of the time?</p>
+      <svg viewBox="0 0 460 360" role="img" aria-label="Calibration chart with perfect, overconfident and underconfident curves">
+        <line class="gridln" x1="70" y1="20" x2="70" y2="300"/>
+        <line class="gridln" x1="70" y1="300" x2="400" y2="300"/>
+        <line class="perfect draw" pathLength="1" x1="70" y1="300" x2="400" y2="20"/>
+        <path class="curveU draw" pathLength="1" d="M70 300 C 150 170, 230 120, 400 90"/>
+        <path class="curveO draw" pathLength="1" d="M70 300 C 240 280, 320 230, 400 20"/>
+        <text class="axt" x="235" y="335" text-anchor="middle">what you said the chance was →</text>
+        <text class="axt" x="30" y="160" text-anchor="middle" transform="rotate(-90 30 160)">how often it happened →</text>
+        <g class="svg-node d3"><circle cx="300" cy="55" r="4" fill="var(--info)"/><text class="ns" x="290" y="50" text-anchor="end" fill="var(--info)">underconfident</text></g>
+        <g class="svg-node d3"><circle cx="320" cy="245" r="4" fill="var(--accent)"/><text class="ns" x="330" y="252" text-anchor="start" fill="var(--accent)">overconfident</text></g>
+        <g class="svg-node d2"><text class="ns" x="250" y="135" text-anchor="start" transform="rotate(-38 250 135)" fill="var(--ink-faint)">perfect = the diagonal</text></g>
+      </svg>
+    </div>
+    <figcaption>Above the line you're underconfident (things you call 20% happen 50% of the time); below it you're overconfident. Great for weather (new data daily); useless for rare events like elections, which would take centuries to pile up.</figcaption>
+  </figure>
+
+  <p class="reveal">But calibration alone isn't what we mean by great forecasting. Godlike accuracy means <em>deciding</em> — saying "this will happen" and being right. That's <strong>resolution.</strong> A forecaster can be perfectly calibrated yet cowardly, never leaving the 40–60% "shades of maybe" zone. The ideal is calibrated <em>and</em> brave: assigning high probabilities to things that happen and low ones to things that don't.</p>
+
+  <p class="reveal">Combine the two and you get a scoring system. Saying "90% chance of X" should beat saying "70%" when X happens — but hubris must be punished: call X a 100% slam-dunk and it doesn't happen, and you should take a big hit (think betting odds: 95% confidence means offering 19-to-1). The math was worked out by Glenn Brier in 1950, so the results are <strong>Brier scores.</strong></p>
+
+  <figure class="reveal" id="brier">
+    <div class="viz">
+      <p class="vlab">Brier score — like golf, lower is better; it measures distance from the truth</p>
+      <svg viewBox="0 0 620 130" role="img" aria-label="Brier score scale from 0 to 2.0">
+        <defs><linearGradient id="bg" x1="0" x2="1"><stop offset="0" stop-color="var(--good)"/><stop offset="0.5" stop-color="var(--warn)"/><stop offset="1" stop-color="var(--accent)"/></linearGradient></defs>
+        <rect class="svg-node" x="40" y="40" width="540" height="16" rx="8" fill="url(#bg)"/>
+        <g class="svg-node d2"><line x1="40" y1="34" x2="40" y2="62" stroke="var(--ink)" stroke-width="2"/><text class="nt" x="40" y="26" text-anchor="middle">0</text><text class="ns" x="40" y="84" text-anchor="middle">perfect</text><text class="ns" x="40" y="98" text-anchor="middle">(godlike)</text></g>
+        <g class="svg-node d3"><line x1="175" y1="34" x2="175" y2="62" stroke="var(--ink)" stroke-width="2"/><text class="nt" x="175" y="26" text-anchor="middle">0.5</text><text class="ns" x="175" y="84" text-anchor="middle">coin-flip /</text><text class="ns" x="175" y="98" text-anchor="middle">the chimp</text></g>
+        <g class="svg-node d4"><line x1="580" y1="34" x2="580" y2="62" stroke="var(--ink)" stroke-width="2"/><text class="nt" x="580" y="26" text-anchor="middle">2.0</text><text class="ns" x="580" y="84" text-anchor="middle">maximally wrong</text><text class="ns" x="580" y="98" text-anchor="middle">(100% sure, every time, &amp; wrong)</text></g>
+      </svg>
+    </div>
+    <figcaption>0 is perfection; 0.5 is hedged guessing; 2.0 is being confidently, totally wrong — as far from the truth as possible.</figcaption>
+  </figure>
+
+  <p class="reveal">One twist: a Brier score only means something against a <em>benchmark</em>. A score of 0.2 sounds good — but forecasting Phoenix's June weather by always saying "hot and sunny" scores near 0, so there 0.2 is poor. In notoriously variable Springfield, Missouri, a 0.2 might be world-class. The real test of skill is beating the dumb rule "predict no change." (After 2012, pundits were hailed for "calling all 50 states" — but "no change from 2008" alone would have scored 48 of 50.) The other benchmark is <em>other forecasters</em>, which needs a level playing field — exactly why tournaments, not dredged-up old newspaper quotes, give honest comparisons.</p>
+
+  <h3 class="reveal">Expert Political Judgment — and the two kinds of expert</h3>
+  <p class="reveal">Armed with all this, Tetlock ran the experiment, starting in the mid-1980s. No famous pundit would join, so he recruited <strong>284 anonymous experts</strong> (average age 43, 12 years' experience, half with PhDs) and asked them to forecast across 1-, 5-, and 10-year horizons, both inside and outside their specialties — about <strong>28,000 predictions</strong> in all. It took 21 years; the results appeared in 2005 as <em>Expert Political Judgment</em> (EPJ).</p>
+
+  <p class="reveal">The punch line you know: the average expert was about as accurate as a dart-throwing chimp. But averages obscure. There were two distinguishable groups — one that failed to beat chance (and lost to the chimp on long-range calls), and one that beat the chimp modestly (though barely better than "predict no change"). What separated them was not credentials, information, or ideology. It was <em>how they thought</em> — which Tetlock captured with Isaiah Berlin's borrowed line: "The fox knows many things, but the hedgehog knows one big thing."</p>
+
+  <figure class="reveal">
+    <div class="viz">
+      <table class="cmp">
+        <thead><tr><th>The Hedgehog 🦔</th><th>The Fox 🦊</th></tr></thead>
+        <tbody>
+          <tr><td>Knows one Big Idea</td><td>Knows many things</td></tr>
+          <tr><td>Forces every problem into one template</td><td>Picks the tool that fits the problem</td></tr>
+          <tr><td>One source, one perspective</td><td>Many sources, many perspectives</td></tr>
+          <tr><td>"Furthermore… moreover…" — piles up confirmation</td><td>"However… but… on the other hand…"</td></tr>
+          <tr><td>Speaks in certainties; "impossible," "certain"</td><td>Speaks in probabilities and shades of maybe</td></tr>
+          <tr><td>Won't update; "just wait"</td><td>More willing to admit error and change his mind</td></tr>
+          <tr><td><strong>Worse than chance</strong></td><td><strong>Beats the hedgehog on calibration <em>and</em> resolution</strong></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <figcaption>Foxes don't just play it safe with timid 60% calls — they have real foresight; hedgehogs don't.</figcaption>
+  </figure>
+
+  <p class="reveal">The prototypical hedgehog: CNBC's <strong>Larry Kudlow</strong>, whose one Big Idea is supply-side economics. After Bush's tax cuts he was certain a "Bush boom" must follow, and insisted for years it was happening — even as the 2007–09 recession set in. "There is no recession," he wrote in December 2007 (its official start month); later, "a mental recession, not an actual recession" — right up until Lehman Brothers collapsed.</p>
+
+  <div class="callout reveal">
+    <p class="label">The green-tinted glasses</p>
+    <p>The hedgehog's Big Idea is like the green glasses visitors had to wear in the Emerald City of <em>The Wizard of Oz</em> — which only <em>looked</em> emerald because of the glasses. The single lens occasionally catches something real, but far more often it tints everything green whether it's there or not. So more information doesn't sharpen the hedgehog's foresight; it just feeds his confidence. That's why hedgehogs got <em>worse</em> in their own specialties — and why fame and accuracy were <em>inversely</em> correlated. Media wants tight, confident stories, so it books hedgehogs, who happen to be bad forecasters. Foxes — full of "howevers" — make bad TV but good forecasts.</p>
+  </div>
+
+  <h3 class="reveal">The dragonfly eye: why foxes win</h3>
+  <p class="reveal">In 1906 Sir Francis Galton watched hundreds of fairgoers guess an ox's weight. Their <em>average</em> guess was 1,197 pounds; the true answer, 1,198 — the original "wisdom of crowds." The miracle is easy to demystify: useful information is scattered — the butcher knows one thing, a regular customer another. All the <em>valid</em> clues point the same way and pile up; the <em>errors</em> point every which way and cancel out. (Quality depends on what you aggregate — combining a "poll of polls" works best of all.)</p>
+
+  <p class="reveal">A fox forecasts the same way Galton's crowd did — only the aggregating happens inside one skull. He deploys many ideas, draws on many sources, and synthesizes them into one judgment. But doing it in your own head is hard, as a famous puzzle shows.</p>
+
+  <figure class="reveal" id="game">
+    <div class="viz">
+      <p class="vlab">Guess ⅔ of the average (Financial Times, 1997): where pure logic goes wrong</p>
+      <svg viewBox="0 0 640 170" role="img" aria-label="The two-thirds-of-the-average guessing game reasoning chain">
+        <path class="arr draw" pathLength="1" d="M95 50 H150 M255 50 H310 M415 50 H470" marker-end="url(#ah3)"/>
+        <defs><marker id="ah3" markerWidth="9" markerHeight="9" refX="6" refY="3" orient="auto"><path d="M0 0 L7 3 L0 6 z" fill="var(--accent)"/></marker></defs>
+        <g class="svg-node"><circle class="nrect" cx="55" cy="50" r="34"/><text class="nt" x="55" y="48" text-anchor="middle">50</text><text class="ns" x="55" y="64" text-anchor="middle">all random</text></g>
+        <g class="svg-node d2"><circle class="nrect" cx="200" cy="50" r="34"/><text class="nt" x="200" y="48" text-anchor="middle">33</text><text class="ns" x="200" y="64" text-anchor="middle">⅔ of 50</text></g>
+        <g class="svg-node d3"><circle class="nrect" cx="355" cy="50" r="34"/><text class="nt" x="355" y="48" text-anchor="middle">22</text><text class="ns" x="355" y="64" text-anchor="middle">⅔ of 33</text></g>
+        <g class="svg-node d4"><circle class="nrect" cx="510" cy="50" r="34"/><text class="nt" x="510" y="48" text-anchor="middle">→ 0</text><text class="ns" x="510" y="64" text-anchor="middle">"Nash equilibrium"</text></g>
+        <g class="svg-node d5"><rect class="nrect acc" x="240" y="115" rx="9" width="240" height="44"/><text class="nt" x="360" y="135" text-anchor="middle">Actual winner: 13</text><text class="ns" x="360" y="151" text-anchor="middle">(average guess was 18.91)</text></g>
+      </svg>
+    </div>
+    <figcaption>Flawless logic says 0 — and loses. Real people aren't all perfectly rational, so the answer sits above 0. Winning needs <em>two</em> lenses: logic <em>and</em> psycho-logic.</figcaption>
+  </figure>
+
+  <p class="reveal">Pure reasoning marches the answer down to 0 — the "rational" solution. But the winning guess was 13, because not everyone reasons all the way; some stop at 33 or 22. The logician loses by looking through <em>one</em> lens. The fix is to combine perspectives — the coldly logical Mr. Spock, the impulsive Dr. McCoy, and Captain Kirk who weighs both. Add a fourth and fifth lens and judgment sharpens further. Hence the book's central image: the <strong>dragonfly's eye</strong>, with up to 30,000 lenses, each a slightly different angle, fused into vision so complete it can pick off insects in flight. A fox aggregates perspectives the way a dragonfly aggregates views.</p>
+
+  <p class="reveal">But aggregation doesn't come naturally — the "tip-of-your-nose" perspective insists it already sees reality correctly. Watch a poker table. Champion <strong>Annie Duke</strong> notes that amateurs read an opponent's big raise as a strong hand. Then she asks them: holding an <em>unbeatable</em> hand against her, would <em>you</em> raise? No — you'd just call, so as not to scare her off. So why assume a raise means strength, when you wouldn't raise your own monster? "Universally," they're stumped — they never truly looked at the table from the other seat. And these are serious players paying for her seminar.</p>
+
+  <div class="callout good reveal">
+    <p class="label">The honest caveat</p>
+    <p>Fox vs. hedgehog is a <em>spectrum</em>, not a clean split — there are hybrids, people think one way at work and another while shopping, and habits can shift with effort. "All models are wrong," as statistician George Box said, "but some are useful." The model is a starting point, not the end.</p>
+  </div>
+
+  <div class="frame reveal">
+    <p class="lab">The takeaway → the rest of the book</p>
+    <p>Strip away the chimp punch line and EPJ's real discovery stands: there is <em>modest but real</em> foresight in the world, and the critical ingredient is a <em>style of thinking</em> — foxy, self-critical, perspective-aggregating. The next question, which the superforecaster chapters chase, is how to take that ingredient and amplify it.</p>
+  </div>
+</article>
+
+<!-- ===================== CHAPTER 4 ===================== -->
+<article class="screen" id="s4">
+  <p class="chapter-meta reveal">Chapter 4 · Superforecasters</p>
+  <h2 class="reveal">Superforecasters</h2>
+
+  <div class="frame reveal">
+    <p class="lab">Where we are</p>
+    <p>We've established that forecasting can be measured and that the psychology of false certainty is what stops us. This chapter shows the intelligence community learning that lesson the hard way (the Iraq WMD disaster), launching the tournament that would test it — and the appearance of the people this book is named for. It also confronts the obvious objection head-on: are these "superforecasters" actually skilled, or just lucky?</p>
+  </div>
+
+  <p class="reveal">In October 2002 the official consensus of all sixteen US intelligence agencies — a $50-billion apparatus employing twenty thousand analysts — declared flatly that "Iraq has" chemical and biological weapons and was pursuing the bomb. Not "probably." <em>Has.</em> CIA director George Tenet called the case a "slam dunk." It persuaded almost everyone, including fierce critics of the Bush administration. After the 2003 invasion, the US turned Iraq upside down and found nothing. It was arguably the worst intelligence failure in modern history.</p>
+
+  <h3 class="reveal">Reasonable, and wrong</h3>
+  <p class="reveal">What went wrong? The scholar Robert Jervis — whose nonpartisan credibility Tetlock trusts — concluded the intelligence wasn't politicized. The analysts were sincere, and given what they knew at the time, their suspicion was even <em>reasonable</em>: Saddam was behaving exactly like a man hiding something, blocking inspectors at the risk of his own destruction. "But it was wrong!" you object. True — and that reaction is itself the trap.</p>
+
+  <div class="callout reveal">
+    <p class="label">The bait and switch that warps every post-mortem</p>
+    <p>"Was the judgment <strong>reasonable</strong>?" requires hard mental time-travel back to what was known then. "Was it <strong>correct</strong>?" is easy — you already know how it ended. So we swap the hard question for the easy one. This is <em>outcome bias</em>, and poker pros call it a beginner's blunder: a reckless bet that gets lucky was still a bad bet; a smart bet that loses was still smart. Judge the decision, not the result.</p>
+  </div>
+
+  <p class="reveal">But Jervis didn't let the analysts off. The errors were <em>correctable</em>: with better analysis they'd still have suspected WMDs — just far less confidently, maybe 60–70% instead of "Iraq has." That sounds like gentle criticism. It's devastating. A 60–70% estimate could not have cleared a "beyond reasonable doubt" bar, the war vote might have failed, and the invasion might never have happened. Instead the IC committed hubris: it was <em>wrong when it said it couldn't be wrong.</em> There were no red teams, no devil's advocates, no competing memos — "not even considering it as a possibility," as the official investigation put it.</p>
+
+  <h3 class="reveal">From a debacle to a tournament</h3>
+  <p class="reveal">Big bureaucracies rarely learn (a 1979 post-mortem on missing the Iranian revolution went nowhere), but the WMD shock landed. A 2008 National Research Council report — Tetlock was on the panel — delivered a verdict that was pure Archie Cochrane: <em>don't believe until you test.</em> The point stung because the IC, like old medicine, runs on faith: its analysts' bias-awareness manual is sensible but has never been tested for whether it actually improves accuracy. And the $50-billion question — how accurate <em>are</em> the analysts? — simply cannot be answered.</p>
+
+  <div class="principle reveal">
+    <span class="tag">Process vs. accuracy</span>
+    <p class="statement">The IC has accountability for <em>process</em> (Did you weigh alternatives? Seek contrary evidence?) but not for <em>accuracy</em>. That's like checking that doctors washed their hands and examined the patient — but never whether the treatment worked.</p>
+  </div>
+
+  <p class="reveal">So in 2010 IARPA — the intelligence community's research arm — did something gutsy: it launched a forecasting tournament. The questions sat in a "Goldilocks zone" of difficulty (not trivially easy, not impossibly far out), with horizons shorter than Tetlock's old EPJ study. Competing teams had to beat the combined "wisdom of the crowd" of a control group by an intimidating margin — 20% in year one, rising to 50% by year four — and inside each team, researchers could run Cochrane-style randomized experiments (train one random half, not the other) to learn what genuinely works. Recruited through blogs, ~3,200 volunteers became the <strong>Good Judgment Project</strong>. The boldness wasn't the cost (an anthill beside the IC budget) — it was the risk of discovering that Dave in the mailroom forecasts better than Bob in the CEO suite.</p>
+
+  <h3 class="reveal">The winning recipe</h3>
+  <p class="reveal">GJP won, and the method was almost embarrassingly simple:</p>
+
+  <figure class="reveal">
+    <div class="viz">
+      <p class="vlab">How a few hundred amateurs beat the professionals</p>
+      <svg viewBox="0 0 720 150" role="img" aria-label="Aggregate, weight the best, then extremize">
+        <defs><marker id="ah4" markerWidth="9" markerHeight="9" refX="6" refY="3" orient="auto"><path d="M0 0 L7 3 L0 6 z" fill="var(--accent)"/></marker></defs>
+        <path class="arr draw" pathLength="1" d="M190 70 H250 M440 70 H500" marker-end="url(#ah4)"/>
+        <g class="svg-node"><rect class="nrect" x="20" y="35" rx="9" width="170" height="70"/><text class="nt" x="105" y="63" text-anchor="middle">Aggregate</text><text class="ns" x="105" y="83" text-anchor="middle">the whole crowd's</text><text class="ns" x="105" y="98" text-anchor="middle">forecasts</text></g>
+        <g class="svg-node d2"><rect class="nrect" x="250" y="35" rx="9" width="190" height="70"/><text class="nt" x="345" y="63" text-anchor="middle">Weight the best</text><text class="ns" x="345" y="83" text-anchor="middle">extra weight to the</text><text class="ns" x="345" y="98" text-anchor="middle">top ~40–60 forecasters</text></g>
+        <g class="svg-node d3"><rect class="nrect acc" x="500" y="35" rx="9" width="200" height="70"/><text class="nt" x="600" y="63" text-anchor="middle">Extremize</text><text class="ns" x="600" y="83" text-anchor="middle">push toward 0% / 100%</text><text class="ns" x="600" y="98" text-anchor="middle">(70→85, 30→15)</text></g>
+      </svg>
+    </div>
+    <figcaption>Why extremize? Aggregating pools the scraps of information scattered across the crowd. If every person somehow had <em>all</em> of it, they'd each be more confident — so nudging the average toward the extremes simulates that.</figcaption>
+  </figure>
+
+  <p class="reveal">This recipe beat every rival method — and beat professional analysts who could read classified intercepts, by a margin that stays classified.</p>
+
+  <h3 class="reveal">Meet Doug Lorch</h3>
+  <p class="reveal">Consider <strong>Doug Lorch</strong>: a retired IBM programmer in Santa Barbara, a duck for a Facebook avatar, no background in international affairs — just curiosity and the <em>New York Times</em>. For an hour a day his dining table became a forecasting center. Because the tournament let forecasters update in real time (each revision scored as a separate forecast), his 104 questions in year one amounted to roughly a thousand forecasts.</p>
+
+  <div class="stats reveal">
+    <div class="stat"><div class="num" data-count="0.22" data-suffix="">0</div><div class="lab">Doug's yr-1 Brier (5th of 2,800)</div></div>
+    <div class="stat"><div class="num" data-count="0.14">0</div><div class="lab">yr-2 Brier — best of all 2,800</div></div>
+    <div class="stat"><div class="num" data-count="60" data-suffix="%">0</div><div class="lab">by which he beat the control crowd alone</div></div>
+  </div>
+
+  <p class="reveal">In year two, on a superforecaster team, Doug became the single best forecaster of all 2,800 volunteers — beating a prediction market by 40% and even beating the extremizing algorithm. He had no relevant experience, no clearance, and was paid in a $250 Amazon gift card. The only way to make him look unimpressive is to compare him to godlike omniscience — like mocking Tiger Woods for not getting holes-in-one.</p>
+
+  <p class="reveal">And Doug wasn't unique. He, Bill Flack, and 58 others formed the first class of <strong>superforecasters</strong>. Their collective Brier score was 0.25 versus 0.37 for everyone else — a gap that widened past 60% over four years. Put differently: superforecasters looking <em>300 days</em> ahead were more accurate than regular forecasters looking just <em>100 days</em> ahead — triple the foresight. (A reporter later put the supers ~30% ahead of intelligence analysts reading secret data.) If a 60% accuracy gain sounds modest, it's the difference between 20/100 and 20/40 vision — life-changing.</p>
+
+  <h3 class="reveal">Resisting gravity — superforecasters or superlucky?</h3>
+  <p class="reveal">Don't be convinced yet. Ask 2,800 people to call 104 coin tosses and the results form a bell curve; a few, purely by luck, will "call" 70% correctly. With enough people, the wildly unlikely becomes likely — and randomness is invisible from the tip of your nose. Ellen Langer showed Yale students given a rigged run of early "hits" came to believe they could predict coin flips (the "illusion of control"). The same fallacy fuels every "He called the 2008 crash!" — ignore how many thousands were guessing, and any lottery looks like skill.</p>
+
+  <p class="reveal">Skill or luck, though, is a false dichotomy — almost everything is a mix. The tool for separating them is <strong>regression to the mean</strong>. A six-foot father's son, given the imperfect (~0.5) correlation of heights, is best predicted at five-ten — regressed halfway toward average. (It's also why your back feels better the day after you finally visit the homeopath: you'd likely have improved anyway.) Crucially, <em>slow</em> regression signals skill; <em>fast</em> regression signals luck.</p>
+
+  <figure class="reveal">
+    <div class="viz">
+      <p class="vlab">How far results "fall back" next year tells you the luck/skill mix</p>
+      <svg viewBox="0 0 640 220" role="img" aria-label="Regression to the mean under all-luck, half-and-half, and all-skill">
+        <line class="gridln" x1="60" y1="180" x2="610" y2="180"/>
+        <line class="perfect" x1="60" y1="100" x2="610" y2="100"/>
+        <text class="axt" x="615" y="103" text-anchor="end" transform="translate(-555,0)">mean (50%)</text>
+        <text class="axt" x="58" y="40" text-anchor="end">top</text>
+        <text class="axt" x="58" y="178" text-anchor="end">bottom</text>
+        <!-- all luck -->
+        <g class="svg-node"><text class="ns" x="150" y="205" text-anchor="middle">all luck → full regression</text>
+          <circle cx="120" cy="40" r="5" fill="var(--info)"/><circle cx="180" cy="100" r="5" fill="var(--info)"/>
+          <path class="perfect" d="M120 40 L180 100"/>
+          <circle cx="120" cy="160" r="5" fill="var(--accent)"/><circle cx="180" cy="100" r="5" fill="var(--accent)"/>
+          <path class="perfect" d="M120 160 L180 100"/></g>
+        <!-- half -->
+        <g class="svg-node d2"><text class="ns" x="320" y="205" text-anchor="middle">half-and-half → halfway</text>
+          <circle cx="290" cy="40" r="5" fill="var(--info)"/><circle cx="350" cy="70" r="5" fill="var(--info)"/>
+          <path class="perfect" d="M290 40 L350 70"/>
+          <circle cx="290" cy="160" r="5" fill="var(--accent)"/><circle cx="350" cy="130" r="5" fill="var(--accent)"/>
+          <path class="perfect" d="M290 160 L350 130"/></g>
+        <!-- all skill -->
+        <g class="svg-node d3"><text class="ns" x="500" y="205" text-anchor="middle">all skill → no regression</text>
+          <circle cx="470" cy="40" r="5" fill="var(--info)"/><circle cx="530" cy="40" r="5" fill="var(--info)"/>
+          <path class="perfect" d="M470 40 L530 40"/>
+          <circle cx="470" cy="160" r="5" fill="var(--accent)"/><circle cx="530" cy="160" r="5" fill="var(--accent)"/>
+          <path class="perfect" d="M470 160 L530 160"/></g>
+        <text class="ns" x="120" y="30" text-anchor="middle" fill="var(--info)">yr1</text>
+        <text class="ns" x="180" y="30" text-anchor="middle" fill="var(--ink-faint)">yr2</text>
+      </svg>
+    </div>
+    <figcaption>Blue = a top performer (Nancy); orange = a bottom one (Frank). The more luck in the game, the harder both snap back toward the 50% mean the next year.</figcaption>
+  </figure>
+
+  <p class="reveal">So did superforecasters snap back? Remarkably, no — in years 2 and 3 they actually <em>widened</em> their lead. That can't mean zero luck (some questions hinged on freak events — a fishing-captain's stabbing decided one; oil prices defy everyone). The likely explanation: being anointed "super" and placed on teams of sharp peers boosted them enough to <em>offset</em> the regression that should have occurred. Still, gravity wins eventually: the year-to-year correlation is about 0.65, so each year ~30% fall out of the top 2% — but 70% remain. Such consistency among true coin-flippers would be a 1-in-100-million fluke; among real forecasters it's about 1 in 3.</p>
+
+  <div class="frame reveal">
+    <p class="lab">The verdict → the next five chapters</p>
+    <p>Two conclusions. Don't treat any year's stars as infallible — luck is real, and even the best have off years. But the consistency is far too strong to be luck: the superforecasters are mostly <em>skilled</em>. Which raises the question that drives chapters 5 through 9 — <strong>why are they so good?</strong></p>
+  </div>
+</article>
+</content>
+
+<!-- ===================== CHAPTER 5 ===================== -->
+<article class="screen" id="s5">
+  <p class="chapter-meta reveal">Chapter 5 · Supersmart?</p>
+  <h2 class="reveal">Supersmart?</h2>
+
+  <div class="frame reveal">
+    <p class="lab">The question this chapter answers</p>
+    <p>If superforecasters are just geniuses, the rest of us are out of luck. So: is it raw intelligence and knowledge that makes them good? The answer (mostly no) opens onto the chapter's real payload — the concrete <em>methods</em> superforecasters use: Fermi-izing a question, starting from the outside view, and being <em>actively</em> open-minded.</p>
+  </div>
+
+  <p class="reveal">Sandy Sillman is dazzling: degrees in math, physics, and applied physics from Brown, MIT, and Harvard; fluent in five languages; an award-winning atmospheric scientist. When multiple sclerosis forced him toward retirement, he joined the Good Judgment Project — and, forecasting alone, tied for overall champion in year one with a Brier score of 0.19. It's tempting to conclude his remarkable mind explains his remarkable results, and that the same goes for the others.</p>
+
+  <h3 class="reveal">Bright, but not geniuses</h3>
+  <p class="reveal">Tempting — but, as Archie Cochrane taught, plausibility isn't enough; you test it. GJP measured both <em>fluid</em> intelligence (raw pattern-crunching) and <em>crystallized</em> intelligence (knowledge). Since volunteers were self-selected oddballs (who else spends free time analyzing Nigerian politics for a gift card?), the telling comparison is against the general public.</p>
+
+  <figure class="reveal">
+    <div class="viz">
+      <p class="vlab">Intelligence &amp; knowledge: the big leap is into forecasting, not into <em>super</em>forecasting</p>
+      <svg viewBox="0 0 640 170" role="img" aria-label="Percentile bars: public 50th, regular forecasters 70th, superforecasters 80th">
+        <line class="gridln" x1="60" y1="20" x2="60" y2="150"/>
+        <line class="gridln" x1="60" y1="150" x2="600" y2="150"/>
+        <g class="svg-node"><rect x="100" y="95" width="120" height="55" rx="4" fill="var(--line)"/><text class="nt" x="160" y="125" text-anchor="middle">50th</text><text class="ns" x="160" y="166" text-anchor="middle">general public</text></g>
+        <g class="svg-node d2"><rect x="270" y="62" width="120" height="88" rx="4" fill="var(--info-soft)" stroke="var(--info)"/><text class="nt" x="330" y="92" text-anchor="middle">~70th</text><text class="ns" x="330" y="166" text-anchor="middle">regular forecasters</text></g>
+        <g class="svg-node d3"><rect x="440" y="48" width="120" height="102" rx="4" fill="var(--accent-soft)" stroke="var(--accent)"/><text class="nt" x="500" y="78" text-anchor="middle">~80th</text><text class="ns" x="500" y="166" text-anchor="middle">superforecasters</text></g>
+        <text class="axt" x="52" y="40" text-anchor="end">percentile</text>
+      </svg>
+    </div>
+    <figcaption>Supers are well above average but short of "genius" (top 1% / IQ 135+). Intelligence helps — then plateaus past a threshold. If you've read this far, you likely clear it.</figcaption>
+  </figure>
+
+  <p class="reveal">So you don't need a Harvard PhD and five languages. And intelligence alone is plainly insufficient: Robert McNamara and the "best and brightest" escalated Vietnam on the unexamined domino-theory forecast — no serious analysis was even done until 1967. "The foundations of our decision making were gravely flawed," McNamara later admitted. <strong>It's not the crunching power that counts; it's how you use it.</strong></p>
+
+  <h3 class="reveal">Fermi-ize the question</h3>
+  <p class="reveal">How many piano tuners are there in Chicago? The physicist Enrico Fermi made his students answer such questions with no data at all — by breaking them into knowable pieces, asking "what would have to be true for this?"</p>
+
+  <figure class="reveal">
+    <div class="viz">
+      <p class="vlab">Drag the guessing into the light — break the unanswerable into answerable parts</p>
+      <svg viewBox="0 0 660 250" role="img" aria-label="Fermi breakdown of the Chicago piano tuner estimate">
+        <defs><marker id="ah5" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0 L7 3 L0 6 z" fill="var(--ink-faint)"/></marker></defs>
+        <g class="svg-node"><rect class="nrect acc" x="220" y="14" rx="8" width="220" height="40"/><text class="nt" x="330" y="39" text-anchor="middle">Piano tuners in Chicago?</text></g>
+        <path class="perfect" d="M330 54 V70"/>
+        <line class="gridln" x1="110" y1="70" x2="560" y2="70"/>
+        <g class="svg-node d2">
+          <rect class="nrect" x="40" y="80" rx="7" width="160" height="58"/><text class="ns" x="120" y="103" text-anchor="middle">~50,000 pianos</text><text class="ns" x="120" y="120" text-anchor="middle">2.5M people ×</text><text class="ns" x="120" y="133" text-anchor="middle">~2 per 100</text>
+          <rect class="nrect" x="250" y="80" rx="7" width="160" height="58"/><text class="ns" x="330" y="103" text-anchor="middle">tuned 1×/yr,</text><text class="ns" x="330" y="120" text-anchor="middle">2 hrs each =</text><text class="ns" x="330" y="133" text-anchor="middle">100,000 hrs</text>
+          <rect class="nrect" x="460" y="80" rx="7" width="160" height="58"/><text class="ns" x="540" y="103" text-anchor="middle">1 tuner works</text><text class="ns" x="540" y="120" text-anchor="middle">~1,600 hrs/yr</text>
+        </g>
+        <path class="perfect" d="M120 138 V165 M330 138 V165 M540 138 V165 M120 165 H540"/>
+        <path class="arr draw" pathLength="1" d="M330 165 V185" marker-end="url(#ah5)" style="stroke:var(--accent)"/>
+        <g class="svg-node d3"><rect class="nrect acc" x="245" y="190" rx="8" width="170" height="44"/><text class="nt" x="330" y="217" text-anchor="middle">≈ 63 piano tuners</text></g>
+      </svg>
+    </div>
+    <figcaption>The estimate, built from crude guesses, lands close to the real count (~83 listings, many duplicates). Fermi-izing separates the knowable from the unknowable — and dares you to be wrong.</figcaption>
+  </figure>
+
+  <p class="reveal">Take a real tournament question. In 2004 Yasser Arafat died; years later traces of polonium-210 (the poison that killed dissident Alexander Litvinenko) were found on his effects, and IARPA asked: <em>"Will the French or Swiss inquiries find elevated polonium in Arafat's remains?"</em> The gut reaction — "Israel would never!" or "Of course Israel did!" — feels like an answer, but it's a bait and switch: it answers "Did Israel poison Arafat?", not the question asked.</p>
+
+  <p class="reveal">Bill Flack, with zero Middle East expertise, Fermi-ized instead. His <em>first</em> step wasn't political at all: <em>can</em> polonium even be detected on a years-dead body? (He read the Swiss report — yes.) Then he saw multiple paths to "yes": Israel, Arafat's Palestinian rivals, or a post-mortem framing to make it look like Israel — each one <em>raising</em> the probability — plus the fact that only one of the two labs needed a positive result. He'd dodged the trap and built a roadmap before touching the politics.</p>
+
+  <h3 class="reveal">Outside view first</h3>
+  <p class="reveal">Next comes a counterintuitive move: <em>don't</em> dive into the specifics yet. How likely are the Renzetti family — Italian name, one kid, grandmother at home — to own a pet? Most people story-build from those details. Superforecasters first ask the <strong>base rate</strong> — what Kahneman calls the <em>outside view</em>: about 62% of US households own pets (73% for single-family homes). <em>Then</em> they adjust with the inside-view specifics.</p>
+
+  <p class="reveal">The inside view is concrete and story-friendly; the outside view is abstract and routinely skipped — even by pros. Peggy Noonan found deep meaning in George W. Bush's approval "rebounding" after he left office; the outside view shows <em>every</em> ex-president's approval rises (even Nixon's), so there was nothing to explain. For the Arafat question, Bill reasoned to an outside view Fermi-style: a famous figure exhumed on genuine suspicion must yield poison evidence well above 0% (say ≥20%) but below 100% (say ≤80%) — midpoint ~50% as a starting anchor.</p>
+
+  <div class="callout reveal">
+    <p class="label">Why the outside view must come first</p>
+    <p>Because of <strong>anchoring</strong>. We estimate by starting from a number and adjusting — but we under-adjust, so the starting number sticks. Kahneman and Tversky showed even an obviously meaningless number (from a spun wheel) drags estimates toward it. Dive into the inside view first and you anchor on some vivid but arbitrary detail. Start with the base rate and your anchor is at least <em>meaningful.</em></p>
+  </div>
+
+  <h3 class="reveal">Inside view, then synthesis</h3>
+  <p class="reveal">Only now do you work the inside view — but as "an investigation, not an amble." Use the Fermi hypotheses as a framework: for "Israel poisoned Arafat," ask what must be true (Did it have polonium? Want him dead enough to risk it? Have the means?) and research each for and against. Then merge outside and inside, the way your brain fuses two eyes into one image.</p>
+
+  <figure class="reveal">
+    <div class="viz">
+      <p class="vlab">The superforecaster's workflow on a question</p>
+      <svg viewBox="0 0 720 120" role="img" aria-label="Fermi-ize, outside view, inside view, synthesize, seek more views">
+        <defs><marker id="ah5b" markerWidth="9" markerHeight="9" refX="6" refY="3" orient="auto"><path d="M0 0 L7 3 L0 6 z" fill="var(--accent)"/></marker></defs>
+        <path class="arr draw" pathLength="1" d="M132 55 H150 M270 55 H288 M408 55 H426 M560 55 H578" marker-end="url(#ah5b)"/>
+        <g class="svg-node"><rect class="nrect" x="8" y="32" rx="7" width="124" height="46"/><text class="ns" x="70" y="52" text-anchor="middle">1 · Fermi-ize</text><text class="ns" x="70" y="68" text-anchor="middle">break it down</text></g>
+        <g class="svg-node d2"><rect class="nrect info" x="150" y="32" rx="7" width="120" height="46"/><text class="ns" x="210" y="52" text-anchor="middle">2 · Outside</text><text class="ns" x="210" y="68" text-anchor="middle">base rate / anchor</text></g>
+        <g class="svg-node d3"><rect class="nrect" x="288" y="32" rx="7" width="120" height="46"/><text class="ns" x="348" y="52" text-anchor="middle">3 · Inside</text><text class="ns" x="348" y="68" text-anchor="middle">targeted dig</text></g>
+        <g class="svg-node d4"><rect class="nrect acc" x="426" y="32" rx="7" width="134" height="46"/><text class="ns" x="493" y="52" text-anchor="middle">4 · Synthesize</text><text class="ns" x="493" y="68" text-anchor="middle">merge the views</text></g>
+        <g class="svg-node d5"><rect class="nrect" x="578" y="32" rx="7" width="134" height="46"/><text class="ns" x="645" y="52" text-anchor="middle">5 · More views</text><text class="ns" x="645" y="68" text-anchor="middle">& update</text></g>
+      </svg>
+    </div>
+    <figcaption>Superforecaster David Rogg ran exactly this on a 2015 terror question: base rate 1.2 attacks/year → adjusted to 1.8 for the rise of ISIS minus tighter security → ×(69/365) → <strong>34%</strong> — then posted it to his team for more perspectives.</figcaption>
+  </figure>
+
+  <p class="reveal">That last step matters: a synthesis isn't the end, it's a good beginning. Superforecasters keep hunting for views to fold in — from teammates, from experts, and even from themselves. Bill Flack writes his reasoning down to distance himself from it ("Do I agree with this? Are there holes? Would I be convinced if I were someone else?"). Research shows that simply assuming your first answer is wrong and generating a second — or revisiting weeks later — improves accuracy nearly as much as asking another person; it's "the crowd within" (George Soros's habit of stepping back from his own thinking). Even rewording a question fights confirmation bias: ask "Will South Africa <em>deny</em> the Dalai Lama a visa?" alongside "Will it grant one?"</p>
+
+  <h3 class="reveal">Dragonfly forecasting — and what actually drives it</h3>
+  <p class="reveal">Synthesizing many clashing perspectives is exhausting "on the one hand / on the other / on the third hand" work (one super talked himself through Saudi oil politics to a net "80% no" — and was right). This is the dragonfly eye in action, and superforecasters keep at it long past where the rest of us reach for aspirin; unsurprisingly, they ace the Cognitive Reflection Test. They think thrice.</p>
+
+  <p class="reveal">Why do unpaid hobbyists work this hard? Partly temperament — a high "need for cognition" (they enjoy hard mental slogs) and "openness to experience" (Doug Lorch's response to a question about Ghana: "an opportunity to learn something about Ghana"). But it comes down to <em>behavior</em>, not traits: Doug built a database of ideologically-tagged news sources and a program to keep feeding himself <em>diverse</em> views. He isn't merely open-minded — he is <strong>actively</strong> open-minded.</p>
+
+  <div class="principle reveal">
+    <span class="tag">Active Open-Mindedness · the chapter in one line</span>
+    <p class="statement">For superforecasters, beliefs are hypotheses to be tested, not treasures to be guarded.</p>
+  </div>
+
+  <div class="frame reveal">
+    <p class="lab">Where this leaves us → Chapter 6</p>
+    <p>We now have the toolkit — Fermi-ize, outside-then-inside, synthesize, stay actively open-minded. The next chapters pressure-test each suspected "secret." Chapter 6 asks whether the real edge is mathematical: are superforecasters secretly just better with numbers and probability?</p>
+  </div>
+</article>
+</content>
+
+<!-- ===================== CHAPTER 6 ===================== -->
+<article class="screen" id="s6">
+  <p class="chapter-meta reveal">Chapter 6 · Superquants?</p>
+  <h2 class="reveal">Superquants?</h2>
+
+  <div class="frame reveal">
+    <p class="lab">The question this chapter answers</p>
+    <p>Superforecasters are strikingly numerate, so maybe their edge is secret math — a moat the rest of us can't cross. It isn't. The real lesson is subtler: numeracy matters because it makes them <em>probabilistic thinkers</em>, comfortable living in fine-grained shades of "maybe" where most people see only yes, no, and a vague middle.</p>
+  </div>
+
+  <p class="reveal">Lionel Levine, a Cornell mathematics professor, is a superforecaster — and an extreme case of a real pattern: superforecasters have a way with numbers. They ace basic numeracy tests; many have backgrounds in math, science, or programming; Bill Flack will build a Monte Carlo model to forecast a currency rate. So is their edge an arcane statistical spell? If so, anyone who hasn't done calculus since high school is walled off from superforecasting.</p>
+
+  <p class="reveal">There is no wall. Superforecasters <em>rarely</em> use explicit math; the great majority of their forecasts are careful thought and nuanced judgment. Levine, a contrarian, set out to prove he could be a great forecaster "without using any" math. Numeracy helps — but not because it unlocks formulas that divine the future. The truth is simpler, and more interesting.</p>
+
+  <h3 class="reveal">Where's Osama? Two ways to run the room</h3>
+  <p class="reveal">In 2011 the CIA debated whether the man in a walled compound in Abbottabad was Osama bin Laden. In <em>Zero Dark Thirty</em>, the fictional Leon Panetta goes around the table — 60%, 80%, 60% — and erupts: "This is a clusterfuck, isn't it?" He wants <em>agreement</em>. The film's hero, Maya, gives it to him: "A hundred percent, he's there." She's the battering ram, and she's right.</p>
+
+  <div class="callout reveal">
+    <p class="label">Why the fictional Panetta is wrong twice over</p>
+    <p>A spread of independent honest judgments isn't a mess — it's the wisdom of the crowd, gift-wrapped; <em>unanimity</em> is the real warning sign (groupthink). The job was just to synthesize it (a simple or weighted average) — dragonfly eye. And Maya was "<strong>right but unreasonable</strong>": the evidence couldn't support 100% (the man could have been some other terrorist or warlord). That's the mirror image of the IC's "wrong but reasonable" Iraq call — and being lucky doesn't make 100% the right number. The <em>real</em> Leon Panetta welcomed the disagreement: "Nothing is one hundred percent." He thinks like a superforecaster.</p>
+  </div>
+
+  <p class="reveal">Facing the same estimates (95% down to 30%), President Obama declared it "fifty-fifty… a flip of the coin." That could mean three things: a literal 50% (misguided — the crowd sat near 70%); "fifty-fifty" as shorthand for "I'm not sure" (reasonable — he'd strike at any real chance, so why haggle over the number?); or a retreat to the "ignorance prior" because the disagreement unsettled him (a mistake — it throws away the information). The point is that, like most of us, his dial had a third setting beyond yes and no: <em>maybe.</em></p>
+
+  <h3 class="reveal">A Stone Age dial in an Information Age world</h3>
+  <p class="reveal">As Amos Tversky joked, most people own a three-setting dial: "gonna happen," "not gonna happen," and "maybe." That made sense for almost all of human history — statistical probability is a recent invention (Bernoulli, 1713) — and it was adaptive: <em>Is that a lion? YES → run; MAYBE → stay alert; NO → relax.</em> Splitting "maybe" into 60% versus 80% would have added nothing and might have gotten you eaten.</p>
+
+  <figure class="reveal">
+    <div class="viz">
+      <p class="vlab">The mental dial — and the upgrade that separates superforecasters</p>
+      <svg viewBox="0 0 700 200" role="img" aria-label="Two-setting, three-setting, and fine-grained probabilistic dials">
+        <g class="svg-node">
+          <text class="ns" x="110" y="20" text-anchor="middle">Two settings</text>
+          <path class="perfect" d="M40 150 A70 70 0 0 1 180 150" fill="none"/>
+          <line x1="110" y1="150" x2="60" y2="105" stroke="var(--accent)" stroke-width="2.5"/>
+          <text class="ns" x="40" y="168" text-anchor="middle">NO</text><text class="ns" x="180" y="168" text-anchor="middle">YES</text>
+        </g>
+        <g class="svg-node d2">
+          <text class="ns" x="350" y="20" text-anchor="middle">Three settings</text>
+          <path class="perfect" d="M280 150 A70 70 0 0 1 420 150" fill="none"/>
+          <line x1="350" y1="150" x2="350" y2="80" stroke="var(--accent)" stroke-width="2.5"/>
+          <text class="ns" x="280" y="168" text-anchor="middle">NO</text><text class="ns" x="350" y="74" text-anchor="middle">MAYBE</text><text class="ns" x="420" y="168" text-anchor="middle">YES</text>
+        </g>
+        <g class="svg-node d3">
+          <text class="ns" x="600" y="20" text-anchor="middle" fill="var(--accent)">Probabilistic</text>
+          <path class="curveO" d="M530 150 A70 70 0 0 1 670 150" fill="none"/>
+          <line x1="530" y1="150" x2="600" y2="80" stroke="var(--ink-faint)" stroke-width="1"/>
+          <line x1="600" y1="150" x2="600" y2="80" stroke="var(--ink-faint)" stroke-width="1"/>
+          <line x1="670" y1="150" x2="600" y2="80" stroke="var(--ink-faint)" stroke-width="1"/>
+          <line x1="565" y1="115" x2="600" y2="80" stroke="var(--ink-faint)" stroke-width="1"/>
+          <line x1="635" y1="115" x2="600" y2="80" stroke="var(--ink-faint)" stroke-width="1"/>
+          <line x1="600" y1="150" x2="648" y2="98" stroke="var(--accent)" stroke-width="2.5"/>
+          <text class="ns" x="530" y="168" text-anchor="middle">0%</text><text class="ns" x="670" y="168" text-anchor="middle">100%</text>
+        </g>
+      </svg>
+    </div>
+    <figcaption>Most people reach for two or three settings. Superforecasters use a finely graduated dial — and stay off the absolute ends, because 0% and 100% claim a certainty reality rarely allows.</figcaption>
+  </figure>
+
+  <p class="reveal">That ancient wiring still runs us. We over-weight certainty — paying two-to-three times more to cut a risk from 5% to <em>0</em>% than from 10% to 5%, because 0% buys a worry-free zone. We crave confident answers (Truman wanted a "one-armed economist," tired of "on the one hand… on the other"), trust confident advisers even when their records are identical, and read "maybe" as incompetence. And we badly misread probabilities: people hear "70% chance of rain" as "rain over 70% of the day," and even Robert Rubin and Larry Summers had to "pound the table" to stop officials from treating an 80% chance as a sure thing.</p>
+
+  <h3 class="reveal">Probabilistic thinking</h3>
+  <p class="reveal">Science forces the opposite habit. Its great twentieth-century lesson is that "the dream of total certainty is the illusion" — all knowledge is tentative, every "this is true" carries an invisible asterisk (this book included). If nothing is certain, the yes/no settings — which <em>assert</em> certainty — have to go. Only "maybe" survives, subdivided into numerical degrees, as fine as the distinctions are real. That is probabilistic thinking, and to a two-setting mind it feels as alien as a bird to a fish. Robert Rubin built a career on it; readers found his "everything is a probability" outlook so startling they pinned it to their cubicle walls.</p>
+
+  <div class="principle reveal">
+    <span class="tag">Two kinds of uncertainty</span>
+    <p class="statement"><em>Epistemic</em> uncertainty is knowable in principle (a clock you could pry open); <em>aleatory</em> uncertainty is irreducible (a cloud). Superforecasters feel the difference — on cloud-like questions they stay cautiously in the 35–65% zone and move out only tentatively.</p>
+  </div>
+
+  <p class="reveal">This is where numeracy quietly pays off: superforecasters are <strong>granular</strong>. Where regular forecasters round to the tens (30%, 40%), Brian Labatte will revise "70%" down to "65%" in casual conversation — and a third of superforecaster forecasts used single percentage points. Is that just bafflegab — dressing a guess in false precision? No. Barbara Mellers showed granularity <em>predicts</em> accuracy: forecasters using ones beat those using fives, who beat those using tens. When she artificially rounded forecasts, superforecasters lost accuracy from rounding as small as 0.05, while regulars barely noticed rounding four times larger. The fine distinctions are real — and they matter when the gap is between "improbable but possible" and "impossible" (an Ebola outbreak, funding the next Google). As Charlie Munger put it, without elementary probability "you go through life like a one-legged man in an ass-kicking contest."</p>
+
+  <h3 class="reveal">"Why me?" — fate vs. probability</h3>
+  <p class="reveal">There's a deeper obstacle. When something improbable and momentous happens, we ask <em>why</em> — and reach for meaning. Fate-thinking ("everything happens for a reason," Oprah's "divine order") is consoling and even healthy; 9/11 survivors who found meaning suffered less. But science answers <em>how</em> (causes and probabilities), not <em>why</em> (purpose), and the two mix like oil and water. Imagining how your life might have gone otherwise (the improbable night you met your partner) tempts the incoherent leap: <em>it was so unlikely, yet it happened, so it was meant to be — therefore its probability was 100%.</em> The probabilistic thinker instead shrugs, like the economist Robert Shiller recounting the chance hiring decision that led to his own existence: "Why not me?"</p>
+
+  <div class="callout warn reveal">
+    <p class="label">The uncomfortable finding</p>
+    <p>On a 1-to-9 "fate score," superforecasters score lowest — they most firmly reject "meant to be" thinking — and across forecasters, a higher fate score correlates with <em>worse</em> Brier scores. Probabilistic thinking predicts accuracy. The catch: finding meaning aids wellbeing but hurts foresight. Is misery the price of accuracy? Tetlock doesn't claim to know — "this book is not about how to be happy. It's about how to be accurate."</p>
+  </div>
+
+  <div class="frame reveal">
+    <p class="lab">Where this leaves us → Chapter 7</p>
+    <p>So the edge isn't IQ (ch. 5) or hidden math (ch. 6) — it's a habit of mind: break problems down, start outside, and think in fine-grained probabilities. Next suspect: maybe superforecasters simply consume more news than anyone else. Chapter 7 tests whether being a "news junkie" is the secret — and finds that <em>how</em> they update on news matters far more than how much they read.</p>
+  </div>
+</article>
+</content>
+
+<!-- ===================== CHAPTER 7 ===================== -->
+<article class="screen" id="s7">
+  <p class="chapter-meta reveal">Chapter 7 · Supernewsjunkies?</p>
+  <h2 class="reveal">Supernewsjunkies?</h2>
+
+  <div class="frame reveal">
+    <p class="lab">The question this chapter answers</p>
+    <p>A first forecast is only the start; superforecasters revise constantly as news arrives. So maybe their edge is just that they watch the news more. This chapter shows it's not the <em>volume</em> of updating that matters but the <em>craft</em> — threading between updating too little and too much — and introduces the Bayesian "many small updates" that define a champion.</p>
+  </div>
+
+  <p class="reveal">A forecast isn't a lottery ticket you file away; it's a judgment to be revised as the facts move. ("When the facts change, I change my mind," runs the famous line attributed to Keynes — which, Tetlock admits, Keynes probably never said.) Devyn Duffy — a laid-off factory worker who joined the project while unemployed — exemplifies it, firing off Google alerts and making 2,271 forecasts on 140 questions in a single season. Superforecasters update far more than regular forecasters.</p>
+
+  <p class="reveal">Which invites a deflating thought: maybe they win simply by watching the news, not by thinking better. (One eminent consultant refused to enter the tournament rather than "compete with unemployed newsjunkies.") But that's not it. Their <em>initial</em> forecasts were already 50%+ more accurate — they'd have won with no updating allowed. And good updating is no mindless reaction to CNN; it takes the same hard skills as the first forecast. When Obama announced strikes on ISIL in Syria, every forecaster bumped to near-certainty — but what everyone sees gives no edge. The skill is catching <em>subtler</em> signals first: Bill Flack read the Swiss team's vague "we need more testing" delay as a hint they'd found polonium and were ruling out a natural source, and nudged his forecast up before the crowd.</p>
+
+  <h3 class="reveal">Scylla and Charybdis</h3>
+  <p class="reveal">After the first call, two opposite dangers lurk. Bill himself once <em>under</em>reacted — discounting a credible tip that Japan's PM Abe would visit the controversial Yasukuni Shrine (Abe went). Doug Lorch <em>over</em>reacted — swinging from 55% to 95% on a single month-old Arctic-sea-ice report, just as the ice loss slowed. Both errors can wreck a good forecast.</p>
+
+  <div class="callout reveal">
+    <p class="label">Why we underreact: commitment freezes belief</p>
+    <p>The deepest cause is identity. After Pearl Harbor, officials interned 112,000 Japanese-Americans; when <em>no</em> sabotage followed, hardliners didn't relent — General DeWitt argued the absence "is a disturbing and confirming indication that such action will be taken." Think of beliefs as a <strong>Jenga tower</strong>: a trivial belief sits at the apex and lifts out freely, but a belief wired to your identity sits at the base — pull it and everything topples. That's why superforecasters, as amateurs with little ego staked on any one forecast, find it easier to admit they're off and adjust.</p>
+  </div>
+
+  <p class="reveal">Overreaction has its own trap — the <em>dilution effect</em>: sprinkle clearly irrelevant facts about a person into a judgment and people's confidence drifts, swaying at the mercy of meaningless noise. It's the same restlessness that makes frequent stock traders (treating shares "like cards in gin rummy") underperform buy-and-hold investors — in one study, 11.4% annual returns against the market's 17.9%.</p>
+
+  <h3 class="reveal">Captain Minto and the art of small updates</h3>
+  <p class="reveal">Tim Minto, a Vancouver software engineer, won the tournament's third season (Brier 0.15) on the strength of updating — dozens of revisions per question, once 77 on a single one. That looks like a beeline for overreaction. The secret is the <em>size</em> of his moves: tiny.</p>
+
+  <figure class="reveal">
+    <div class="viz">
+      <p class="vlab">Two ways to update toward the same truth</p>
+      <svg viewBox="0 0 640 250" role="img" aria-label="A wild swinging update path vs many small steps converging on the answer">
+        <line class="gridln" x1="60" y1="40" x2="60" y2="210"/>
+        <line class="gridln" x1="60" y1="210" x2="600" y2="210"/>
+        <line class="perfect" x1="60" y1="70" x2="600" y2="70"/>
+        <text class="axt" x="610" y="73" text-anchor="end" transform="translate(-548,0)">truth</text>
+        <text class="axt" x="52" y="44" text-anchor="end">100%</text><text class="axt" x="52" y="208" text-anchor="end">0%</text>
+        <text class="axt" x="330" y="235" text-anchor="middle">time →</text>
+        <!-- wild swinger -->
+        <path class="curveU draw" pathLength="1" d="M60 150 L130 60 L200 200 L270 75 L340 195 L410 70 L480 150 L560 80" style="stroke-dasharray:4 4"/>
+        <text class="ns" x="150" y="48" text-anchor="start" fill="var(--info)">overreaction: wild swings</text>
+        <!-- minto small steps -->
+        <path class="curveO draw" pathLength="1" d="M60 150 L120 142 L180 138 L240 128 L300 120 L360 108 L420 96 L480 86 L560 76"/>
+        <text class="ns" x="350" y="150" text-anchor="start" fill="var(--accent)">many small updates → converges</text>
+      </svg>
+    </div>
+    <figcaption>On the Syrian-refugees question Minto updated 34 times, average move just 3.5%, and landed a Brier of 0.07. Updating often <em>and</em> in small increments threads between the two dangers.</figcaption>
+  </figure>
+
+  <p class="reveal">Think in "units of doubt." If Nate Silver gives Republicans a 60% chance of the Senate and a new Colorado poll improves, you don't leap to 80% — you reason your way to a 4-point nudge: 60% → 64%. Boring, and it works. Why? Ignore new information and you lose its value; base everything on it and you discard the old information that justified your prior. Balancing both, bit by bit, keeps the value in each.</p>
+
+  <div class="principle reveal">
+    <span class="tag">Bayes' core insight</span>
+    <p class="statement">New belief = your prior belief × the diagnostic weight of the new evidence. (Posterior odds = prior odds × likelihood ratio.) Inch toward the truth in proportion to how much each new fact actually tells you.</p>
+  </div>
+
+  <p class="reveal">Superforecaster Jay Ulfelder showed the discipline on the Chuck Hagel nomination. A pundit called it "50-50 and falling 2% a day." Ulfelder started from the base rate — only 1 of 24 defense-secretary nominees had ever been rejected, so a 96% prior — and asked how much a botched hearing should move it. Even generously assuming bad hearings are far more common among doomed nominees, Bayes dropped the estimate only to 83%. The pundit was wildly off; Hagel was confirmed two weeks later. Tellingly, you needn't touch the formula: most superforecasters are "Bayesians who don't use Bayes' theorem" (Minto knows it but never once applied it), living its spirit rather than its algebra.</p>
+
+  <div class="callout warn reveal">
+    <p class="label">"Many small updates" is not a skeleton key</p>
+    <p>Sometimes it's exactly wrong. When Doug Lorch realized his 95% rested entirely on that month-old report — which was now clearly failing — he didn't gently ease it down. He scrapped it, reset to 55%, then 15%, and resumed small updates from there. As Orwell's sixth rule of writing put it: "Break any of these rules sooner than saying anything outright barbarous." There's no magic formula — only principles applied with judgment.</p>
+  </div>
+
+  <div class="frame reveal">
+    <p class="lab">Where this leaves us → Chapter 8</p>
+    <p>So far the "secret" keeps turning out to be a cluster of habits — outside-in analysis, granular probabilities, and disciplined updating. Chapter 8 asks what kind of <em>person</em> sustains those habits, and lands on the trait that predicts performance best: not a fixed talent but a <em>growth mindset</em> — treating yourself, like your beliefs, as a perpetual work in progress.</p>
+  </div>
+</article>
+</content>
+
+<!-- ===================== CHAPTER 8 ===================== -->
+<article class="screen" id="s8">
+  <p class="chapter-meta reveal">Chapter 8 · Perpetual Beta</p>
+  <h2 class="reveal">Perpetual Beta</h2>
+
+  <div class="frame reveal">
+    <p class="lab">What this chapter pins down</p>
+    <p>The previous chapters catalogued <em>habits</em>; this one finds the engine that builds and sustains them. It turns out the single best predictor of who becomes a superforecaster isn't intelligence — it's a relentless commitment to self-improvement, which Tetlock calls "perpetual beta." The chapter closes with the full composite portrait of a superforecaster.</p>
+  </div>
+
+  <p class="reveal">Mary Simpson, an economics PhD, missed the 2008 crisis despite having every tool to see it. Rather than shrug, she felt she <em>should</em> have done better — and joined the project to get better. That instinct is what the psychologist Carol Dweck calls a <strong>growth mindset</strong>: the belief that ability grows with effort. Its opposite, the <em>fixed</em> mindset ("I'm just bad at math"), is self-fulfilling — given hard puzzles, Dweck's fixed-minded children quit while growth-minded ones dug in, and brain scans show only growth-minded people actually attend to the feedback that could improve them.</p>
+
+  <p class="reveal">Consider Keynes — not the theorist but the investor, who thrived through the Depression by being "consistently inconsistent," changing his mind without embarrassment ("there is no harm in being sometimes wrong, especially if one is promptly found out"). He was nearly wiped out in 1920 and again in 1929, but each time he dissected his error and came back stronger. His one constant belief was that he could do better. That is the loop at the heart of all learning:</p>
+
+  <figure class="reveal">
+    <div class="viz">
+      <p class="vlab">How everyone learns — from a baby sitting up to a champion forecaster</p>
+      <svg viewBox="0 0 600 200" role="img" aria-label="The try, fail, analyze, adjust, try-again cycle">
+        <defs><marker id="ah8" markerWidth="9" markerHeight="9" refX="6" refY="3" orient="auto"><path d="M0 0 L7 3 L0 6 z" fill="var(--accent)"/></marker></defs>
+        <path class="arr draw" pathLength="1" d="M150 45 H230 M370 45 H450 M500 75 Q500 150 430 160 M360 165 H230 M170 158 Q105 150 100 78" marker-end="url(#ah8)"/>
+        <g class="svg-node"><rect class="nrect acc" x="40" y="25" rx="8" width="110" height="40"/><text class="nt" x="95" y="50" text-anchor="middle">Try</text></g>
+        <g class="svg-node d2"><rect class="nrect" x="230" y="25" rx="8" width="140" height="40"/><text class="nt" x="300" y="50" text-anchor="middle">Fail</text></g>
+        <g class="svg-node d3"><rect class="nrect" x="450" y="25" rx="8" width="120" height="40"/><text class="nt" x="510" y="50" text-anchor="middle">Analyze</text></g>
+        <g class="svg-node d4"><rect class="nrect" x="360" y="145" rx="8" width="120" height="40"/><text class="nt" x="420" y="170" text-anchor="middle">Adjust</text></g>
+        <g class="svg-node d5"><rect class="nrect acc" x="40" y="145" rx="8" width="130" height="40"/><text class="nt" x="105" y="170" text-anchor="middle">Try again</text></g>
+      </svg>
+    </div>
+    <figcaption>You can't read your way to it: Polanyi wrote the perfect physics of bicycle-riding, yet it still can't teach anyone to ride. Skill is tacit knowledge, won by doing — including the skill of forecasting.</figcaption>
+  </figure>
+
+  <p class="reveal">But raw practice isn't enough; it must be <em>informed</em> practice with clear, timely feedback. (Don't burn your books — the training booklet adds ~10%, and book-knowledge and practice amplify each other.) Police officers never get better at detecting lies because they get no clean feedback, so their confidence outruns their accuracy. Meteorologists and bridge players, who learn each forecast's fate quickly, stay well-calibrated. To learn from failure, you have to <em>know</em> you failed.</p>
+
+  <div class="callout warn reveal">
+    <p class="label">The two thieves of feedback</p>
+    <p><strong>Vague language</strong> can't be graded — the Forer effect shows people rate a generic horoscope profile 4.2/5 as "uncannily accurate," stretching elastic words to fit. <strong>Time lag</strong> lets memory rot into hindsight bias, the "I knew it all along" effect: Tetlock's experts misremembered their pre-collapse Soviet estimates a full 31 points too high. Forecast vaguely from memory and you're shooting free throws in the dark — you hear noises but never learn. A precise Brier score (Minto's clean 0.07, or his trash-can 1.46 on the Abe question) turns the lights on.</p>
+  </div>
+
+  <p class="reveal">So superforecasters run unflinching post-mortems, separating good decisions from lucky outcomes — when Devyn Duffy's team aced a question on Guinea, he insisted "we lucked out, too" (in Tetlock's older research, experts happily embraced "I was almost right" scenarios but rejected "I was almost wrong" ones). And because the forecasting loop is slow and shot through with chance, improvement demands <strong>grit</strong> — Angela Duckworth's passionate perseverance toward long-term goals. Anne Kilkenny, an Alaska homemaker with no geopolitical background, embodies it: skeptical of "feelings masquerading as knowledge," she emailed UN agencies (even in French) for fresh data and forecast all 150 questions in a year, caring more about learning than her score.</p>
+
+  <h3 class="reveal">The composite superforecaster</h3>
+  <p class="reveal">Putting it together — programmers call a product that's never "finished," only endlessly improved, <em>perpetual beta.</em> Superforecasters are perpetual beta. Here is the full portrait:</p>
+
+  <figure class="reveal">
+    <div class="viz">
+      <p class="vlab">A portrait of the modal superforecaster</p>
+      <div class="virtues">
+        <div class="vcard"><div class="vn">PHILOSOPHIC</div><div class="vt">Cautious</div><div class="vp">Nothing is certain.</div></div>
+        <div class="vcard"><div class="vn">PHILOSOPHIC</div><div class="vt">Humble</div><div class="vp">Reality is infinitely complex.</div></div>
+        <div class="vcard"><div class="vn">PHILOSOPHIC</div><div class="vt">Nondeterministic</div><div class="vp">What happens needn't have.</div></div>
+        <div class="vcard"><div class="vn">THINKING</div><div class="vt">Actively open-minded</div><div class="vp">Beliefs are hypotheses, not treasures.</div></div>
+        <div class="vcard"><div class="vn">THINKING</div><div class="vt">Curious &amp; numerate</div><div class="vp">Enjoy puzzles; comfortable with numbers.</div></div>
+        <div class="vcard"><div class="vn">THINKING</div><div class="vt">Reflective</div><div class="vp">Introspective and self-critical.</div></div>
+        <div class="vcard"><div class="vn">METHOD</div><div class="vt">Pragmatic &amp; analytical</div><div class="vp">No pet agenda; step back from the tip of the nose.</div></div>
+        <div class="vcard"><div class="vn">METHOD</div><div class="vt">Dragonfly-eyed</div><div class="vp">Synthesize many diverse views.</div></div>
+        <div class="vcard"><div class="vn">METHOD</div><div class="vt">Probabilistic updaters</div><div class="vp">Many grades of maybe; change with the facts.</div></div>
+        <div class="vcard"><div class="vn">WORK ETHIC</div><div class="vt">Growth mindset</div><div class="vp">Believe they can get better.</div></div>
+        <div class="vcard"><div class="vn">WORK ETHIC</div><div class="vt">Grit</div><div class="vp">Keep at it however long it takes.</div></div>
+        <div class="vcard" style="border-top:3px solid var(--accent)"><div class="vn" style="color:var(--accent)">★ THE ENGINE</div><div class="vt">Perpetual beta</div><div class="vp">Never finished improving.</div></div>
+      </div>
+    </div>
+    <figcaption>Not every super has every trait — many paths, strengths offsetting gaps.</figcaption>
+  </figure>
+
+  <div class="principle reveal">
+    <span class="tag">The single strongest predictor</span>
+    <p class="statement">"Perpetual beta" — commitment to updating and self-improvement — predicts rising into the superforecaster ranks <em>~3× more powerfully than intelligence.</em> Superforecasting is about 75% perspiration, 25% inspiration.</p>
+  </div>
+
+  <div class="frame reveal">
+    <p class="lab">The missing element → Chapter 9</p>
+    <p>This whole portrait describes a person thinking alone — but we're a social species; we forecast and decide <em>together</em>. Groups can sharpen judgment or corrode it into groupthink. So the next question: what happens when you put superforecasters on teams?</p>
+  </div>
+</article>
+</content>
+
+<!-- ===================== CHAPTER 9 ===================== -->
+<article class="screen" id="s9">
+  <p class="chapter-meta reveal">Chapter 9 · Superteams</p>
+  <h2 class="reveal">Superteams</h2>
+
+  <div class="frame reveal">
+    <p class="lab">The question this chapter answers</p>
+    <p>People rarely forecast in isolation — we decide together. But groups can sharpen judgment or rot it into groupthink. So: do teams help or hurt superforecasters? The answer is dramatic — well-run teams of superforecasters beat not just individuals but even prediction markets — and the chapter explains exactly what kind of team culture does it.</p>
+  </div>
+
+  <p class="reveal">In 1961 the Kennedy administration launched the Bay of Pigs invasion — a plan so harebrained the <em>New York Times</em> had already exposed it, and whose escape route turned out to lie 80 miles of swamp from the landing site. Fourteen hundred exiles were crushed by twenty thousand troops in three days, and Cuba fell into the Soviet embrace, setting up the missile crisis. Yet eighteen months later the <em>same</em> team navigated that crisis brilliantly. The difference wasn't the people; it was the group's <em>process</em>.</p>
+
+  <div class="callout reveal">
+    <p class="label">Groupthink — and Kennedy's fix</p>
+    <p>Irving Janis's <em>groupthink</em>: a cohesive group develops shared illusions, leaves uncomfortable facts unquestioned, and treats its own agreement as proof it's right. After the Bay of Pigs, Kennedy rebuilt the process — everyone licensed to question anything, Bobby Kennedy and Sorensen made "intellectual watchdogs," hierarchy suspended, fresh outsiders invited, and the president deliberately leaving the room and hiding his own view so it wouldn't anchor the discussion. By day one they'd weighed ten options. The result was a negotiated peace instead of a war.</p>
+  </div>
+
+  <p class="reveal">Groups are double-edged — the "wisdom of crowds" and the "madness of crowds" both exist. The danger is that aggregation only works when judgments stay <em>independent</em> (so errors cancel); a loudmouth, a bully, or imposing credentials can collapse that independence, and then errors compound (tulip mania, the 2005 housing bubble). So GJP did the obvious thing: ran the experiment, randomly assigning forecasters to work alone or in online teams, with a primer warning against <em>both</em> groupthink (be cooperative, not deferential; pointed questions are vitamins) and rancor (disagree without being disagreeable). The key tool was <strong>precision questioning</strong> — dissecting vague claims with "What do you mean by that? What's the evidence? Over what time frame?" (Run on the Bay of Pigs — "80 miles of swamp?" — it would never have ended "sounds good.")</p>
+
+  <h3 class="reveal">From teams to superteams</h3>
+  <p class="reveal">Year-one result: teams were <strong>23% more accurate</strong> than individuals. So year two grouped the superforecasters together — risking "CEO disease," where acclaim breeds the hubris that erodes the very habits behind success. Early on, newcomers like Elaine Rich (a pharmacist among people flaunting "huge credentials") stayed silent, and over-politeness produced what Marty Rosenthal called "dancing around" — people too afraid to voice doubts. The cure was making criticism explicitly welcome ("I want push-back if you see something I don't") and thanking critics. With no assigned leaders, supers "led from behind" by example, built belonging, and — as commitment grew — did <em>more</em> work, not less. Being on a team was "tons more work," Elaine said, but "a rush."</p>
+
+  <div class="stats reveal">
+    <div class="stat"><div class="num" data-count="23" data-suffix="%">0</div><div class="lab">teams beat individuals (yr 1)</div></div>
+    <div class="stat"><div class="num" data-count="50" data-suffix="%">0</div><div class="lab">accuracy gain from joining a superteam</div></div>
+  </div>
+
+  <h3 class="reveal">Beating the market</h3>
+  <p class="reveal">Then the real test: prediction markets. Most economists assume markets — which aggregate dispersed information through trading prices and are notoriously hard to beat — would "mop the floor" with any team. GJP pitted the wisdom of the crowd, ordinary teams, prediction markets, and superteams against each other.</p>
+
+  <figure class="reveal">
+    <div class="viz">
+      <p class="vlab">Accuracy, worst to best — the superteams won</p>
+      <svg viewBox="0 0 620 210" role="img" aria-label="Bar ranking: crowd, teams +10%, prediction markets +20%, superteams +15-30%">
+        <line class="gridln" x1="200" y1="20" x2="200" y2="190"/>
+        <g class="svg-node"><rect x="200" y="28" width="120" height="30" rx="4" fill="var(--line)"/><text class="ns" x="205" y="48" text-anchor="start" fill="var(--ink)">Wisdom of the crowd</text></g>
+        <g class="svg-node d2"><rect x="200" y="72" width="180" height="30" rx="4" fill="var(--info-soft)" stroke="var(--info)"/><text class="ns" x="205" y="92" text-anchor="start" fill="var(--ink)">Ordinary teams · +10%</text></g>
+        <g class="svg-node d3"><rect x="200" y="116" width="260" height="30" rx="4" fill="var(--warn-soft)" stroke="var(--warn)"/><text class="ns" x="205" y="136" text-anchor="start" fill="var(--ink)">Prediction markets · +20% over teams</text></g>
+        <g class="svg-node d4"><rect x="200" y="160" width="360" height="34" rx="4" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/><text class="ns" x="205" y="181" text-anchor="start" fill="var(--accent-ink)" style="font-weight:800">Superteams · +15–30% over markets</text></g>
+        <text class="axt" x="200" y="14" text-anchor="middle">more accurate →</text>
+      </svg>
+    </div>
+    <figcaption>Teams beat the crowd by ~10%, markets beat teams by ~20%, and superteams beat the markets by 15–30% (with a fair caveat: the play-money markets were thin).</figcaption>
+  </figure>
+
+  <p class="reveal">Why did superteams win? By threading between groupthink and flame wars to build a <em>psychologically safe</em> culture — like surgeon Amy Edmondson's best surgical teams, where a nurse freely tells the surgeon he left a sponge behind the pancreas. They challenged each other respectfully, admitted ignorance, asked for help — and tellingly said "our" more than "my."</p>
+
+  <div class="principle reveal">
+    <span class="tag">A team is its own animal</span>
+    <p class="statement">A team's active open-mindedness predicts its accuracy — but it's an <em>emergent</em> property of how members communicate, not the sum of their individual open-mindedness. Opinionated people who engage in pursuit of truth beat open-minded people who don't care about each other.</p>
+  </div>
+
+  <p class="reveal">A culture of <em>sharing</em> sealed it. Adam Grant's "givers" (who contribute more than they take) might look like chumps, but their example lifts everyone — and they come out on top: Doug Lorch shared programming tools, Tim Minto shared an auto-updating analysis, and each man topped his year <em>and</em> his team won. Still, it's no copy-paste recipe — replicating it in a real organization is hard, and there were oddball exceptions (one top superforecaster refused to post comments at all, to avoid groupthink).</p>
+
+  <div class="callout good reveal">
+    <p class="label">Diversity, and why extremizing works</p>
+    <p>Scott Page's "diversity trumps ability": it's the <em>difference</em> in perspectives that makes aggregation powerful. This is also why the extremizing algorithm works. Obama's advisers averaged ~70% on "is it bin Laden?" — but if each diverse adviser holds scraps the others lack, all pointing the same way, then sharing everything would push them all higher, lifting the crowd estimate to ~80–85%. Extremizing simulates that — so it barely helped info-sharing superteams but hugely boosted regular teams. (None of this replaces a leader's smart inner circle — but such cheap forecasts belong on decision-makers' desks.)</p>
+  </div>
+
+  <div class="frame reveal">
+    <p class="lab">A tension to resolve → Chapter 10</p>
+    <p>Everything so far — doubt, "maybe," endless second-guessing, flat egalitarian teams — sounds like the <em>opposite</em> of decisive leadership. Real organizations need leaders who project confidence and act. Chapter 10 confronts that apparent contradiction head-on.</p>
+  </div>
+</article>
+</content>
+
+<!-- ===================== CHAPTER 10 ===================== -->
+<article class="screen" id="s10">
+  <p class="chapter-meta reveal">Chapter 10 · The Leader's Dilemma</p>
+  <h2 class="reveal">The Leader's Dilemma</h2>
+
+  <div class="frame reveal">
+    <p class="lab">The contradiction this chapter resolves</p>
+    <p>Everything that makes a great forecaster — doubt, "maybe," endless self-questioning, humility, flat leaderless teams — seems to be the enemy of what makes a great <em>leader</em>: confidence, decisiveness, vision, command. This chapter shows the conflict is only apparent, using a 150-year-old military philosophy that turns the same habits into better leadership.</p>
+  </div>
+
+  <p class="reveal">List the qualities of an effective leader and you'll get confidence, decisiveness, and vision. But how can a leader be confident if she sees nothing as certain, decisive if her thinking is slow and self-critical, determined if she'll change her mind on new evidence? And no one ever called Churchill or Steve Jobs "humble." The resolution comes from the Prussian general <strong>Helmuth von Moltke</strong>, whose ideas ran through the WWII German army into modern US doctrine — and into businesses from 3M to Walmart.</p>
+
+  <p class="reveal">Moltke's axiom: "In war, everything is uncertain" — hence "no plan survives contact with the enemy," and improvisation is essential. His officers were trained in critical thinking; in German war academies disagreement was expected and even a general's plan could be challenged. (At Zorndorf in 1758, the cavalry general Seydlitz refused Frederick the Great's attack order three times — "after the battle my head is at his disposal, but meanwhile I will make use of it" — then attacked when the moment was right, and won.) Yet this was balanced by a hard demand for action: an imperfect decision made in time beats a perfect one made too late.</p>
+
+  <div class="principle reveal">
+    <span class="tag">The move that dissolves the dilemma</span>
+    <p class="statement">Draw a sharp line between <em>deliberation</em> and <em>implementation</em>. Before deciding: doubt, complexity, open debate. After deciding: drop the doubt and act with resolute confidence — while staying alert to the moment a new decision is required.</p>
+  </div>
+
+  <p class="reveal">The connective tissue is <strong>Auftragstaktik</strong> — "mission command." Decision-making is pushed down to the people who first meet the surprises, and commanders give the <em>goal</em> (the what and the why) but never the <em>how</em>.</p>
+
+  <figure class="reveal">
+    <div class="viz">
+      <p class="vlab">Two ways to give an order — only one survives contact with reality</p>
+      <svg viewBox="0 0 660 230" role="img" aria-label="Top-down command vs mission command">
+        <g class="svg-node">
+          <rect class="nrect" x="20" y="20" rx="8" width="290" height="190" style="stroke-dasharray:5 4"/>
+          <text class="nt" x="165" y="46" text-anchor="middle">Top-down command</text>
+          <text class="ns" x="165" y="74" text-anchor="middle">"Approach from the SW, seize</text>
+          <text class="ns" x="165" y="92" text-anchor="middle">the bridge, take the town hall."</text>
+          <text class="ns" x="165" y="124" text-anchor="middle">Knows the HOW, not the why.</text>
+          <text class="ns" x="165" y="152" text-anchor="middle" fill="var(--accent)">Reality differs →</text>
+          <text class="ns" x="165" y="170" text-anchor="middle" fill="var(--accent)">freezes, must ask HQ.</text>
+        </g>
+        <g class="svg-node d2">
+          <rect class="nrect acc" x="350" y="20" rx="8" width="290" height="190"/>
+          <text class="nt" x="495" y="46" text-anchor="middle">Mission command</text>
+          <text class="ns" x="495" y="74" text-anchor="middle">"Take the town — to sever the</text>
+          <text class="ns" x="495" y="92" text-anchor="middle">road. How is up to you."</text>
+          <text class="ns" x="495" y="124" text-anchor="middle">Knows the GOAL and the why.</text>
+          <text class="ns" x="495" y="152" text-anchor="middle" fill="var(--good)">Reality differs →</text>
+          <text class="ns" x="495" y="170" text-anchor="middle" fill="var(--good)">adapts and acts now.</text>
+        </g>
+      </svg>
+    </div>
+    <figcaption>Give people the intent, not the script, and they improvise toward it when the map turns out to be wrong — which it always does.</figcaption>
+  </figure>
+
+  <p class="reveal">The goose-stepping image of the Wehrmacht is misleading — the Nazis <em>inherited</em> that army. At the assault on Fort Eben Emael (1940), the commander's glider landed 100 km off course; a sergeant simply took over and improvised the victory. Good judgment, the manuals insisted, must precede boldness. (The army's worst blunders came when Hitler violated Moltke and seized direct control — at Normandy the tank reserves sat frozen because only he could release them, and he was asleep.) America's army of the era, by contrast, punished initiative — young Eisenhower was threatened with court-martial over an article on tanks — though Patton grasped the spirit: "Tell them what to do, and they will surprise you with their ingenuity."</p>
+
+  <p class="reveal">Mission command became US doctrine in 1982 and now lives in business too — 3M ("what to accomplish, not how"), Amazon's "disagree and commit," Walmart's mission-command leadership academy. As one ex-Marine consultant observed, companies are often <em>more</em> command-and-control than the military. David Petraeus built flexibility deliberately: banning scripted training that never surprises anyone, and sending officers to universities to collide with "seriously bright people who have very different basic assumptions." Doer versus thinker, he says, is a false dichotomy — "the bold move is the right move except when it's the wrong move."</p>
+
+  <h3 class="reveal">A peculiar type of humility</h3>
+  <p class="reveal">But what about humility? Moltke, Keynes, Soros, Eisenhower — none lacked ego. The resolution is a distinction the poker champion Annie Duke draws: humility "in the face of the <em>game</em>" (it's fiendishly complex, you'll never master it, so keep learning) is utterly different from humility "in the face of your <em>opponents</em>" (she's confident she can beat most of them).</p>
+
+  <div class="callout good reveal">
+    <p class="label">Intellectual humility ≠ self-doubt</p>
+    <p>The humility good judgment requires isn't feeling untalented or unworthy — it's <em>intellectual</em> humility: recognizing that reality is profoundly complex and that human judgment is therefore riddled with error, for geniuses and fools alike. You can think highly of yourself <em>and</em> be intellectually humble — a fruitful pairing, since the humility compels careful reflection while the confidence drives determined action. Lincoln caught it exactly: "With firmness in the right, <em>as God gives us to see the right.</em>"</p>
+  </div>
+
+  <div class="callout warn reveal">
+    <p class="label">Postscript: why use the Wehrmacht?</p>
+    <p>Because admiring the competence of something you despise is the hardest perspective-taking there is — and forecasters who can't do it commit the gravest error in any conflict: underestimating the enemy. There's no law linking morality to competence (Milton's Satan was evil <em>and</em> resourceful). Even superforecasters slip: Doug Lorch let his loathing of Assad bend a forecast about Aleppo. Holding two opposed ideas at once — a vile regime that was also a formidable organization — is exactly the discipline a superforecaster must master.</p>
+  </div>
+
+  <div class="frame reveal">
+    <p class="lab">Where this leaves us → Chapter 11</p>
+    <p>The case for superforecasting now spans the individual, the team, and the leader. Chapter 11 turns the skepticism back on the book itself, answering the two strongest objections — that superforecasters only shine on small, short-fuse "pseudo-questions," and that they'll be blindsided by the rare, history-shaking "black swans."</p>
+  </div>
+</article>
+</content>
+
+<!-- ===================== CHAPTER 11 ===================== -->
+<article class="screen" id="s11">
+  <p class="chapter-meta reveal">Chapter 11 · Are They Really So Super?</p>
+  <h2 class="reveal">Are They Really So Super?</h2>
+
+  <div class="frame reveal">
+    <p class="lab">What this chapter does</p>
+    <p>Tetlock turns the skepticism on his own project, answering the two strongest objections — from Daniel Kahneman (no one escapes cognitive illusions for long) and Nassim Taleb (only unforecastable "black swans" really matter). The honest conclusion: both critics are largely right about the limits, yet forecasting the things humans can forecast is still worth doing.</p>
+  </div>
+
+  <p class="reveal">Kahneman's challenge cuts to the bone: even the best can't sustain effortful System-2 vigilance forever, because the feeling of knowing is seductive. Exhibit A: General Michael Flynn, then head of the Defense Intelligence Agency, declared global "societal conflict" at a "pretty unprecedented" level — when wars and battle-deaths have in fact been <em>falling</em> for decades, as a quick search would show. His desk piled with bad news <em>felt</em> true, so That Was All There Was: <strong>WYSIATI</strong>, the mother of all illusions.</p>
+
+  <div class="callout reveal">
+    <p class="label">You can't switch the illusion off</p>
+    <p>The two horizontal lines are exactly the same length — measure them. Now look again and try to <em>see</em> them as equal. You can't. Knowing it's an illusion doesn't dissolve it.</p>
+    <svg viewBox="0 0 360 120" role="img" aria-label="Müller-Lyer illusion: two equal lines that look unequal" style="max-width:340px;display:block;margin:.6rem auto 0">
+      <line x1="80" y1="40" x2="280" y2="40" stroke="var(--ink)" stroke-width="2.5"/>
+      <line x1="80" y1="40" x2="100" y2="26" stroke="var(--ink)" stroke-width="2.5"/><line x1="80" y1="40" x2="100" y2="54" stroke="var(--ink)" stroke-width="2.5"/>
+      <line x1="280" y1="40" x2="260" y2="26" stroke="var(--ink)" stroke-width="2.5"/><line x1="280" y1="40" x2="260" y2="54" stroke="var(--ink)" stroke-width="2.5"/>
+      <line x1="80" y1="90" x2="280" y2="90" stroke="var(--accent)" stroke-width="2.5"/>
+      <line x1="80" y1="90" x2="60" y2="76" stroke="var(--accent)" stroke-width="2.5"/><line x1="80" y1="90" x2="60" y2="104" stroke="var(--accent)" stroke-width="2.5"/>
+      <line x1="280" y1="90" x2="300" y2="76" stroke="var(--accent)" stroke-width="2.5"/><line x1="280" y1="90" x2="300" y2="104" stroke="var(--accent)" stroke-width="2.5"/>
+    </svg>
+    <p style="margin-top:.5rem">So superforecasters are always one slip from a blown call — Kahneman is right. Tetlock's hope is just that training can partly <em>inoculate</em> people, even if it can't cure them.</p>
+  </div>
+
+  <p class="reveal">There's evidence for that hope. Kahneman documented <em>scope insensitivity</em>: people pay about the same to clean a few lakes or 250,000, to save 2,000 birds or 200,000 — they're really answering "how bad does this make me feel?" In forecasting, the equivalent of "scope" is the <strong>time frame</strong>. Asked how likely Assad's regime was to fall, regular forecasters were blind to it — but superforecasters tracked it:</p>
+
+  <figure class="reveal">
+    <div class="viz">
+      <p class="vlab">"Will the Assad regime fall?" — over 3 months vs. over 6 months</p>
+      <svg viewBox="0 0 560 180" role="img" aria-label="Regular forecasters scope-insensitive (40 vs 41), superforecasters sensitive (15 vs 24)">
+        <line class="gridln" x1="60" y1="20" x2="60" y2="150"/><line class="gridln" x1="60" y1="150" x2="540" y2="150"/>
+        <g class="svg-node">
+          <rect x="110" y="80" width="50" height="70" fill="var(--info-soft)" stroke="var(--info)"/><text class="ns" x="135" y="74" text-anchor="middle">40%</text>
+          <rect x="175" y="78" width="50" height="72" fill="var(--info-soft)" stroke="var(--info)"/><text class="ns" x="200" y="72" text-anchor="middle">41%</text>
+          <text class="ns" x="167" y="168" text-anchor="middle">Regular: 3mo vs 6mo (flat)</text>
+        </g>
+        <g class="svg-node d2">
+          <rect x="350" y="124" width="50" height="26" fill="var(--accent-soft)" stroke="var(--accent)"/><text class="ns" x="375" y="118" text-anchor="middle">15%</text>
+          <rect x="415" y="108" width="50" height="42" fill="var(--accent-soft)" stroke="var(--accent)"/><text class="ns" x="440" y="102" text-anchor="middle">24%</text>
+          <text class="ns" x="407" y="168" text-anchor="middle">Super: 3mo vs 6mo (rises)</text>
+        </g>
+      </svg>
+    </div>
+    <figcaption>Longer window, higher probability — superforecasters mentally vary a question's parameters, shaking off a bias that snared everyone else. Practised System-2 moves like this can become habitual, folded into System 1 like a golfer's swing.</figcaption>
+  </figure>
+
+  <h3 class="reveal">Enter the black swan</h3>
+  <p class="reveal">Nassim Taleb's objection is deeper: a <strong>black swan</strong> is an event so far outside experience we can't imagine it until it strikes, and — he argues — black swans <em>alone</em> make history, so a forecasting tournament is a fool's errand. Tetlock sees another false dichotomy ("my formula works" vs "forecasting is bunk") and puts the metaphor under the microscope.</p>
+
+  <p class="reveal">By the <em>strict</em> definition (truly inconceivable), most "black swans" are really <em>gray</em>: 9/11 had been imagined for years (a 1994 Eiffel-Tower plot, a 1998 FAA scenario of a plane hitting the World Trade Center), and WWI followed a decade of war-dread. By Taleb's <em>looser</em> definition — a "highly improbable consequential event" — black swans are real, but so rare that the first tournament tells us <em>nothing</em> about whether superforecasters can call them; Tetlock concedes this openly.</p>
+
+  <div class="callout good reveal">
+    <p class="label">Why the tournament still matters</p>
+    <p>History doesn't only jump — it also <em>crawls</em> (1–2% annual growth compounded centuries of squalor into modern wealth). And a black swan is its triggering event <em>plus its consequences</em>, which unfold over time: "the storming of the Bastille" means the day <em>and</em> the Revolution it set off. We can't forecast 9/11 itself — but we <em>can</em> forecast its consequence-questions ("Will the US demand bin Laden? Will the Taliban comply? Will he flee?"). Since the consequences are what make a swan a swan, we can partly forecast black swans after all.</p>
+  </div>
+
+  <h3 class="reveal">Living in a fat-tailed world</h3>
+  <p class="reveal">All three agree no one forecasts ten years out beyond the obvious (Rumsfeld was handed a memo noting every decade since 1900 looked nothing like the last — five months before 9/11). Beyond the horizon, you don't forecast; you <em>plan for surprise</em> — resilience, even Taleb's "antifragility" (Eisenhower: "plans are useless, but planning is indispensable"). Yet preparing is costly, so you must set priorities — which drags you straight back into forecasting (Tokyo's quake codes make sense; the same spend in a low-risk poor region doesn't). The fix is to make those probability judgments <em>explicit</em> — and, when they're just guesses, to say so.</p>
+
+  <p class="reveal">Taleb's hardest point is about the shape of reality. Many things follow a bell curve — human height runs from about three to nine feet and no further. But wealth doesn't: it's <em>fat-tailed</em>, with a handful of billionaires a bell curve says should be a one-in-trillions impossibility. Taleb argues that <em>history's outcomes</em> are distributed like wealth, not height — so the world is far more volatile than we feel.</p>
+
+  <figure class="reveal">
+    <div class="viz">
+      <p class="vlab">Two shapes of reality — and why the difference is dangerous</p>
+      <svg viewBox="0 0 620 210" role="img" aria-label="A bell curve vs a fat-tailed distribution">
+        <line class="gridln" x1="40" y1="170" x2="300" y2="170"/>
+        <path class="curveU" d="M40 170 C120 170, 130 50, 170 50 C210 50, 220 170, 300 170" fill="none"/>
+        <text class="ns" x="170" y="190" text-anchor="middle" fill="var(--info)">Bell curve (height)</text>
+        <text class="ns" x="170" y="40" text-anchor="middle">extremes ≈ impossible</text>
+        <line class="gridln" x1="330" y1="170" x2="600" y2="170"/>
+        <path class="curveO" d="M330 80 C360 130, 390 162, 460 168 C520 172, 560 170, 600 169" fill="none"/>
+        <text class="ns" x="465" y="190" text-anchor="middle" fill="var(--accent)">Fat tail (wealth, war deaths)</text>
+        <text class="ns" x="540" y="150" text-anchor="middle">rare giant events</text>
+        <text class="ns" x="540" y="164" text-anchor="middle">live out here</text>
+      </svg>
+    </div>
+    <figcaption>A 1914 official assuming bell-curve war deaths (worst case ~1 million) would dismiss a 10-then-60-million forecast as crackpot. Under fat tails it's thousands of times likelier — and might have been worth straining to prevent.</figcaption>
+  </figure>
+
+  <p class="reveal">Our world, in this view, is one quasi-random draw from a vast population of once-possible worlds — Kahneman notes that with a 50% chance of a female egg each time, there was an 87.5% chance at least one of Hitler, Stalin, or Mao would have been born a girl, with unknowable ripple effects. Contemplating that infinity of paths is humbling, "like contemplating the one hundred billion known stars in our galaxy."</p>
+
+  <div class="principle reveal">
+    <span class="tag">Tetlock's bottom line against both critics</span>
+    <p class="statement">Humility about the limits is right — but it shouldn't obscure that people <em>can</em>, with effort, forecast some things that genuinely matter. Human foresight is puny on the cosmic scale, and nothing to sniff at on the human one.</p>
+  </div>
+
+  <div class="frame reveal">
+    <p class="lab">Where this leaves us → Chapter 12</p>
+    <p>Having defended the project against its toughest critics, the final chapter looks forward: what would it take to spread this rigor — to make "keeping score" normal in journalism, government, and our own arguments — and Tetlock issues a pointed challenge to the pundits who never let themselves be tested.</p>
+  </div>
+</article>
+</content>
+
+<!-- ===================== CHAPTER 12 ===================== -->
+<article class="screen" id="s12">
+  <p class="chapter-meta reveal">Chapter 12 · What's Next?</p>
+  <h2 class="reveal">What's Next?</h2>
+
+  <div class="frame reveal">
+    <p class="lab">How the book closes</p>
+    <p>Tetlock asks whether the rigor of superforecasting can spread — into journalism, government, and our own arguments — or whether the status quo will swallow it. He names the force resisting change, finds real grounds for hope, and ends with a method for turning unscorable "big questions" into scorable small ones and for depolarizing the debates that divide us.</p>
+  </div>
+
+  <p class="reveal">After Scotland voted to stay in the UK in 2014 (superforecasters nailed it, beating even real-money betting markets), most pundits did what pundits do — explained the result as if it had been obvious. One didn't. The blogger Daniel Drezner confessed he'd been genuinely unsure and surprised, called it "a teachable moment for punditry," and resolved to start making clear predictions with confidence intervals: "I want to keep score." That is exactly the reaction Tetlock hopes this book will provoke — the seed of an <em>"evidence-based forecasting"</em> revolution, modeled on evidence-based medicine, in which we demand a forecaster's track record the way we demand a drug be tested before we swallow it.</p>
+
+  <div class="callout warn reveal">
+    <p class="label">The force resisting change: "kto-kogo"</p>
+    <p>Lenin reduced politics to "<em>kto, kogo?</em>" — who does what to whom. In that world, forecasting exists to advance your tribe, not to see the future. Nate Silver was a "prophet" to Democrats until his 2014 forecast favored Republicans, whereupon he became a "stumblebum." A Brazilian analyst was fired for an accurate-but-inconvenient market call. By this logic, forecasting already serves its purpose and will never reform. But Lenin was too dogmatic — people value truth too, and that crack is where change gets in.</p>
+  </div>
+
+  <p class="reveal">There's precedent. A century ago Ernest Codman proposed that hospitals publish their patient outcomes — an idea so threatening to physicians' reputations that it got him expelled from Massachusetts General. Yet his "End Result System" won, and is now simply how medicine works. Evidence-based thinking has since spread to public policy, philanthropy (the Gates Foundation), and sports (Moneyball) — all riding the rise of cheap measurement. Evidence-based forecasting would just be the next wave. The strongest sign of hope is that the <em>least</em>-likely institution of all — the intelligence community, trapped in a blame-game that punishes anyone who puts a number on a forecast — funded the IARPA tournament anyway.</p>
+
+  <h3 class="reveal">The question that counts</h3>
+  <p class="reveal">But a real objection remains: "not everything that counts can be counted." Tetlock grants it. Numbers are only tools — a crude "survival rate" lets a hospital boast 100% by turning away the sickest — and his own Brier scoring is a work in progress. The deeper bind is this: the <em>big</em> question ("How does this all turn out?") is what matters but can't be scored; the <em>small</em> question ("Will North Korea test a rocket by September?") can be scored but seems trivial. His way out reframes the whole dilemma:</p>
+
+  <figure class="reveal">
+    <div class="viz">
+      <p class="vlab">Bayesian question clustering — painting a big answer out of small scorable dots</p>
+      <svg viewBox="0 0 640 230" role="img" aria-label="Many small scorable questions cluster to answer one big unscorable question">
+        <defs><marker id="ah12" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0 L7 3 L0 6 z" fill="var(--accent)"/></marker></defs>
+        <g class="svg-node">
+          <rect class="nrect" x="20" y="20" rx="6" width="220" height="30"/><text class="ns" x="130" y="40" text-anchor="middle">Will N. Korea test a rocket?</text>
+          <rect class="nrect" x="20" y="60" rx="6" width="220" height="30"/><text class="ns" x="130" y="80" text-anchor="middle">…conduct another nuclear test?</text>
+          <rect class="nrect" x="20" y="100" rx="6" width="220" height="30"/><text class="ns" x="130" y="120" text-anchor="middle">…fire artillery at the South?</text>
+          <rect class="nrect" x="20" y="140" rx="6" width="220" height="30"/><text class="ns" x="130" y="160" text-anchor="middle">…rebuff diplomatic talks?</text>
+          <rect class="nrect" x="20" y="180" rx="6" width="220" height="30"/><text class="ns" x="130" y="200" text-anchor="middle">…sever the hotline?</text>
+        </g>
+        <path class="arr draw" pathLength="1" d="M240 35 H330 M240 75 H330 M240 115 H330 M240 155 H330 M240 195 H330" marker-end="url(#ah12)"/>
+        <g class="svg-node d3"><rect class="nrect acc" x="360" y="85" rx="9" width="250" height="60"/><text class="nt" x="485" y="112" text-anchor="middle">"How does this all</text><text class="nt" x="485" y="132" text-anchor="middle">turn out?"</text></g>
+      </svg>
+    </div>
+    <figcaption>Like pointillism — each scorable dot adds little, but enough of them paint the unscorable big picture. The more "yes" answers accumulate, the likelier "this ends badly."</figcaption>
+  </figure>
+
+  <p class="reveal">Good judgment, though, is more than foresight: it includes moral judgment and the art of asking <em>good questions</em> — ones that pass the "smack-the-forehead test" ("if only I'd thought of that!"). And here Tetlock makes a surprising concession: a superforecaster is probably <em>not</em> a superquestioner. Great questioning looks hedgehog-like — a confident Big-Idea grasp of an event's drivers — the opposite of foxy forecasting. Tom Friedman, it turns out, is a superb <em>questioner</em> (his 2002 question about whether Iraq was "an Arab Yugoslavia" anticipated the sectarian catastrophe); his vaguer "forecasts" are really questions in disguise.</p>
+
+  <div class="principle reveal">
+    <span class="tag">The book's final false dichotomy</span>
+    <p class="statement">"Tom vs. Bill" — the celebrity pundit against the unknown superforecaster — is a false choice. We need a <em>Tom-Bill symbiosis</em>: questioners point forecasters at what matters; forecasters' calibrated answers overhaul the questioners' mental models.</p>
+  </div>
+
+  <h3 class="reveal">The Holy Grail: depolarizing debate</h3>
+  <p class="reveal">Tetlock's largest hope is to aim forecasting tournaments at our most polarized debates. Look at how badly we do now: asked in 2014 about their 2010 letter warning that the Fed's policy "risks currency debasement and inflation" — neither of which arrived — the signatories insisted they'd been right ("note the word 'risk'… note the absence of a date"). The Keynesians-versus-Austerians fight played out the same way: predictions were made, outcomes arrived, and almost no one updated — when one Fed president actually changed his mind on the evidence, it made headlines. The Krugman–Ferguson feud was a food fight in which no one learned anything but how to defend their starting position.</p>
+
+  <div class="callout good reveal">
+    <p class="label">A way out: adversarial collaboration</p>
+    <p>When Kahneman and Klein disagreed, they sat down — under scientific ground rules — and hammered out what would settle it. Do the same for policy: rivals, with a neutral moderator, agree <em>in advance</em> on precise, scorable forecasts that would actually test their disagreement (How much inflation? By what benchmark? Over what period?). It takes many questions and may end in a split decision with no banner headline — but that's a feature: reality is usually more mixed than either side claims. It only requires good faith, which the quieter, reasonable voices can supply even when the bullhorns dominate.</p>
+  </div>
+
+  <div class="frame reveal">
+    <p class="lab">The last word</p>
+    <p>That's the whole program, and the whole book, in a sentence: foresight is real and learnable, the habits that produce it can be taught and measured, and the way to get collectively wiser isn't louder argument — it's keeping score. "All we have to do is get serious about it."</p>
+  </div>
+</article>
+</content>
+
+<!-- ===================== EPILOGUE ===================== -->
+<article class="screen" id="s13">
+  <p class="chapter-meta reveal">Epilogue</p>
+  <h2 class="reveal">Epilogue</h2>
+
+  <div class="frame reveal">
+    <p class="lab">A closing portrait</p>
+    <p>The book ends where it began — with Bill Flack, the unheralded retiree from Nebraska — now seen clearly as the embodiment of everything the book has argued.</p>
+  </div>
+
+  <p class="reveal">Shown the first chapter, Bill gently corrected it: he isn't quite a "native Cornhusker" — he was born in Missouri and moved at seven. A quibble? Tetlock calls it precision, one reason Bill is a superforecaster. And Bill insists he doesn't belong at Davos: "I'd have to go to Google just to find out who the prime minister of Fanatistan is." Those seats, he says, belong to people who can lecture on Fanatistani politics without notes — "the Tom Friedmans of the world possess that kind of in-depth knowledge, and that makes them valuable."</p>
+
+  <p class="reveal">That is intellectual humility — Bill knows exactly what he doesn't know, and respects those who do. Yet he has the outstanding Brier score; the Tom Friedmans don't. So rather than dismiss pundits, he <em>uses</em> them: the good ones, he says, "argue the case for their forecasts… like lawyers in an adversarial judicial system," and he weighs everyone's arguments into a forecast of his own. It's the dragonfly eye, and the Tom-Bill symbiosis, in one person's daily habit.</p>
+
+  <div class="callout good reveal">
+    <p class="label">Perpetual beta, to the end</p>
+    <p>Bill knows luck has helped him and that slumps are inevitable when history turns cloudy. How would he handle a bad run? "An overconfident forecast that goes bad can hit one hard in the Brier score… it'd probably make me more cautious and less prone to extreme forecasts. This would probably be a salutary thing — the Brier score gives me feedback on whether I'm under- or overconfident, and I modify my forecasting behavior in response to it." Try, fail, analyze, adjust, try again. That is why Bill Flack is a superforecaster.</p>
+  </div>
+
+  <div class="frame reveal">
+    <p class="lab">An invitation</p>
+    <p>The Good Judgment Project is open to volunteers — you can sharpen your own forecasting and help the science at <em>goodjudgment.com</em>. The practical starter kit follows: the Ten Commandments.</p>
+  </div>
+</article>
+</content>
+
+<!-- ===================== APPENDIX: TEN COMMANDMENTS ===================== -->
+<article class="screen" id="s14">
+  <p class="chapter-meta reveal">Appendix</p>
+  <h2 class="reveal">Ten Commandments for Aspiring Superforecasters</h2>
+
+  <div class="frame reveal">
+    <p class="lab">The practical distillation</p>
+    <p>These guidelines compress the whole book into a checklist — the same one-hour tutorial that measurably improved tournament accuracy. Every commandment is really an instruction to <em>balance</em> two opposing errors. (There are eleven; the last is a warning about the other ten.)</p>
+  </div>
+
+  <ol class="cmds reveal" style="list-style:none;counter-reset:c;padding:0;margin:0">
+    <li class="frame" style="background:var(--surface);border:1px solid var(--line);counter-increment:c;margin-block:.8em"><p class="lab" style="color:var(--accent)">1 · Triage</p><p>Spend effort where it pays — the "Goldilocks zone." Skip easy clocklike questions (rules of thumb suffice) and hopeless cloud-like ones (no one beats the chimp). "Who wins the 2028 election?" is unforecastable; don't try.</p></li>
+    <li class="frame" style="background:var(--surface);border:1px solid var(--line);counter-increment:c;margin-block:.8em"><p class="lab" style="color:var(--accent)">2 · Break big problems into tractable parts</p><p>Fermi-ize. Decompose into knowable and unknowable pieces, expose your assumptions, and dare to guess — better to find errors fast than hide them in vague words. (A lonely Londoner estimated ~26 compatible partners this way.)</p></li>
+    <li class="frame" style="background:var(--surface);border:1px solid var(--line);counter-increment:c;margin-block:.8em"><p class="lab" style="color:var(--accent)">3 · Balance the inside and outside views</p><p>Nothing is 100% unique. Start with the base rate — "how often do things of this sort happen?" — then adjust for the specifics. (Larry Summers doubles an employee's estimate <em>and</em> bumps the time unit.)</p></li>
+    <li class="frame" style="background:var(--surface);border:1px solid var(--line);counter-increment:c;margin-block:.8em"><p class="lab" style="color:var(--accent)">4 · Balance under- and overreacting to evidence</p><p>Update like flossing — small and regular (0.40 → 0.35), hunting subtle lead indicators — but be ready to jump on a genuinely diagnostic signal. Don't get suckered by misleading clues.</p></li>
+    <li class="frame" style="background:var(--surface);border:1px solid var(--line);counter-increment:c;margin-block:.8em"><p class="lab" style="color:var(--accent)">5 · Look for the clashing causal forces</p><p>Every argument has a counterargument worth acknowledging. List in advance the signs that would move you toward the other side — and synthesize the views (a dove and a hawk become a nuanced "dove-hawk").</p></li>
+    <li class="frame" style="background:var(--surface);border:1px solid var(--line);counter-increment:c;margin-block:.8em"><p class="lab" style="color:var(--accent)">6 · Distinguish as many degrees of doubt as the problem permits — no more</p><p>Give your uncertainty dial more than three settings. Granularity wins (Obama's "fifty-fifty" would be "3-to-1" if it were a basketball game). "Slam dunk" implies you'd offer infinite odds.</p></li>
+    <li class="frame" style="background:var(--surface);border:1px solid var(--line);counter-increment:c;margin-block:.8em"><p class="lab" style="color:var(--accent)">7 · Balance under- and overconfidence, prudence and decisiveness</p><p>Be neither a waffler nor a blowhard. Long-term accuracy needs <em>both</em> calibration and resolution — so work to reduce misses <em>and</em> false alarms, not just whichever you got burned by last.</p></li>
+    <li class="frame" style="background:var(--surface);border:1px solid var(--line);counter-increment:c;margin-block:.8em"><p class="lab" style="color:var(--accent)">8 · Look for the errors behind your mistakes — but beware hindsight bias</p><p>Own your failures and run unflinching post-mortems. You can learn too little or too much. And post-mortem your <em>successes</em> too — you may have just gotten lucky with offsetting errors.</p></li>
+    <li class="frame" style="background:var(--surface);border:1px solid var(--line);counter-increment:c;margin-block:.8em"><p class="lab" style="color:var(--accent)">9 · Bring out the best in others — and let them bring out the best in you</p><p>Master perspective-taking, precision questioning, and constructive confrontation. (Tommy Lasorda: managing is like holding a dove — too tight kills it, too loose loses it.)</p></li>
+    <li class="frame" style="background:var(--surface);border:1px solid var(--line);counter-increment:c;margin-block:.8em"><p class="lab" style="color:var(--accent)">10 · Master the error-balancing bicycle</p><p>You can't learn to ride from a physics text, and you can't become a superforecaster from a manual. It takes deliberate practice with unambiguous feedback — "rolling smoothly!" or "crash!"</p></li>
+    <li class="frame" style="background:var(--accent-soft);border:1px solid var(--accent);counter-increment:c;margin-block:.8em"><p class="lab" style="color:var(--accent-ink)">11 · Don't treat these commandments as commandments</p><p>Moltke: "two cases will never be exactly the same." They're guidelines for a world where nothing is certain or repeatable — which is why superforecasting demands constant mindfulness, especially when you're trying hardest to follow the rules.</p></li>
+  </ol>
+
+  <div class="frame reveal">
+    <p class="lab">The end</p>
+    <p>That's <em>Superforecasting</em>: foresight is real, limited, and learnable; the habits that produce it can be taught, measured, and improved; and the path to seeing the future a little more clearly is the unglamorous discipline of keeping score.</p>
+  </div>
+</article>
+</content>
+
+</main>
+
+<div class="navbar">
+  <button id="prev">← Back</button>
+  <span class="ind" id="ind">Home</span>
+  <button id="next">Next →</button>
+</div>
+
+<script>
+(function(){
+  var order=["s0", "s1", "s2", "s3", "s4", "s5", "s6", "s7", "s8", "s9", "s10", "s11", "s12", "s13", "s14"], labels={"s0": "Home", "s13": "Epilogue", "s14": "Appendix \u00b7 Ten Commandments", "s1": "Chapter 1 \u00b7 An Optimistic Skeptic", "s2": "Chapter 2 \u00b7 Illusions of Knowledge", "s3": "Chapter 3 \u00b7 Keeping Score", "s4": "Chapter 4 \u00b7 Superforecasters", "s5": "Chapter 5 \u00b7 Supersmart?", "s6": "Chapter 6 \u00b7 Superquants?", "s7": "Chapter 7 \u00b7 Supernewsjunkies?", "s8": "Chapter 8 \u00b7 Perpetual Beta", "s9": "Chapter 9 \u00b7 Superteams", "s10": "Chapter 10 \u00b7 The Leader's Dilemma", "s11": "Chapter 11 \u00b7 Are They Really So Super?", "s12": "Chapter 12 \u00b7 What's Next?"};
+  var stage=document.getElementById("stage");
+  var screens=order.map(function(id){return document.getElementById(id);});
+  var tabs=Array.prototype.slice.call(document.querySelectorAll(".tab"));
+  var cur=0;
+  function countUp(el){
+    var t=parseFloat(el.getAttribute("data-count")),pre=el.getAttribute("data-prefix")||"",suf=el.getAttribute("data-suffix")||"",dur=1100,start=null;
+    function fmt(n){return n>=1000?Math.round(n).toLocaleString():(t%1?n.toFixed(2):Math.round(n));}
+    function step(ts){if(!start)start=ts;var p=Math.min((ts-start)/dur,1),e=1-Math.pow(1-p,3);el.textContent=pre+fmt(t*e)+suf;if(p<1)requestAnimationFrame(step);}
+    requestAnimationFrame(step);
+  }
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");e.target.querySelectorAll(".num[data-count]").forEach(function(n){if(!n.dataset.done){n.dataset.done="1";countUp(n);}});io.unobserve(e.target);}});},{threshold:0.15});
+  screens.forEach(function(scr){scr.querySelectorAll(".reveal").forEach(function(el){io.observe(el);});});
+  function fireVisible(scr){requestAnimationFrame(function(){scr.querySelectorAll(".reveal").forEach(function(el){var r=el.getBoundingClientRect();if(r.top<window.innerHeight*0.95){el.classList.add("in");el.querySelectorAll(".num[data-count]").forEach(function(n){if(!n.dataset.done){n.dataset.done="1";countUp(n);}});}});});}
+  function show(idx){
+    idx=Math.max(0,Math.min(order.length-1,idx));cur=idx;
+    screens.forEach(function(s,i){s.classList.toggle("active",i===idx);});
+    tabs.forEach(function(t){t.classList.toggle("active",t.getAttribute("data-go")===order[idx]);});
+    document.getElementById("ind").textContent=labels[order[idx]]+"  ("+(idx)+"/"+(order.length-1)+")";
+    document.getElementById("prev").disabled=(idx===0);
+    document.getElementById("next").disabled=(idx===order.length-1);
+    stage.scrollTop=0;fireVisible(screens[idx]);updateProgress();
+  }
+  function goId(id){var i=order.indexOf(id);if(i>=0)show(i);}
+  document.querySelectorAll("[data-go]").forEach(function(b){b.addEventListener("click",function(e){e.preventDefault();goId(b.getAttribute("data-go"));});});
+  document.getElementById("prev").addEventListener("click",function(){show(cur-1);});
+  document.getElementById("next").addEventListener("click",function(){show(cur+1);});
+  document.addEventListener("keydown",function(e){if(e.target.tagName==="INPUT")return;if(e.key==="ArrowRight")show(cur+1);if(e.key==="ArrowLeft")show(cur-1);});
+  function updateProgress(){var max=stage.scrollHeight-stage.clientHeight,frac=max>0?stage.scrollTop/max:0,seg=1/order.length;document.getElementById("progress").style.width=((cur*seg+frac*seg)*100)+"%";}
+  stage.addEventListener("scroll",function(){updateProgress();screens[cur].querySelectorAll(".reveal:not(.in)").forEach(function(el){var r=el.getBoundingClientRect();if(r.top<window.innerHeight*0.92){el.classList.add("in");el.querySelectorAll(".num[data-count]").forEach(function(n){if(!n.dataset.done){n.dataset.done="1";countUp(n);}});}});});
+  show(0);
+})();
+</script>
+</body>
+</html>

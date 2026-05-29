@@ -1,0 +1,3 @@
+# Disposable scratch for the distillation pipeline (manifests, ledgers, fragments, audit notes).
+# Deliverables live in books/<book-slug>/ and are kept minimal.
+.work/

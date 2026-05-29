@@ -5,9 +5,19 @@ version of itself**. The output is an enhanced HTML "book" — same knowledge, l
 stronger retention.
 
 When the user gives you a book and asks you to process / distill / condense / "make readable" /
-visualize it, use the **`distill-book-balanced`** skill in `skills/`. It turns the book into a tighter,
-readable, illustrated version that keeps the author's voice, the best examples, and the context a
-first-time reader needs. The shared engine lives in `skills/shared/`.
+visualize it, use the **`book_distill`** skill in `skills/book_distill/`. It turns the book into a
+tighter, readable, illustrated version that keeps the author's voice, the best examples, and the
+context a first-time reader needs.
+
+The distillation engine is **medium-agnostic** and lives in `skills/shared/` (so future skills for
+videos, articles, and other mediums reuse it): `distillation-method.md` (the process — prime
+directive, idea ledger, audit), `visualization-playbook.md`, and `design-system.css`. Each medium's
+skill (currently only `book_distill`) supplies the medium-specific pieces — how to ingest the source,
+the content-type strategy, and the output template.
+
+**Output convention:** a book's deliverable goes in `books/<book-slug>/`, a folder named after the
+book, containing **only** the finished HTML and any assets/code it needs to run — nothing else.
+Scratch (manifests, ledgers, audit) stays in `.work/<book-slug>/`.
 
 ---
 

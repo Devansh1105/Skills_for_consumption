@@ -11,6 +11,29 @@ and making it attractive enough that it helps rather than distracts.
 me delete paragraphs, or make a relationship graspable at a glance that prose couldn't?" If no, don't
 add it. Never visualize for the sake of visualizing — restraint is part of quality.
 
+## First, examine the source's OWN diagrams
+
+Many books already contain figures, diagrams, charts, and tables — and the good ones are often the
+single most information-dense part of the source. **Before authoring any new visual, inventory what
+the book already has and decide, per figure, whether to keep it.** This happens during ingest (catalog
+every figure with its page) and feeds the idea ledger as its own item.
+
+For each figure in the original, judge it on the same bar as a visual you'd build yourself:
+
+- **Keep it** (faithfully) when it carries real information the prose leans on — a causal-loop diagram,
+  a labeled schematic, a data chart, a structural map. These are gifts; losing them loses ideas.
+- **Redraw it** when the content is valuable but the original is low-resolution, ugly, off-palette, or
+  cluttered. Re-author it as clean inline SVG in the design-system style so it matches the rest of the
+  book and reads sharply. Redrawing is preferred over embedding a fuzzy scan.
+- **Drop it** when it's decorative, a stock photo, a chapter-header flourish, or it merely restates a
+  sentence — the same anti-patterns below apply to inherited visuals.
+
+When you keep a figure's *meaning* but rebuild it, preserve the author's labels and intent exactly;
+don't "improve" the model. When you must embed the original raster (e.g. an irreproducible
+photograph or a complex hand-drawn figure), embed it as a base64 data URI and give it the same caption
+treatment as any other visual. **Treat every preserved or redrawn source figure as a ledger item** so
+the coverage audit can confirm it survived.
+
 ## Match the medium to the information shape
 
 | The information is… | Use | Form |

@@ -148,3 +148,47 @@ nav.toc a:hover { color: var(--accent); }
 
 .chapter { scroll-margin-top: 1rem; }
 .chapter-meta { font-family: var(--font-ui); font-size: var(--fs-sm); color: var(--ink-faint); letter-spacing: .05em; text-transform: uppercase; }
+
+/* ============================================================
+   Mobile / phone — the file MUST be usable on a phone
+   ============================================================
+   Required at the top of every output:
+     <meta name="viewport" content="width=device-width, initial-scale=1" />
+   Touch targets: aim for ≥ 40px hit areas on phones.
+   Tables and wide figures must scroll horizontally inside their container,
+   not break the column width. SVG figures use `max-width:100%`. */
+
+/* Phones — most modifications happen here */
+@media (max-width: 720px) {
+  :root {
+    --fs-base: 1.02rem;
+    --fs-lg:   1.2rem;
+    --fs-h1:   2.05rem;
+    --fs-h2:   1.55rem;
+    --fs-h3:   1.22rem;
+    --leading: 1.6;
+    --space:   1.1rem;
+  }
+  .book { padding: 1.75rem .9rem 4rem; }
+  .cover { padding: 2rem 0 1.5rem; }
+
+  /* Wide figures and tables scroll inside the column rather than overflowing it */
+  figure.viz { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  table { display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; font-size: .85rem; }
+  th, td { padding: .45rem .55rem; }
+  /* SVG figures always fluid */
+  figure svg { width: 100%; height: auto; }
+
+  /* Comfort: smaller paddings on cards */
+  .callout, .principle, .worked, nav.toc, .principles-rail, details.aside-block { padding: .9rem 1rem; }
+  .intra-toc ul { columns: 1; }
+
+  /* Touch-friendly default for any interactive control */
+  button, .tab, select, summary { min-height: 40px; }
+}
+
+/* Very small phones */
+@media (max-width: 420px) {
+  :root { --fs-base: .98rem; --fs-h1: 1.85rem; --fs-h2: 1.42rem; }
+  .book { padding: 1.5rem .75rem 3rem; }
+}
